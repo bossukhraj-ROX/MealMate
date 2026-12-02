@@ -9,7 +9,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-forest-50 py-20 lg:py-28" ref={ref}>
+    <section id="faq" className="py-20 lg:py-28" ref={ref}>
       <div className={`mx-auto max-w-3xl px-6 lg:px-10 reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-400">
@@ -24,7 +24,7 @@ export default function FAQ() {
           {faqs.map((faq, i) => (
             <div
               key={faq.q}
-              className="overflow-hidden rounded-2xl bg-ivory border border-forest-100 transition-shadow duration-300"
+              className="glass-panel overflow-hidden rounded-2xl transition-shadow duration-300"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}

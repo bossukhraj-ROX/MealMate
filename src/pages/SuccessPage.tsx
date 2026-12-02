@@ -67,7 +67,7 @@ export default function SuccessPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen">
       {/* Minimal nav */}
       <header className="flex items-center justify-between px-6 py-4 lg:px-10">
         <a href="/" className="flex items-center gap-2">

@@ -59,7 +59,7 @@ export default function App() {
   else if (path !== '/') page = <NotFoundPage />
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen">
       <Navbar />
       <main>{page}</main>
       <Footer />

@@ -13,7 +13,7 @@ export default function FinalCTA() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-ivory py-20 lg:py-28">
+    <section className="relative overflow-hidden py-20 lg:py-28">
       {/* Cinematic background */}
       <div className="absolute inset-0 z-0">
         <img

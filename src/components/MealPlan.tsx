@@ -15,7 +15,7 @@ export default function MealPlan() {
   const day = mealPlan[selectedDay]
 
   return (
-    <section id="meal-plan" className="bg-ivory section-padding" ref={ref}>
+    <section id="meal-plan" className="section-padding" ref={ref}>
       <div className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto max-w-2xl text-center">
           <p className="section-label">Sample meal plan</p>

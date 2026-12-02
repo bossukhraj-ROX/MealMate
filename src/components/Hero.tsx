@@ -29,7 +29,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="relative overflow-hidden bg-ivory pt-28 pb-16 lg:pt-44 lg:pb-24">
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 lg:pt-44 lg:pb-24">
       <div className="pointer-events-none absolute top-20 right-0 -z-0 h-[500px] w-[500px] rounded-full bg-sage-200/40 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 -z-0 h-[300px] w-[300px] rounded-full bg-lime-accent/8 blur-3xl" />
 
