@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <h2>Who we are</h2>
         <TraderIdentity />
         <p>
-          For UK GDPR, Sukhraj (trading as MealMate) is the controller of the personal data described here. Stripe is a separate controller for the card payment itself. We do not run a customer account on this website.
+          For UK GDPR, MealMate (&quot;we&quot;, &quot;us&quot;) is the controller of the personal data described here. Stripe is a separate controller for the card payment itself. We do not run a customer account on this website.
         </p>
       </section>
 
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
         <h2>How long we keep it</h2>
         <p>There is no MealMate account to delete, and we do not keep a separate list of customers.</p>
         <p>
-          The payment record stays in Stripe. As a sole trader, Sukhraj has to keep tax records for at least 5 years after the 31 January submission deadline for the tax year they relate to. HM Revenue &amp; Customs explains that rule at{' '}
+          The payment record stays in Stripe. As a sole trader, MealMate has to keep tax records for at least 5 years after the 31 January submission deadline for the tax year they relate to. HM Revenue &amp; Customs explains that rule at{' '}
           <a href="https://www.gov.uk/self-employed-records/how-long-to-keep-your-records">gov.uk/self-employed-records</a>.
         </p>
         <p>Each download link expires after 10 minutes. Refreshing the success page can create a new one while Stripe still shows the payment as paid. We do not store a copy of each link.</p>
