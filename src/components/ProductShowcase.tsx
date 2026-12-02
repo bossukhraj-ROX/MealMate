@@ -226,7 +226,7 @@ function PrepareStage() {
 export default function ProductShowcase() {
   const { ref, isVisible } = useScrollReveal()
   return (
-    <section id="showcase" className="bg-ivory section-padding">
+    <section id="showcase" className="section-padding">
       <div ref={ref} className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto mb-20 max-w-2xl text-center">
           <p className="section-label">The product</p>

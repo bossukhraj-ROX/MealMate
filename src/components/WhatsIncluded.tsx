@@ -13,7 +13,7 @@ const components = [
 export default function WhatsIncluded() {
   const { ref, isVisible } = useScrollReveal()
   return (
-    <section id="whats-included" className="bg-sage-100 section-padding">
+    <section id="whats-included" className="section-padding">
       <div ref={ref} className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mb-16 text-center">
           <p className="section-label">What&apos;s included</p>

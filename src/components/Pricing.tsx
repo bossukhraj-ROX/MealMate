@@ -23,22 +23,22 @@ export default function Pricing() {
   }
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-forest-800 py-20 lg:py-28">
+    <section id="pricing" className="relative overflow-hidden py-20 lg:py-28">
       {/* Ambient glow */}
       <div className="pointer-events-none absolute top-1/2 left-1/2 -z-0 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-accent/5 blur-3xl" />
 
       <div ref={ref} className={`relative mx-auto max-w-7xl px-6 lg:px-10 reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-lime-accent">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-forest-500">
             Pricing
           </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="font-serif text-3xl font-bold leading-tight text-forest-700 sm:text-4xl lg:text-5xl">
             One price. No surprises.
           </h2>
         </div>
 
         <div className="mx-auto max-w-lg">
-          <div className="overflow-hidden rounded-3xl bg-ivory p-8 shadow-2xl ring-1 ring-forest-400/10 sm:p-10">
+          <div className="glass-panel overflow-hidden rounded-3xl p-8 sm:p-10">
             <p className="font-serif text-lg font-medium text-forest-400">
               The 7-Day Student Meal Plan
             </p>

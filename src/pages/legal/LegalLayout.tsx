@@ -13,8 +13,8 @@ type LegalLayoutProps = {
 
 export default function LegalLayout({ kicker, title, description, toc, children }: LegalLayoutProps) {
   return (
-    <article className="bg-ivory pb-20 pt-28 lg:pt-48">
-      <div className="mx-auto max-w-3xl px-6 lg:px-10">
+    <article className="legal-sheet px-3 pb-24 pt-28 lg:px-6 lg:pb-20 lg:pt-48">
+      <div className="glass-sheet mx-auto max-w-3xl px-6 py-10 lg:px-10">
         <p className="text-sm font-semibold uppercase tracking-widest text-grey-green">{kicker}</p>
         <h1 className="mt-3 text-balance font-serif text-4xl font-bold text-forest-700 sm:text-5xl">{title}</h1>
         <p className="mt-4 text-sm text-grey-green">

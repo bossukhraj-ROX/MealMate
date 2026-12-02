@@ -28,7 +28,7 @@ const contexts = [
 export default function ProductPresentation() {
   const { ref, isVisible } = useScrollReveal()
   return (
-    <section className="bg-sage-100 section-padding">
+    <section className="section-padding">
       <div ref={ref} className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <p className="section-label">Designed for real life</p>
