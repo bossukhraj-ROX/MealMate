@@ -64,7 +64,13 @@ export const mealPlan = [
   },
 ]
 
-export const faqs = [
+export type Faq = {
+  q: string
+  a: string
+  link?: { href: string; label: string }
+}
+
+export const faqs: Faq[] = [
   {
     q: 'What is included in MealMate?',
     a: 'A 7-day meal plan with breakfast, lunch and dinner for each day, 21 recipes with step-by-step instructions, an aisle-organised shopping list, a quantity calculator for one to four people, ingredient substitution and reuse guides, and a kitchen essentials checklist.',
@@ -88,5 +94,10 @@ export const faqs = [
   {
     q: 'Can I use the guide on my phone or print it?',
     a: 'Yes. The PDF is designed to work on any screen — open it on your phone while shopping, view it on your laptop, or print a copy for your kitchen.',
+  },
+  {
+    q: 'Can I change my mind after buying?',
+    a: 'You normally have 14 days to cancel a digital download. You lose that right only if you agree to instant supply and acknowledge that you lose it, and the file is then supplied. If the PDF is faulty or not as described, you still have remedies under the Consumer Rights Act 2015, which can include a corrected file or a refund.',
+    link: { href: '/refund', label: 'Read the refund policy' },
   },
 ]

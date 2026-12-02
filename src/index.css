@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 8rem;
   }
 
   body {
@@ -87,6 +87,41 @@
   }
   .img-reveal.is-visible {
     clip-path: inset(0 0 0% 0);
+  }
+
+  .link-inline {
+    @apply font-medium text-forest-600 underline decoration-forest-200 underline-offset-2 transition-colors hover:decoration-forest-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:rounded-sm;
+  }
+
+  .legal-prose h2 {
+    @apply mb-3 scroll-mt-32 text-balance font-serif text-2xl font-bold text-forest-700;
+  }
+
+  .legal-prose p,
+  .legal-prose li {
+    @apply text-pretty text-base leading-relaxed text-charcoal;
+  }
+
+  .legal-prose p + p,
+  .legal-prose ul,
+  .legal-prose p + ul {
+    @apply mt-3;
+  }
+
+  .legal-prose section + section {
+    @apply mt-10;
+  }
+
+  .legal-prose ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .legal-prose a {
+    @apply font-medium text-forest-600 underline decoration-forest-200 underline-offset-2 hover:decoration-forest-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 focus-visible:rounded-sm;
+  }
+
+  .legal-prose code {
+    @apply rounded bg-sage-100 px-1.5 py-0.5 text-sm text-forest-700;
   }
 
   .btn-primary {

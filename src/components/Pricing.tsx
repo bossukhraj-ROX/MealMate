@@ -1,5 +1,7 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { ArrowRight, Check } from 'lucide-react'
+import PurchaseConsent from './PurchaseConsent'
+import AppLink from './AppLink'
 
 const included = [
   '21 recipes — breakfast, lunch & dinner',
@@ -54,12 +56,18 @@ export default function Pricing() {
             </p>
 
             <button
+              type="button"
               onClick={goToCheckout}
               className="btn-primary btn-glow mt-8 w-full text-lg"
             >
               Get My Meal Plan — £3.99
               <ArrowRight size={20} />
             </button>
+            <PurchaseConsent align="center" className="mt-3" />
+            <p className="mt-3 text-center text-sm leading-relaxed text-forest-500">
+              <AppLink href="/#meal-plan" className="link-inline">See a sample day</AppLink>
+              {' '}before you buy. The PDF adds the recipes, quantities and substitutions.
+            </p>
 
             <div className="mt-8 border-t border-forest-100 pt-6">
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
