@@ -3,17 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MEALMATE — Seven days of simple meals, one organised shopping list and less money wasted on food. Eat well. Spend smarter. Think less." />
+    <title>MealMate — 7-Day Student Meal Plan</title>
+    <meta
+      name="description"
+      content="A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan and one aisle-by-aisle shopping list. Instant download. No subscription."
+    />
+    <meta name="theme-color" content="#173F32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
- <link rel="icon" type="image/jpeg" href="https://github.com/bossukhraj-ROX/MealMate/blob/main/Mealmate%20logo.jpeg?raw=true" />
-<link rel="apple-touch-icon" href="/Mealmate%20logo.jpeg" />
-    <title>MEALMATE — Eat well. Spend smarter. Think less.</title>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-</head>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MealMate" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://mealmatestudent.vercel.app/" />
+    <meta property="og:title" content="MealMate — 7-Day Student Meal Plan" />
+    <meta
+      property="og:description"
+      content="A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan and one aisle-by-aisle shopping list. Instant download. No subscription."
+    />
+    <meta property="og:image" content="https://mealmatestudent.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MealMate 7-Day Student Meal Plan. Eat well. Spend smarter. Think less. £3.99 one-off, instant PDF, no subscription." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MealMate — 7-Day Student Meal Plan" />
+    <meta
+      name="twitter:description"
+      content="A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan and one aisle-by-aisle shopping list. Instant download. No subscription."
+    />
+    <meta name="twitter:image" content="https://mealmatestudent.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="MealMate 7-Day Student Meal Plan. Eat well. Spend smarter. Think less. £3.99 one-off, instant PDF, no subscription." />
+
+    <!--
+      Keep these titles in sync with src/lib/pages.ts.
+      The tags above are what link-preview crawlers read on the homepage
+      before JavaScript runs. This script only retitles the legal pages.
+    -->
+    <script>
+      (function () {
+        var pages = {
+          "/privacy": {
+            title: "Privacy policy — MealMate",
+            description: "How MealMate uses personal data when you buy the 7-Day Student Meal Plan through Stripe, how long it is kept, and your UK GDPR rights."
+          },
+          "/terms": {
+            title: "Terms of service — MealMate",
+            description: "Terms for buying the MealMate 7-Day Student Meal Plan: the £3.99 price, instant PDF download, and the 14-day cancellation right."
+          },
+          "/refund": {
+            title: "Refund policy — MealMate",
+            description: "When you can cancel a MealMate download, when the 14-day right is lost, and your remedies if the PDF is faulty under the Consumer Rights Act 2015."
+          }
+        };
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        var page = pages[path];
+        if (!page) return;
+        document.title = page.title;
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute("content", page.description);
+      })();
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

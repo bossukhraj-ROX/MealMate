@@ -1,5 +1,6 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { ArrowRight } from 'lucide-react'
+import PurchaseConsent from './PurchaseConsent'
 
 export default function FinalCTA() {
   const { ref, isVisible } = useScrollReveal()
@@ -31,14 +32,16 @@ export default function FinalCTA() {
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-forest-500">
           Get 21 recipes, an organised shopping list and practical meal-planning guidance for one simple payment.
         </p>
-        <div className="mt-8 flex justify-center">
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-center">
           <button
+            type="button"
             onClick={goToCheckout}
             className="btn-primary btn-glow text-lg"
           >
             Get MealMate — £3.99
             <ArrowRight size={20} />
           </button>
+          <PurchaseConsent align="center" className="mt-3" />
         </div>
         <p className="mt-4 text-sm text-forest-400">
           Instant download. No subscription. No account needed.

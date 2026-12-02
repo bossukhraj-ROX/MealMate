@@ -1,5 +1,6 @@
 import { useRef, useCallback } from 'react'
 import { ArrowRight, Sparkles } from 'lucide-react'
+import PurchaseConsent from './PurchaseConsent'
 
 export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null)
@@ -28,7 +29,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="top" className="relative overflow-hidden bg-ivory pt-28 pb-16 lg:pt-36 lg:pb-24">
+    <section id="top" className="relative overflow-hidden bg-ivory pt-28 pb-16 lg:pt-44 lg:pb-24">
       <div className="pointer-events-none absolute top-20 right-0 -z-0 h-[500px] w-[500px] rounded-full bg-sage-200/40 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 -z-0 h-[300px] w-[300px] rounded-full bg-lime-accent/8 blur-3xl" />
 
@@ -47,14 +48,17 @@ export default function Hero() {
             Seven days of simple meals, 21 recipes and one organised shopping list. Plan your meals, organise your ingredients and make student cooking simpler.
           </p>
 
-          <div className="hero-enter hero-enter-delay-4 mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <button onClick={goToCheckout} className="btn-primary btn-glow text-lg">
-              Get MealMate — £3.99
-              <ArrowRight size={20} />
-            </button>
-            <button onClick={() => scrollTo('#showcase')} className="btn-secondary">
-              Explore the Meal Plan
-            </button>
+          <div className="hero-enter hero-enter-delay-4 mt-8 flex flex-col items-start gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button type="button" onClick={goToCheckout} className="btn-primary btn-glow shrink-0 text-lg">
+                Get MealMate — £3.99
+                <ArrowRight size={20} />
+              </button>
+              <button type="button" onClick={() => scrollTo('#meal-plan')} className="btn-secondary shrink-0 whitespace-nowrap">
+                See what&apos;s inside
+              </button>
+            </div>
+            <PurchaseConsent className="max-w-md" />
           </div>
 
           <div className="hero-enter hero-enter-delay-5 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-grey-green">
@@ -67,6 +71,14 @@ export default function Hero() {
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> No subscription
             </span>
+            <a
+              href="https://www.instagram.com/mealmateplan/"
+              className="link-inline"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Instagram @mealmateplan
+            </a>
           </div>
         </div>
 

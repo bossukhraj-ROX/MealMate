@@ -1,17 +1,21 @@
 import { Leaf, Mail, Instagram } from 'lucide-react'
+import AppLink from './AppLink'
 
 const footerLinks = [
-  { label: 'The product', href: '#showcase' },
-  { label: "What's included", href: '#whats-included' },
-  { label: 'Meal plan', href: '#meal-plan' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Buy now', href: '#pricing' },
+  { label: 'The product', href: '/#showcase' },
+  { label: "What's included", href: '/#whats-included' },
+  { label: 'Meal plan', href: '/#meal-plan' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Buy now', href: '/#pricing' },
+]
+
+const legalLinks = [
+  { label: 'Privacy policy', href: '/privacy' },
+  { label: 'Terms of service', href: '/terms' },
+  { label: 'Refund policy', href: '/refund' },
 ]
 
 export default function Footer() {
-  const handleNavClick = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <footer className="bg-forest-800 py-16">
@@ -40,12 +44,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-3">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="text-sm text-forest-200 transition-colors hover:text-ivory"
+                  <AppLink
+                    href={link.href}
+                    className="rounded-sm text-sm text-forest-200 transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
                   >
                     {link.label}
-                  </button>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -59,22 +63,29 @@ export default function Footer() {
             <div className="mt-4 flex gap-3">
               <a
                 href="mailto:mealmatesupportmms@gmail.com"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-700 text-forest-200 transition-all duration-300 hover:bg-forest-600 hover:text-ivory"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-700 text-forest-200 transition-all duration-300 hover:bg-forest-600 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
                 aria-label="Email MEALMATE"
               >
                 <Mail size={18} />
               </a>
-              <a
-                href="https://www.instagram.com/mealmateplan/"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-700 text-forest-200 transition-all duration-300 hover:bg-forest-600 hover:text-ivory"
-                aria-label="MEALMATE on Instagram"
-              >
-                <Instagram size={18} />
-              </a>
             </div>
             <p className="mt-4 text-xs text-forest-300">
-              mealmatesupportmms@gmail.com
+              <a
+                href="mailto:mealmatesupportmms@gmail.com"
+                className="rounded-sm underline decoration-forest-600 underline-offset-2 transition-colors hover:text-ivory hover:decoration-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
+              >
+                mealmatesupportmms@gmail.com
+              </a>
             </p>
+            <a
+              href="https://www.instagram.com/mealmateplan/"
+              className="mt-2 inline-flex items-center gap-2 rounded-sm text-sm text-forest-200 underline decoration-forest-600 underline-offset-2 transition-colors hover:text-ivory hover:decoration-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <Instagram size={16} aria-hidden="true" />
+              Instagram @mealmateplan
+            </a>
           </div>
         </div>
 
@@ -83,13 +94,16 @@ export default function Footer() {
             <p className="text-xs text-forest-300">
               © {new Date().getFullYear()} MEALMATE. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              <a href="#" className="text-xs text-forest-300 transition-colors hover:text-ivory">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-xs text-forest-300 transition-colors hover:text-ivory">
-                Terms of Service
-              </a>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 sm:justify-end">
+              {legalLinks.map((link) => (
+                <AppLink
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-sm text-xs text-forest-200 underline decoration-forest-600 underline-offset-2 transition-colors hover:text-ivory hover:decoration-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
+                >
+                  {link.label}
+                </AppLink>
+              ))}
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { faqs } from '../data/content'
 import { Plus, Minus } from 'lucide-react'
+import AppLink from './AppLink'
 
 export default function FAQ() {
   const { ref, isVisible } = useScrollReveal()
@@ -44,9 +45,18 @@ export default function FAQ() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-6 pb-5 text-base leading-relaxed text-forest-500">
-                    {faq.a}
-                  </p>
+                  <div className="px-6 pb-5">
+                    <p className="text-pretty text-base leading-relaxed text-forest-500">
+                      {faq.a}
+                    </p>
+                    {faq.link && (
+                      <p className="mt-3">
+                        <AppLink href={faq.link.href} className="link-inline text-sm">
+                          {faq.link.label}
+                        </AppLink>
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

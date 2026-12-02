@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# The download API and the post-payment page are not for indexing.
+Disallow: /api/
+Disallow: /success
+
+Sitemap: https://mealmatestudent.vercel.app/sitemap.xml
