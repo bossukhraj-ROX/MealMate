@@ -71,14 +71,6 @@ export default function Hero() {
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> No subscription
             </span>
-            <a
-              href="https://www.instagram.com/mealmateplan/"
-              className="link-inline"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Instagram @mealmateplan
-            </a>
           </div>
         </div>
 

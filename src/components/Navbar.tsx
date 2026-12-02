@@ -1,7 +1,24 @@
 import { useEffect, useState } from 'react'
+import { Instagram } from 'lucide-react'
 import AppLink from './AppLink'
 import PurchaseConsent from './PurchaseConsent'
 import { normalizePath } from '../lib/pages'
+
+const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan/'
+
+function InstagramLink({ className, iconSize = 18 }: { className: string; iconSize?: number }) {
+  return (
+    <a
+      href={INSTAGRAM_URL}
+      className={className}
+      target="_blank"
+      rel="noreferrer noopener"
+      aria-label="MealMate on Instagram"
+    >
+      <Instagram size={iconSize} aria-hidden="true" />
+    </a>
+  )
+}
 
 const navLinks = [
   { label: 'The product', href: '/#showcase' },
@@ -47,6 +64,7 @@ export default function Navbar() {
                 {link.label}
               </AppLink>
             ))}
+            <InstagramLink className="glass-nav-ig" />
             <div className="glass-nav-buy">
               <button type="button" onClick={goToCheckout} className="btn-primary !px-6 !py-2.5 text-sm">
                 Buy now — £3.99
@@ -64,6 +82,7 @@ export default function Navbar() {
             <img src="/apple-touch-icon.png" alt="" width="22" height="22" />
             <span>MEALMATE</span>
           </AppLink>
+          <InstagramLink className="glass-dock-link glass-dock-ig" iconSize={17} />
           <AppLink href="/#meal-plan" className="glass-dock-link">
             Meal plan
           </AppLink>

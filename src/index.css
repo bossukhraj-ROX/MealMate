@@ -311,6 +311,38 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
 }
 
+.glass-nav-links > a.glass-nav-ig {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  margin-top: 0;
+  padding: 0;
+  place-items: center;
+  flex: 0 0 40px;
+  line-height: 0;
+  color: #173f32;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .92), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(198, 224, 186, .5));
+  box-shadow: 0 8px 16px rgba(23, 63, 50, .12), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+
+.glass-nav-links > a.glass-nav-ig:hover,
+.glass-nav-links > a.glass-nav-ig:focus-visible {
+  color: #173f32;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, .9), rgba(168, 199, 90, .48));
+  box-shadow: 0 10px 18px rgba(23, 63, 50, .16), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-nav-links > a.glass-nav-ig:focus-visible {
+  outline: 2px solid #a8c75a;
+  outline-offset: 2px;
+}
+
 .glass-nav-buy {
   display: flex;
   max-width: 17rem;
@@ -506,7 +538,7 @@
 
   .glass-dock {
     display: grid;
-    grid-template-columns: 1.15fr .9fr 1.15fr;
+    grid-template-columns: minmax(0, 1.15fr) 36px minmax(0, .85fr) minmax(0, 1.2fr);
     width: min(100%, 430px);
     gap: 4px;
     padding: 6px;
@@ -543,6 +575,36 @@
   .glass-dock-link[aria-current="page"] {
     background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(198, 224, 186, .45));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95);
+  }
+
+  .glass-dock-ig {
+    justify-self: center;
+    align-self: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    line-height: 0;
+    color: #173f32;
+    border: 1px solid rgba(255, 255, 255, .8);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .92), transparent 42%),
+      linear-gradient(145deg, rgba(255, 255, 255, .75), rgba(198, 224, 186, .5));
+    box-shadow: 0 6px 14px rgba(23, 63, 50, .12), inset 0 1px 0 rgba(255, 255, 255, .95);
+  }
+
+  .glass-dock-ig:hover,
+  .glass-dock-ig:focus-visible {
+    color: #173f32;
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1), transparent 42%),
+      linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(168, 199, 90, .48));
+  }
+
+  .glass-dock-ig:focus-visible {
+    outline: 2px solid #a8c75a;
+    outline-offset: 2px;
   }
 
   .glass-footer-scene {
