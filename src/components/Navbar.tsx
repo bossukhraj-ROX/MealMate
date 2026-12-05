@@ -3,6 +3,8 @@ import { Instagram } from 'lucide-react'
 import AppLink from './AppLink'
 import PurchaseConsent from './PurchaseConsent'
 import { normalizePath } from '../lib/pages'
+import { SALE } from '../data/sale'
+import { useSaleActive } from '../hooks/useSale'
 
 const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan/'
 
@@ -30,6 +32,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [path, setPath] = useState(() => normalizePath(window.location.pathname))
+  const sale = useSaleActive()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -66,9 +69,20 @@ export default function Navbar() {
             ))}
             <InstagramLink className="glass-nav-ig" />
             <div className="glass-nav-buy">
-              <button type="button" onClick={goToCheckout} className="btn-primary !px-6 !py-2.5 text-sm">
-                Buy now — £3.99
-              </button>
+              {sale ? (
+                <button
+                  type="button"
+                  onClick={goToCheckout}
+                  className="btn-primary !px-4 !py-2.5 text-sm whitespace-nowrap"
+                  aria-label={`Buy now for ${SALE.salePrice} with code ${SALE.code}, was ${SALE.listPrice}`}
+                >
+                  Buy — <s className="sale-was">{SALE.listPrice}</s> {SALE.salePrice} with code {SALE.code}
+                </button>
+              ) : (
+                <button type="button" onClick={goToCheckout} className="btn-primary !px-6 !py-2.5 text-sm">
+                  Buy now — £3.99
+                </button>
+              )}
               <PurchaseConsent align="right" />
             </div>
           </div>
@@ -86,9 +100,23 @@ export default function Navbar() {
           <AppLink href="/#meal-plan" className="glass-dock-link">
             Meal plan
           </AppLink>
-          <button type="button" className="glass-dock-link" onClick={goToCheckout}>
-            Buy now — £3.99
-          </button>
+          {sale ? (
+            <button
+              type="button"
+              className="glass-dock-link"
+              onClick={goToCheckout}
+              aria-label={`Buy now for ${SALE.salePrice} with code ${SALE.code}, was ${SALE.listPrice}`}
+            >
+              <span>
+                <s className="text-grey-green line-through">{SALE.listPrice}</s> {SALE.salePrice}
+              </span>
+              <span>Buy · {SALE.code}</span>
+            </button>
+          ) : (
+            <button type="button" className="glass-dock-link" onClick={goToCheckout}>
+              Buy now — £3.99
+            </button>
+          )}
         </nav>
       </div>
     </>

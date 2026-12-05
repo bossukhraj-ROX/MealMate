@@ -1,9 +1,12 @@
 import { useRef, useCallback } from 'react'
+import { useSaleActive } from '../hooks/useSale'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import PurchaseConsent from './PurchaseConsent'
+import { BadgePrice, ButtonPrice, CheckoutHint } from './SalePrice'
 
 export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null)
+  const sale = useSaleActive()
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const el = parallaxRef.current
@@ -49,15 +52,19 @@ export default function Hero() {
           </p>
 
           <div className="hero-enter hero-enter-delay-4 mt-8 flex flex-col items-start gap-3">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button type="button" onClick={goToCheckout} className="btn-primary btn-glow shrink-0 text-lg">
-                Get MealMate — £3.99
-                <ArrowRight size={20} />
+            <CheckoutHint className="sm:hidden" />
+            <div className="flex max-w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <button type="button" onClick={goToCheckout} className="btn-primary btn-glow max-w-full text-lg">
+                <span className="text-balance text-center">
+                  Get MealMate — <ButtonPrice />
+                </span>
+                <ArrowRight size={20} className="shrink-0" />
               </button>
               <button type="button" onClick={() => scrollTo('#meal-plan')} className="btn-secondary shrink-0 whitespace-nowrap">
                 See what&apos;s inside
               </button>
             </div>
+            <CheckoutHint className="hidden sm:block" />
             <PurchaseConsent className="max-w-md" />
           </div>
 
@@ -86,8 +93,9 @@ export default function Hero() {
             </div>
 
             <div className="absolute -bottom-5 -left-5 rounded-2xl bg-forest-600 px-6 py-4 text-ivory shadow-xl float-anim" style={{ animationDelay: '0s' }}>
-              <p className="font-serif text-3xl font-bold leading-none">£3.99</p>
+              <BadgePrice />
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-lime-accent">One-off payment</p>
+              <CheckoutHint align="left" tone="dark" className="mt-1" />
             </div>
 
             <div className="absolute -top-4 -right-3 rounded-2xl bg-white px-5 py-3 shadow-xl border border-border-warm float-anim" style={{ animationDelay: '2s' }}>
@@ -115,8 +123,8 @@ export default function Hero() {
               loading="eager"
             />
           </div>
-          <div className="absolute -bottom-4 left-4 rounded-2xl bg-forest-600 px-5 py-3 text-ivory shadow-xl">
-            <p className="font-serif text-2xl font-bold leading-none">£3.99</p>
+          <div className={`absolute rounded-2xl bg-forest-600 px-5 py-3 text-ivory shadow-xl ${sale ? 'bottom-3 left-3 max-w-[calc(100%-1.5rem)]' : '-bottom-4 left-4'}`}>
+            <BadgePrice size="md" />
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-lime-accent">One-off</p>
           </div>
         </div>

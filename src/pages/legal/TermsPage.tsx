@@ -1,8 +1,12 @@
 import LegalLayout from './LegalLayout'
+import { useSaleActive } from '../../hooks/useSale'
+import { SALE } from '../../data/sale'
 import TraderIdentity from '../../components/TraderIdentity'
 import AppLink from '../../components/AppLink'
 
 export default function TermsPage() {
+  const sale = useSaleActive()
+
   return (
     <LegalLayout
       kicker="Terms"
@@ -48,7 +52,9 @@ export default function TermsPage() {
       <section id="price">
         <h2>Price and payment</h2>
         <p>
-          The price is £3.99, paid once through Stripe. There is no delivery charge, because the file is a download. The price on the buy button is the amount taken at checkout. We will not add a fee after you click buy.
+          {sale
+            ? `The list price is ${SALE.listPrice}, paid once through Stripe. Until ${SALE.endsProse}, enter promotion code ${SALE.code} at checkout to pay ${SALE.salePrice}. If you do not enter the code, the amount taken is ${SALE.listPrice}. There is no delivery charge, because the file is a download. We will not add a fee after you click buy.`
+            : 'The price is £3.99, paid once through Stripe. There is no delivery charge, because the file is a download. The price on the buy button is the amount taken at checkout. We will not add a fee after you click buy.'}
         </p>
         <p>The contract is formed when Stripe confirms that the payment has succeeded. If the payment does not succeed, there is no contract and no download.</p>
       </section>

@@ -1,3 +1,5 @@
+import { CHECKOUT_HINT, SALE } from './sale'
+
 export const mealPlan = [
   {
     day: 'Monday',
@@ -70,6 +72,14 @@ export type Faq = {
   link?: { href: string; label: string }
 }
 
+const subscriptionAnswer =
+  'No. It is a single one-off payment of £3.99. There is no recurring charge, no account, and nothing to cancel.'
+
+export function subscriptionFaqAnswer(saleActive: boolean) {
+  if (!saleActive) return subscriptionAnswer
+  return `No. It is a single one-off payment. ${CHECKOUT_HINT} to pay ${SALE.salePrice} instead of ${SALE.listPrice}, until ${SALE.endsProse}. After that, the price is ${SALE.listPrice}. There is no recurring charge, no account, and nothing to cancel.`
+}
+
 export const faqs: Faq[] = [
   {
     q: 'What is included in MealMate?',
@@ -81,7 +91,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Is it a subscription?',
-    a: 'No. It is a single one-off payment of £3.99. There is no recurring charge, no account, and nothing to cancel.',
+    a: subscriptionAnswer,
   },
   {
     q: 'Can I adjust ingredient quantities?',

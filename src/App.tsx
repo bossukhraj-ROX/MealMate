@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
+import SaleBanner from './components/SaleBanner'
 import Hero from './components/Hero'
 import ProductShowcase from './components/ProductShowcase'
 import ProductPresentation from './components/ProductPresentation'
@@ -60,6 +61,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <SaleBanner />
       <Navbar />
       <main>{page}</main>
       <Footer />
