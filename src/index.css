@@ -618,6 +618,194 @@
   }
 }
 
+.sale-banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  color: #f8f7f1;
+  background: #173f32;
+  border-bottom: 2px solid #a8c75a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.sale-banner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 6px 12px 7px;
+}
+
+.sale-banner-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px 8px;
+  margin: 0;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.sale-banner-deal,
+.sale-banner-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.sale-banner-meta {
+  flex-wrap: nowrap;
+  color: #e7f3e6;
+}
+
+.sale-banner-meta > span + span::before {
+  content: "·";
+  margin-right: 0.35em;
+  color: #d7ead4;
+}
+
+.sale-was {
+  color: #d7ead4;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.sale-banner-hint {
+  display: none;
+  color: #c9dc93;
+  font-weight: 600;
+}
+
+.sale-banner-code,
+.sale-banner-buy {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sale-banner-code {
+  min-width: 7.6rem;
+  padding: 0 10px;
+  background: #a8c75a;
+  color: #122f25;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+
+.sale-banner-code:hover {
+  filter: brightness(1.06);
+}
+
+.sale-banner-code:focus-visible,
+.sale-banner-buy:focus-visible {
+  outline: 2px solid #f8f7f1;
+  outline-offset: 2px;
+}
+
+.sale-banner-buy {
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8f7f1;
+  font-size: 0.875rem;
+}
+
+.sale-banner-buy:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html[data-sale] {
+  scroll-padding-top: calc(8rem + var(--sale-bar-height, 0px));
+}
+
+html[data-sale] .glass-header {
+  top: calc(14px + var(--sale-bar-height, 0px));
+}
+
+html[data-sale] .glass-nav-buy {
+  max-width: 20rem;
+}
+
+@media (min-width: 1024px) {
+  .sale-banner-inner {
+    padding: 5px 28px;
+  }
+
+  .sale-banner-copy {
+    font-size: 14px;
+  }
+
+  .sale-banner-hint {
+    display: inline;
+  }
+
+  .sale-banner-code {
+    min-height: 34px;
+    font-size: 13px;
+  }
+}
+
+@media (pointer: coarse) {
+  .sale-banner-code,
+  .sale-banner-buy {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sale-banner-inner {
+    gap: 4px 8px;
+    padding: 6px 10px;
+  }
+
+  .sale-banner-with {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sale-banner-code {
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 8px;
+  }
+
+  .sale-banner-buy {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .sale-banner-meta {
+    flex-wrap: wrap;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-sale] .glass-dock {
+    grid-template-columns: minmax(0, 0.9fr) 36px minmax(0, 0.7fr) minmax(0, 1.55fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { faqs } from '../data/content'
+import { faqs, subscriptionFaqAnswer } from '../data/content'
+import { useSaleActive } from '../hooks/useSale'
 import { Plus, Minus } from 'lucide-react'
 import AppLink from './AppLink'
 
 export default function FAQ() {
   const { ref, isVisible } = useScrollReveal()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const sale = useSaleActive()
 
   return (
     <section id="faq" className="py-20 lg:py-28" ref={ref}>
@@ -47,7 +49,7 @@ export default function FAQ() {
                 <div className="overflow-hidden">
                   <div className="px-6 pb-5">
                     <p className="text-pretty text-base leading-relaxed text-forest-500">
-                      {faq.a}
+                      {faq.q === 'Is it a subscription?' ? subscriptionFaqAnswer(sale) : faq.a}
                     </p>
                     {faq.link && (
                       <p className="mt-3">

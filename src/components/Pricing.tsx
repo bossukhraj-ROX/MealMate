@@ -1,6 +1,7 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { ArrowRight, Check } from 'lucide-react'
 import PurchaseConsent from './PurchaseConsent'
+import { ButtonPrice, CheckoutHint, DisplayPrice } from './SalePrice'
 import AppLink from './AppLink'
 
 const included = [
@@ -44,8 +45,9 @@ export default function Pricing() {
             </p>
 
             <div className="mt-4 flex items-end gap-2">
-              <span className="font-serif text-6xl font-bold text-forest-700">£3.99</span>
+              <DisplayPrice />
             </div>
+            <CheckoutHint className="mt-3" />
 
             <p className="mt-2 text-base font-medium text-forest-600">
               One payment. No subscription.
@@ -60,8 +62,8 @@ export default function Pricing() {
               onClick={goToCheckout}
               className="btn-primary btn-glow mt-8 w-full text-lg"
             >
-              Get My Meal Plan — £3.99
-              <ArrowRight size={20} />
+              <span className="text-balance text-center">Get My Meal Plan — <ButtonPrice /></span>
+              <ArrowRight size={20} className="shrink-0" />
             </button>
             <PurchaseConsent align="center" className="mt-3" />
             <p className="mt-3 text-center text-sm leading-relaxed text-forest-500">
