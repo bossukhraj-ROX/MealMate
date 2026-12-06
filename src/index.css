@@ -504,11 +504,11 @@
 }
 
 @media (max-width: 1023px) {
-  .glass-header { display: none; }
+  .glass-header { display: block; }
 
-  #top { padding-top: 1.75rem !important; }
+  #top { padding-top: 5.5rem !important; }
 
-  .legal-sheet { padding-top: 1.25rem !important; }
+  .legal-sheet { padding-top: 5.75rem !important; }
 
   .glass-dock-wrap {
     position: fixed;
@@ -516,7 +516,7 @@
     bottom: 0;
     left: 0;
     z-index: 60;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     gap: 8px;
@@ -852,18 +852,19 @@ html[data-sale] .glass-header.is-compact {
 }
 
 .glass-header.is-compact .glass-nav {
-  padding: 6px 10px 6px 12px;
+  padding: 4px 8px 4px 6px;
   border-radius: 18px;
 }
 
 .glass-header.is-compact .glass-brand {
-  gap: 8px;
-  font-size: .92rem;
+  gap: 6px;
+  font-size: .78rem;
 }
 
-.glass-header.is-compact .glass-brand img {
-  width: 28px;
-  height: 28px;
+.glass-header.is-compact .glass-brand img,
+.glass-header.is-compact .mm-logo-pill img {
+  width: 22px;
+  height: 22px;
 }
 
 .glass-header.is-compact .glass-nav-links > a {
@@ -871,9 +872,214 @@ html[data-sale] .glass-header.is-compact {
   padding: 5px 8px;
 }
 
-.glass-header.is-compact .btn-primary {
-  padding-top: .4rem !important;
-  padding-bottom: .4rem !important;
+.glass-header.is-compact .mm-nav-buy,
+.glass-header.is-compact .mm-support-control {
+  min-height: 30px;
+  padding-top: .22rem;
+  padding-bottom: .22rem;
+}
+
+.glass-header.is-compact .mm-nav-buy {
+  font-size: .66rem;
+}
+
+.glass-header.is-compact .mm-buy-code {
+  font-size: .58rem;
+}
+
+.glass-nav.mm-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  overflow: visible;
+}
+
+.mm-logo-pill {
+  padding: 3px 12px 3px 3px;
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(214, 232, 214, .42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 6px 14px rgba(23, 63, 50, .08);
+}
+
+.mm-nav-buy {
+  justify-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: .35rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: linear-gradient(180deg, #4d7a60 0%, #173f32 46%, #10281f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 10px 20px rgba(23, 63, 50, .18);
+  color: #f8f7f1;
+  font-size: .78rem;
+  font-weight: 750;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 260ms var(--mm-ease), filter 220ms ease;
+}
+
+.mm-buy-was {
+  color: #d7ead4;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.mm-buy-code {
+  font-size: .68rem;
+  letter-spacing: .03em;
+}
+
+.mm-nav-buy:hover {
+  filter: brightness(1.06);
+}
+
+.mm-nav-buy:focus-visible,
+.mm-support-control:focus-visible,
+.mm-support-menu a:focus-visible {
+  outline: 2px solid #a8c75a;
+  outline-offset: 2px;
+}
+
+.mm-support {
+  position: relative;
+  isolation: isolate;
+}
+
+.mm-support-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 40px;
+  padding: .58rem .78rem;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-bottom-color: rgba(23, 63, 50, .2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .74), 0 8px 20px rgba(23, 63, 50, .08);
+  color: #173f32;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 750;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 380ms var(--mm-ease), background-color 380ms var(--mm-ease), border-color 380ms var(--mm-ease), box-shadow 380ms var(--mm-ease);
+}
+
+.mm-support-control::after {
+  width: .42rem;
+  height: .42rem;
+  content: "";
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.mm-support-control[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .45);
+  border-color: rgba(255, 255, 255, .86);
+}
+
+.mm-support-menu {
+  position: absolute;
+  top: calc(100% + .72rem);
+  right: 0;
+  z-index: 80;
+  display: grid;
+  min-width: 188px;
+  gap: .22rem;
+  padding: .48rem;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-bottom-color: rgba(23, 63, 50, .18);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #f7fbf6 0%, #e7f3e6 100%);
+  box-shadow: 0 22px 46px rgba(23, 63, 50, .16), inset 0 1px 0 rgba(255, 255, 255, .92);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  transform-origin: top right;
+}
+
+.mm-support-menu.is-open {
+  animation: mm-support-menu-in 320ms var(--mm-ease) both;
+}
+
+.mm-support-menu.is-closing {
+  animation: mm-support-menu-out 220ms var(--mm-ease) both;
+}
+
+.mm-support-menu a {
+  display: block;
+  padding: .72rem .76rem;
+  border-radius: 14px;
+  color: #24503c;
+  font-size: .84rem;
+  font-weight: 720;
+  transition: transform 380ms var(--mm-ease), background-color 380ms var(--mm-ease), color 380ms var(--mm-ease);
+}
+
+@keyframes mm-support-menu-in {
+  from { opacity: 0; transform: translateY(-5px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mm-support-menu-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-5px) scale(.96); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mm-support-control:hover {
+    background: rgba(255, 255, 255, .48);
+    border-color: rgba(255, 255, 255, .9);
+    box-shadow: 0 16px 28px rgba(23, 63, 50, .14), inset 0 1px 0 rgba(255, 255, 255, .95);
+    transform: translateY(-4px) scale(1.04);
+  }
+
+  .mm-support-menu a:hover {
+    color: #10281f;
+    background: rgba(255, 255, 255, .45);
+    transform: translateX(-2px) scale(1.015);
+  }
+}
+
+@media (max-width: 1023px) {
+  .glass-header { padding-right: 10px; padding-left: 10px; }
+
+  .glass-nav.mm-toolbar {
+    gap: 6px;
+    padding: 6px 8px 6px 6px;
+  }
+
+  .mm-logo-pill {
+    gap: 6px;
+    padding-right: 8px;
+    font-size: .72rem;
+    letter-spacing: .08em;
+  }
+
+  .mm-logo-pill img,
+  .glass-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mm-nav-buy {
+    max-width: 100%;
+    padding-right: .55rem;
+    padding-left: .55rem;
+    font-size: .68rem;
+  }
+
+  .mm-support-control {
+    min-height: 36px;
+    padding: .45rem .62rem;
+    font-size: .74rem;
+  }
 }
 
 .glass-dock {
