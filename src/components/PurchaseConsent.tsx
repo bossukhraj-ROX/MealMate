@@ -14,8 +14,8 @@ const alignClass = {
 
 export default function PurchaseConsent({ align = 'left', className = '', onNavigate }: PurchaseConsentProps) {
   return (
-    <p className={`text-xs leading-relaxed text-grey-green ${alignClass[align]} ${className}`}>
-      By buying you agree to instant download and acknowledge you lose your 14-day cancellation right.{' '}
+    <p className={`purchase-note ${alignClass[align]} ${className}`}>
+      Digital PDF, supplied straight after payment. Agree at checkout only if you accept losing the 14-day cancellation right once supply starts.{' '}
       <AppLink href="/terms" onNavigate={onNavigate} className="link-inline">
         Terms
       </AppLink>
@@ -23,6 +23,7 @@ export default function PurchaseConsent({ align = 'left', className = '', onNavi
       <AppLink href="/refund" onNavigate={onNavigate} className="link-inline">
         Refunds
       </AppLink>
+      .
     </p>
   )
 }

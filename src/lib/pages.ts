@@ -34,6 +34,10 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     description:
       'When you can cancel a MealMate download, when the 14-day right is lost, and your remedies if the PDF is faulty under the Consumer Rights Act 2015.',
   },
+  '/contact': {
+    title: 'Contact — MealMate',
+    description: 'Email MealMate about a purchase, a download, or the 7-Day Student Meal Plan.',
+  },
   '/success': {
     title: 'Your MealMate download',
     description: 'Download the MealMate 7-Day Student Meal Plan after your payment is confirmed.',
