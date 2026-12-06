@@ -506,9 +506,9 @@
 @media (max-width: 1023px) {
   .glass-header { display: block; }
 
-  #top { padding-top: 5.5rem !important; }
+  #top { padding-top: 1.75rem !important; }
 
-  .legal-sheet { padding-top: 5.75rem !important; }
+  .legal-sheet { padding-top: 1.25rem !important; }
 
   .glass-dock-wrap {
     position: fixed;
@@ -1396,11 +1396,68 @@ html[data-sale] .glass-header.is-compact {
 }
 
 @media (max-width: 1023px) {
-  .mm-footer {
-    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  body {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
   }
 
-  .legal-sheet {
-    padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+  .glass-header,
+  html[data-sale] .glass-header,
+  .glass-header.is-compact,
+  html[data-sale] .glass-header.is-compact {
+    top: auto;
+    right: 50%;
+    bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    z-index: 70;
+    width: min(calc(100% - 28px), 430px);
+    padding: 0;
+    transform: translateX(50%);
+    transition:
+      width 310ms var(--mm-ease),
+      min-height 260ms var(--mm-ease),
+      transform 260ms var(--mm-ease),
+      opacity 220ms ease,
+      box-shadow 260ms var(--mm-ease);
   }
+
+  .glass-header.is-compact,
+  html[data-sale] .glass-header.is-compact {
+    width: min(calc(100% - 64px), 310px);
+    min-height: 54px;
+    opacity: .9;
+    transform: translateX(50%) translateY(8px);
+  }
+
+  .glass-header .glass-nav.mm-toolbar {
+    width: 100%;
+  }
+
+  .mm-support-menu {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + .72rem);
+    transform-origin: bottom right;
+  }
+
+  .mm-support-menu.is-open {
+    animation: mm-support-menu-in-up 420ms var(--mm-ease) both;
+  }
+
+  .mm-support-menu.is-closing {
+    animation: mm-support-menu-out-up 320ms var(--mm-ease) both;
+  }
+
+  .mm-support-control::after {
+    transform: rotate(-135deg) translate(-1px, -1px);
+  }
+}
+
+@keyframes mm-support-menu-in-up {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mm-support-menu-out-up {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(18px) scale(.97); }
 }
