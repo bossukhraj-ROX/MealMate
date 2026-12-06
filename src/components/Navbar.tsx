@@ -1,26 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Instagram } from 'lucide-react'
 import AppLink from './AppLink'
-import PurchaseConsent from './PurchaseConsent'
 import { normalizePath } from '../lib/pages'
 import { SALE } from '../data/sale'
 import { useSaleActive } from '../hooks/useSale'
-
-const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan/'
-
-function InstagramLink({ className, iconSize = 18 }: { className: string; iconSize?: number }) {
-  return (
-    <a
-      href={INSTAGRAM_URL}
-      className={className}
-      target="_blank"
-      rel="noreferrer noopener"
-      aria-label="MealMate on Instagram"
-    >
-      <Instagram size={iconSize} aria-hidden="true" />
-    </a>
-  )
-}
+import { useToolbarCompact } from '../hooks/useToolbarMotion'
 
 const navLinks = [
   { label: 'The product', href: '/#showcase' },
@@ -33,9 +16,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [path, setPath] = useState(() => normalizePath(window.location.pathname))
   const sale = useSaleActive()
+  const compact = useToolbarCompact()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 14)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -52,9 +36,11 @@ export default function Navbar() {
     if (link) window.location.href = link
   }
 
+  const chrome = `${scrolled ? 'is-scrolled' : ''} ${compact ? 'is-compact' : ''}`
+
   return (
     <>
-      <header className={`glass-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`glass-header ${chrome}`}>
         <nav className="glass-nav" aria-label="Primary">
           <AppLink href="/" className="glass-brand" aria-label="MealMate home">
             <img src="/apple-touch-icon.png" alt="" width="36" height="36" />
@@ -67,7 +53,6 @@ export default function Navbar() {
                 {link.label}
               </AppLink>
             ))}
-            <InstagramLink className="glass-nav-ig" />
             <div className="glass-nav-buy">
               {sale ? (
                 <button
@@ -83,20 +68,17 @@ export default function Navbar() {
                   Buy now — £3.99
                 </button>
               )}
-              <PurchaseConsent align="right" />
             </div>
           </div>
         </nav>
       </header>
 
-      <div className="glass-dock-wrap">
-        <PurchaseConsent align="center" className="glass-dock-consent" />
+      <div className={`glass-dock-wrap ${compact ? 'is-compact' : ''}`}>
         <nav className="glass-dock" aria-label="Primary">
           <AppLink href="/" className="glass-dock-link" aria-current={path === '/' ? 'page' : undefined}>
             <img src="/apple-touch-icon.png" alt="" width="22" height="22" />
             <span>MEALMATE</span>
           </AppLink>
-          <InstagramLink className="glass-dock-link glass-dock-ig" iconSize={17} />
           <AppLink href="/#meal-plan" className="glass-dock-link">
             Meal plan
           </AppLink>
