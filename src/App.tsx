@@ -14,6 +14,7 @@ import SuccessPage from './pages/SuccessPage'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
+import ContactPage from './pages/legal/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
 import { normalizePath, PAGE_META, scrollToHash } from './lib/pages'
 
@@ -57,6 +58,7 @@ export default function App() {
   if (path === '/privacy') page = <PrivacyPage />
   else if (path === '/terms') page = <TermsPage />
   else if (path === '/refund') page = <RefundPage />
+  else if (path === '/contact') page = <ContactPage />
   else if (path !== '/') page = <NotFoundPage />
 
   return (
