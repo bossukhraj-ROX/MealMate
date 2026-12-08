@@ -105,7 +105,7 @@ export default function SuccessPage() {
                 Payment successful
               </h1>
               <p className="mt-4 text-lg text-forest-500">
-                Your MealMate 7-Day Student Meal Plan is ready.
+                Your MealMate 7-Day Student Meal Plan is ready, including the Christmas section.
               </p>
             </div>
 

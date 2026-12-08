@@ -12,7 +12,7 @@ export function scrollToHash(hash: string) {
 }
 
 export const SITE_DESCRIPTION =
-  'A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan and one aisle-by-aisle shopping list. Instant download. No subscription.'
+  'A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan, a Christmas dinner section and one aisle-by-aisle shopping list. Instant download. No subscription.'
 
 export const PAGE_META: Record<string, { title: string; description: string }> = {
   '/': {

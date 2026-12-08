@@ -11,6 +11,7 @@ const included = [
   'Substitution guide',
   'Ingredient reuse map',
   'Kitchen essentials checklist',
+  'Christmas dinner, timeline and leftover week',
 ]
 
 export default function Pricing() {
@@ -40,6 +41,9 @@ export default function Pricing() {
 
         <div className="mx-auto max-w-lg">
           <div className="glass-panel overflow-hidden rounded-3xl p-8 sm:p-10">
+            <p className="mb-4 inline-flex items-center rounded-full border border-sage-200 bg-sage-100 px-3 py-1 text-sm font-medium text-forest-600">
+              New: Christmas meal plan included
+            </p>
             <p className="font-serif text-lg font-medium text-forest-400">
               The 7-Day Student Meal Plan
             </p>
@@ -54,7 +58,7 @@ export default function Pricing() {
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-forest-500">
-              21 recipes, an organised shopping list and practical kitchen guidance for your week.
+              21 recipes, an organised shopping list, and a budget Christmas dinner with a leftover week.
             </p>
 
             <button

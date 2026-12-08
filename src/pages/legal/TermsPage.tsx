@@ -14,7 +14,7 @@ export default function TermsPage() {
     >
       <LegalCard number="01" title="About MealMate">
         <p>
-          MealMate (“we”, “us”) sells one digital product on this website: the 7-Day Student Meal Plan. It is a PDF with seven days of breakfast, lunch and dinner, 21 recipes, and one organised shopping list. No physical goods are shipped. The trader’s geographical address is not published on this page.
+          MealMate (“we”, “us”) sells one digital product on this website: the 7-Day Student Meal Plan. It is a PDF with seven days of breakfast, lunch and dinner, 21 recipes, one organised shopping list, and a Christmas section: a dinner for one to four people, a vegetarian main, a Christmas Day timeline, and a short leftover week with a shopping list. No physical goods are shipped. The trader’s geographical address is not published on this page.
         </p>
       </LegalCard>
       <LegalCard number="02" title="Acceptance of these Terms">

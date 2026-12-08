@@ -31,7 +31,7 @@ export default function FinalCTA() {
           Make your next week of meals easier to organise.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-forest-500">
-          Get 21 recipes, an organised shopping list and practical meal-planning guidance for one simple payment.
+          Get 21 recipes, an organised shopping list and a budget Christmas dinner for one simple payment.
         </p>
         <div className="mx-auto mt-8 flex max-w-xl flex-col items-center">
           <button
