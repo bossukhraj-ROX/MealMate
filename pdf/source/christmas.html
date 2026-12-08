@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>MealMate Christmas section</title>
+  <style>
+    @font-face { font-family: Fraunces; src: url("fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; }
+
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #F8F5EC; }
+    body { font-family: Inter, "Liberation Sans", sans-serif; color: #24312B; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: #F8F5EC;
+      page-break-after: always;
+      padding: 13mm 16mm 16mm;
+    }
+    .sheet:last-child { page-break-after: auto; }
+
+    .head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 3mm; border-bottom: 0.35mm solid #E4DDD0; }
+    .brand { display: flex; align-items: center; gap: 2.4mm; }
+    .brand img { width: 7.2mm; height: 7.2mm; border-radius: 50%; object-fit: cover; }
+    .brand span { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: 0.14em; font-size: 10.5pt; color: #15543D; }
+    .kicker { font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7A847C; }
+
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 28pt; line-height: 1.02; color: #15543D; margin: 7mm 0 0; letter-spacing: -0.02em; }
+    h1.small { font-size: 24pt; }
+    .lede { margin: 3.2mm 0 0; max-width: 165mm; font-size: 11pt; line-height: 1.45; color: #5C675F; }
+    h2 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 14pt; color: #15543D; margin: 0 0 2mm; }
+    h3 { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 13pt; color: #15543D; }
+
+    .foot {
+      position: absolute; left: 16mm; right: 16mm; bottom: 8mm;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 0.3mm solid #E4DDD0; padding-top: 2.4mm;
+      font-size: 7.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #8B948C;
+    }
+
+    .panel { background: #E7F0E4; border-radius: 4mm; padding: 4.5mm 5.5mm; }
+    .panel.soft { background: #F3F6EF; }
+    .note-label { font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #15543D; margin: 0 0 1.5mm; }
+    .panel p, .call p { margin: 0; font-size: 10pt; line-height: 1.45; color: #2C3A33; }
+
+    ul.clean { list-style: none; margin: 0; padding: 0; }
+    ul.clean li { position: relative; padding-left: 5mm; margin: 1.6mm 0; font-size: 10.5pt; line-height: 1.35; color: #24312B; }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 2.1mm; height: 2.1mm; border-radius: 50%; background: #15543D; }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 8mm; border-top: 0.35mm solid #E4DDD0; }
+    .stat { padding: 4.5mm 3mm 0; text-align: center; }
+    .stat + .stat { border-left: 0.3mm solid #E4DDD0; }
+    .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 22pt; font-weight: 560; color: #15543D; line-height: 1; }
+    .stat span { display: block; margin-top: 1.5mm; font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6A746C; }
+
+    .hero-row { display: grid; grid-template-columns: 1fr 78mm; gap: 8mm; align-items: end; margin-top: 6mm; }
+    .hero-row img { width: 78mm; height: 62mm; object-fit: cover; border-radius: 3mm; }
+
+    .meta-row { display: grid; grid-template-columns: 62mm 1fr; gap: 8mm; margin-top: 5mm; align-items: start; }
+    .meta-row img { width: 62mm; height: 48mm; object-fit: cover; border-radius: 3mm; }
+    .meta p { margin: 0; }
+    .meta .lbl { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7A847C; margin-top: 3.2mm; }
+    .meta .lbl:first-child { margin-top: 0; }
+    .meta .val { font-family: Fraunces, Georgia, serif; font-size: 13pt; color: #15543D; margin-top: 0.6mm; }
+    .meta .sub { font-size: 9.5pt; color: #5C675F; margin-top: 0.4mm; }
+
+    .rule { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.3mm solid #E4DDD0; margin: 5mm 0 2.5mm; padding-bottom: 1.4mm; }
+    .rule span { font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A847C; }
+    .ings { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+    .ings li { font-size: 10.5pt; }
+
+    .step { display: grid; grid-template-columns: 6.5mm 1fr; gap: 3mm; align-items: start; margin: 2.2mm 0; }
+    .step i { width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #15543D; color: #F8F5EC; font-style: normal; font-size: 9pt; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    .step p { margin: 0.4mm 0 0; font-size: 10.5pt; line-height: 1.4; }
+
+    .tip { position: absolute; left: 16mm; right: 16mm; bottom: 18mm; }
+    .tip .note-label { margin-bottom: 1mm; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #15543D; color: #F8F5EC; font-size: 8pt; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; text-align: left; padding: 2.3mm 3mm; }
+    td { font-size: 9.5pt; line-height: 1.3; padding: 1.7mm 3mm; vertical-align: top; border-bottom: 0.25mm solid #E6E0D4; }
+    tr.alt td { background: #F3F6EF; }
+    .price, .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .aisle td { background: #E7F0E4; color: #15543D; font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2mm; padding-bottom: 2mm; }
+    .total td { background: #15543D; color: #F8F5EC; font-weight: 600; border: 0; font-size: 11pt; padding: 2.6mm 3mm; }
+    .total td.price { font-family: Fraunces, Georgia, serif; font-size: 14pt; font-weight: 560; }
+
+    .when { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; margin: 2.3mm 0; }
+    .when b { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 11pt; color: #15543D; }
+    .when p { margin: 0; font-size: 10pt; line-height: 1.35; color: #24312B; }
+
+    .day { display: grid; grid-template-columns: 28mm 1fr 1fr 1fr; gap: 2mm; align-items: stretch; margin-top: 1.6mm; }
+    .day .pill { background: #15543D; color: #F8F5EC; border-radius: 2.5mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; letter-spacing: 0.08em; font-size: 8pt; }
+    .day .pill span { display: block; font-weight: 500; letter-spacing: 0; font-size: 7.5pt; opacity: 0.85; margin-top: 0.6mm; }
+    .day .cell { background: #F3F6EF; border-radius: 2.2mm; padding: 2mm 2.4mm; font-size: 8.5pt; line-height: 1.3; color: #24312B; }
+    .day:nth-child(even) .cell { background: #E7F0E4; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; margin-top: 4mm; }
+    .mini h3 { font-size: 12pt; margin-bottom: 1.5mm; }
+    .mini .step { margin: 1.4mm 0; }
+    .mini .step p { font-size: 9.5pt; }
+    .mini .ings-line { margin: 0 0 1.5mm; font-size: 8.5pt; color: #5C675F; }
+  </style>
+</head>
+<body>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas</div>
+  </header>
+  <div class="hero-row">
+    <div>
+      <h1>A budget<br />Christmas.</h1>
+      <p class="lede">One proper dinner for 1–4 people, a clear order of work for the day, and a week of meals that use the leftovers. Same plan, same £3.99.</p>
+    </div>
+    <img src="roast-chicken.jpg" alt="A roast chicken with carrots and potatoes" />
+  </div>
+  <div class="panel" style="margin-top: 7mm;">
+    <ul class="clean">
+      <li>Roast chicken, or a lentil and mushroom roast if you do not eat meat.</li>
+      <li>Roast potatoes, pigs in blankets, stuffing, carrots, parsnips, gravy and a crumble.</li>
+      <li>Seven days of breakfast, lunch and dinner built around what is left.</li>
+    </ul>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>£33</b><span>Guide shop for 2</span></div>
+    <div class="stat"><b>1–4</b><span>People at the table</span></div>
+    <div class="stat"><b>7</b><span>Days, leftovers included</span></div>
+  </div>
+  <div class="panel soft" style="margin-top: 7mm;">
+    <p class="note-label">How to use this section</p>
+    <p>Recipes for the dinner are written for 2, with a scale for 1, 3 and 4. The shopping list is the 2-person shop, priced from Aldi and Tesco own-brand packs in November 2026. Your till total will move a little. Check the shelf.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>31</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas dinner · 1–4 people</div>
+  </header>
+  <h1 class="small">The dinner, scaled.</h1>
+  <p class="lede">Cook a small chicken if you eat meat. Cook the lentil and mushroom roast if you do not. The trimmings stay the same either way. A turkey crown is the dearer swap, not the default.</p>
+  <table style="margin-top: 5mm;">
+    <thead>
+      <tr><th>People</th><th>Main</th><th>Potatoes</th><th>Pigs in blankets</th><th class="price">Shop guide</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>1 small chicken. Freeze meat you will not eat within 2 days.</td>
+        <td>500g</td>
+        <td>Half the pack. Freeze the rest raw.</td>
+        <td class="price">about £31</td>
+      </tr>
+      <tr class="alt">
+        <td>2</td>
+        <td>1 chicken, 1.2–1.4kg. This is the list on the shopping page.</td>
+        <td>800g</td>
+        <td>1 pack (240g)</td>
+        <td class="price">£33.32</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>1 chicken, about 1.6kg.</td>
+        <td>1.2kg</td>
+        <td>1 pack</td>
+        <td class="price">about £36</td>
+      </tr>
+      <tr class="alt">
+        <td>4</td>
+        <td>1 chicken, 1.8–2kg.</td>
+        <td>1.6kg</td>
+        <td>2 packs</td>
+        <td class="price">£46.27</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div class="panel">
+      <p class="note-label">Vegetarian main</p>
+      <p>Skip the chicken and the pigs. The lentils are already on the list. Add 300g mushrooms, about £0.99. The 2-person shop comes down to about £28.80. Roast veggie sausages if you want something in place of the pigs.</p>
+    </div>
+    <div class="panel soft">
+      <p class="note-label">Turkey crown instead</p>
+      <p>A small crown is about £13.99, against about £3.49 for the chicken, so the 2-person shop becomes about £43.80. Follow the time on the label, then rest it for 20 minutes. Start it earlier than the chicken clock.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top: 4mm;">
+    <p class="note-label">What “about” means</p>
+    <p>The £33.32 and £46.27 figures are the sum of the packs on the shopping page, with the 4-person adds listed there. The 1-person and 3-person figures drop or add whole packs, because supermarkets do not sell half a chicken. Prices were taken from published Aldi and Tesco own-brand comparisons in November 2026. Expect a few tens of pence of movement by the time you shop.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>32</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas Day · timeline</div>
+  </header>
+  <h1 class="small">Eat at half past two.</h1>
+  <p class="lede">One oven. Written for a 1.2–1.4kg chicken. For a larger bird, allow 20 minutes per 500g plus 20 minutes, and start earlier by the difference. Shift every later time if the chicken needs longer.</p>
+  <div class="rule" style="margin-top: 4mm;"><h2 style="margin:0;">The day before · 20 minutes</h2></div>
+  <div class="when"><b>Evening</b><p>Make the crumble. Cool it, cover it and fridge it. If you are making the lentil roast, mix it now, cover it and fridge it too.</p></div>
+  <div class="rule"><h2 style="margin:0;">Christmas Day</h2></div>
+  <div class="when"><b>12:00</b><p>Take the chicken out of the fridge. Pat it dry.</p></div>
+  <div class="when"><b>12:15</b><p>Heat the oven to 200°C (180°C fan).</p></div>
+  <div class="when"><b>12:30</b><p>Rub the chicken with oil, salt, pepper and dried sage. Put it on the top shelf. Set a timer for 75 minutes.</p></div>
+  <div class="when"><b>12:40</b><p>Peel the potatoes and boil them. Peel the carrots and parsnips while they cook.</p></div>
+  <div class="when"><b>12:55</b><p>Drain the potatoes, shake the colander, and put an oiled tin in the oven to heat.</p></div>
+  <div class="when"><b>1:05</b><p>Tip the potatoes into the hot tin, bottom shelf.</p></div>
+  <div class="when"><b>1:25</b><p>Mix the stuffing. Toss the carrots and parsnips with oil. Put the lentil roast in now if that is your main.</p></div>
+  <div class="when"><b>1:45</b><p>Check the chicken. Juices from the thickest part of the thigh should run clear, with no pink meat. A thermometer should read 75°C. If it is not ready, give it another 10 minutes and move the rest of this list on by the same amount.</p></div>
+  <div class="when"><b>1:45</b><p>Take the chicken out, cover it loosely with foil and let it rest. Put the pigs, stuffing and roots in the space it left.</p></div>
+  <div class="when"><b>2:10</b><p>Make the gravy. Turn the potatoes if one side is pale.</p></div>
+  <div class="when"><b>2:25</b><p>Bring the trays out. Warm the crumble for 10 minutes. Carve.</p></div>
+  <div class="tip panel">
+    <p class="note-label">The same evening</p>
+    <p>Strip the meat before you go to bed. Fridge what you will eat within 2 days. Freeze the rest in flat tubs. Do not leave the carcass on the counter overnight.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>33</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas · recipe</div>
+  </header>
+  <h1 class="small">Roast chicken</h1>
+  <div class="meta-row">
+    <img src="roast-chicken.jpg" alt="Roast chicken carved at the table" />
+    <div class="meta">
+      <p class="lbl">Time</p>
+      <p class="val">1 hour 15, plus resting</p>
+      <p class="lbl">Serves</p>
+      <p class="val">2 people</p>
+      <p class="lbl">Meal type</p>
+      <p class="val">Christmas dinner</p>
+      <p class="sub">Scale the bird, not the method. The amounts are on the scale table.</p>
+    </div>
+  </div>
+  <div class="rule"><h2>Ingredients</h2><span>For 2 people</span></div>
+  <ul class="clean ings">
+    <li>1 small whole chicken, 1.2–1.4kg</li>
+    <li>1 tbsp cooking oil</li>
+    <li>1 tsp salt and some black pepper</li>
+    <li>1 tsp dried sage or mixed herbs</li>
+    <li>1 onion, halved</li>
+  </ul>
+  <div class="rule"><h2>Method</h2></div>
+  <div class="step"><i>1</i><p>Heat the oven to 200°C (180°C fan). Pat the chicken dry. Rub it with oil, salt, pepper and sage. Put the onion in the tin under the bird.</p></div>
+  <div class="step"><i>2</i><p>Roast on the top shelf for about 1 hour 15 minutes. The thickest part of the thigh should show clear juices and no pink meat, or 75°C if you have a thermometer.</p></div>
+  <div class="step"><i>3</i><p>Rest it, loosely covered with foil, for 20 minutes. Resting keeps it juicy and frees the oven for the pigs, stuffing and roots.</p></div>
+  <div class="step"><i>4</i><p>Carve. The same night, strip leftover meat off the bones. Fridge what you will eat within 2 days and freeze the rest.</p></div>
+  <div class="tip">
+    <p class="note-label">Top tip</p>
+    <p>A turkey crown uses this tin and these trimmings. Follow the time printed on it, then rest it for 20 minutes. It is the dearer choice.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>34</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas · vegetarian main</div>
+  </header>
+  <h1 class="small">Lentil and mushroom roast</h1>
+  <div class="meta-row">
+    <div class="panel" style="width: 62mm; height: 48mm; display: flex; align-items: flex-end;">
+      <p style="margin:0; font-family: Fraunces, Georgia, serif; font-size: 16pt; line-height: 1.15; color: #15543D;">A roast you can slice. No nut roast packet required.</p>
+    </div>
+    <div class="meta">
+      <p class="lbl">Time</p>
+      <p class="val">50 minutes</p>
+      <p class="lbl">Serves</p>
+      <p class="val">2 people</p>
+      <p class="lbl">Meal type</p>
+      <p class="val">Vegetarian main</p>
+      <p class="sub">For 4, double the mix and use a larger tin. Add about 10 minutes.</p>
+    </div>
+  </div>
+  <div class="rule"><h2>Ingredients</h2><span>For 2 people</span></div>
+  <ul class="clean ings">
+    <li>150g red lentils, rinsed</li>
+    <li>300g mushrooms, chopped</li>
+    <li>1 onion, chopped</li>
+    <li>1 tbsp cooking oil</li>
+    <li>1 tsp dried sage</li>
+    <li>4 tbsp of the stuffing mix</li>
+    <li>50g cheddar, grated</li>
+    <li>1 egg</li>
+    <li>Salt and pepper</li>
+    <li>1 tbsp cranberry sauce, to serve</li>
+  </ul>
+  <div class="rule"><h2>Method</h2></div>
+  <div class="step"><i>1</i><p>Simmer the lentils in 400ml water for about 12 minutes, until soft and the water has gone. Drain them if any water is left.</p></div>
+  <div class="step"><i>2</i><p>Fry the onion and mushrooms in the oil until the liquid has cooked off, about 8 minutes. Stir in the sage.</p></div>
+  <div class="step"><i>3</i><p>Mix in the lentils, stuffing mix, cheddar, egg, salt and pepper. It should hold together. Add a splash of water if it is crumbly.</p></div>
+  <div class="step"><i>4</i><p>Press it into a small lined tin. Bake at 200°C (180°C fan) for 30–35 minutes, until firm and browned. Rest for 5 minutes. Spoon the cranberry sauce beside it.</p></div>
+  <div class="tip">
+    <p class="note-label">Top tip</p>
+    <p>Mix it the evening before and bake it on the day. It goes into the oven at 1:25, beside the potatoes. Leftovers slice neatly for sandwiches.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>35</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas · trimmings</div>
+  </header>
+  <h1 class="small">Potatoes, carrots and parsnips</h1>
+  <p class="lede">Both of these share the oven with the chicken. Quantities are for 2. Halve them for 1, and double them for 4. For 3, use halfway between the 2- and 4-person amounts.</p>
+
+  <div class="rule"><h2>Roast potatoes</h2><span>45–55 minutes · serves 2</span></div>
+  <ul class="clean ings">
+    <li>800g potatoes, peeled and cut into chunks</li>
+    <li>2 tbsp cooking oil</li>
+    <li>A small knob of butter, if you have it</li>
+    <li>Salt</li>
+  </ul>
+  <div class="step"><i>1</i><p>Boil the potatoes for 8 minutes. Drain them and shake the colander so the edges fluff.</p></div>
+  <div class="step"><i>2</i><p>Heat the oil, and the butter if you are using it, in a roasting tin for 5 minutes.</p></div>
+  <div class="step"><i>3</i><p>Tip the potatoes in, turn them, and roast on the bottom shelf for 45–55 minutes, turning once, until they are deep gold.</p></div>
+
+  <div class="rule"><h2>Carrots and parsnips</h2><span>35–40 minutes · serves 2</span></div>
+  <ul class="clean ings">
+    <li>300g carrots, peeled and cut into batons</li>
+    <li>250g parsnips, peeled and cut into batons</li>
+    <li>1 tsp cooking oil</li>
+    <li>Salt and pepper</li>
+  </ul>
+  <div class="step"><i>1</i><p>Toss the vegetables with oil, salt and pepper.</p></div>
+  <div class="step"><i>2</i><p>Roast them for 35–40 minutes, turning once, until the edges are brown and a knife slides in.</p></div>
+  <div class="step"><i>3</i><p>A teaspoon of honey in the last 5 minutes is optional. Sugar works if you have no honey. They are fine without either.</p></div>
+
+  <div class="tip panel">
+    <p class="note-label">Top tip</p>
+    <p>Save the pale ones. Tomorrow’s bubble and squeak wants the potatoes that did not get eaten, and any roots that are left.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>36</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas · trimmings</div>
+  </header>
+  <h1 class="small">Pigs, stuffing and gravy</h1>
+  <p class="lede">These go in when the chicken comes out to rest. If the pack gives a different time, follow the pack.</p>
+
+  <div class="rule"><h2>Pigs in blankets</h2><span>20–25 minutes · serves 2</span></div>
+  <ul class="clean ings">
+    <li>1 pack pigs in blankets, about 240g</li>
+  </ul>
+  <div class="step"><i>1</i><p>Tip them into a small tin in a single layer.</p></div>
+  <div class="step"><i>2</i><p>Roast at 200°C for 20–25 minutes, until the bacon is crisp and the sausage is hot in the middle.</p></div>
+  <div class="step"><i>3</i><p>Vegetarian: roast a pack of veggie sausages for the time on the pack. You do not need to wrap them.</p></div>
+
+  <div class="rule"><h2>Stuffing</h2><span>About 20 minutes · serves 2</span></div>
+  <ul class="clean ings">
+    <li>The rest of the 170g sage and onion stuffing mix</li>
+    <li>Water, as the pack says</li>
+  </ul>
+  <div class="step"><i>1</i><p>Stir the mix with the amount of water on the pack. If you used 4 tablespoons in the lentil roast, use what is left.</p></div>
+  <div class="step"><i>2</i><p>Spread it in a small oven dish and bake for about 20 minutes, until the top is set and browned.</p></div>
+
+  <div class="rule"><h2>Gravy</h2><span>5 minutes · serves 2</span></div>
+  <ul class="clean ings">
+    <li>Gravy granules, as the pack says, for about 300ml</li>
+    <li>Or the browned bits in the chicken tin, 1 tbsp plain flour, and 300ml water</li>
+  </ul>
+  <div class="step"><i>1</i><p>Make about 300ml of gravy from the granules, as the pack says. That is the reliable version in a student kitchen.</p></div>
+  <div class="step"><i>2</i><p>If you would rather use the tin: pour most of the fat out, leave the browned bits, stir in the flour and cook it for 1 minute. Add the water a splash at a time and simmer for 3 minutes.</p></div>
+  <div class="step"><i>3</i><p>Vegetarian: use the granules and water only. Do not use the chicken juices.</p></div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>37</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Christmas · dessert</div>
+  </header>
+  <h1 class="small">Apple and mincemeat crumble</h1>
+  <div class="meta-row">
+    <div class="panel" style="width: 62mm; height: 48mm; display: flex; align-items: flex-end;">
+      <p style="margin:0; font-family: Fraunces, Georgia, serif; font-size: 16pt; line-height: 1.15; color: #15543D;">Make it the evening before. Warm it while you carve.</p>
+    </div>
+    <div class="meta">
+      <p class="lbl">Time</p>
+      <p class="val">40 minutes</p>
+      <p class="lbl">Serves</p>
+      <p class="val">2, with breakfast leftover</p>
+      <p class="lbl">Meal type</p>
+      <p class="val">Dessert</p>
+      <p class="sub">For 4, double the fruit and the crumble and use a larger dish.</p>
+    </div>
+  </div>
+  <div class="rule"><h2>Ingredients</h2><span>For 2 people</span></div>
+  <ul class="clean ings">
+    <li>2 cooking apples, peeled and sliced</li>
+    <li>3 tbsp mincemeat</li>
+    <li>1 tsp sugar, if the apples are sharp</li>
+    <li>80g plain flour</li>
+    <li>40g cold butter, cubed</li>
+    <li>30g sugar</li>
+    <li>Ready-made custard, to serve</li>
+  </ul>
+  <div class="rule"><h2>Method</h2></div>
+  <div class="step"><i>1</i><p>Heat the oven to 200°C (180°C fan). Tumble the apples, mincemeat and the teaspoon of sugar into a small dish.</p></div>
+  <div class="step"><i>2</i><p>Rub the butter into the flour until it looks like breadcrumbs. Stir in the 30g sugar.</p></div>
+  <div class="step"><i>3</i><p>Scatter the crumbs over the fruit. Bake for 25–30 minutes, until the top is golden and the fruit is bubbling.</p></div>
+  <div class="step"><i>4</i><p>Cool, cover and fridge it if you are making it ahead. Warm it for 10 minutes at the end of dinner. Heat the custard as the pot says.</p></div>
+  <div class="tip">
+    <p class="note-label">Top tip</p>
+    <p>There is enough here for dessert and one breakfast. Eat the rest within 2 days. Custard, once opened, follows the date on the pot.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>38</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Festive week</div>
+  </header>
+  <h1 class="small">Seven days from one shop.</h1>
+  <p class="lede">Christmas Day through New Year’s Eve, written for 2. Cooked chicken keeps for two days in the fridge, so freeze on Friday night anything you will not eat by Sunday, and defrost it in the fridge for Monday. If the meat runs out, use beans or an egg. Rice is eaten the day it is cooked, or the next day if it was cooled quickly.</p>
+  <div class="day" style="margin-top: 4mm;">
+    <div></div>
+    <div class="kicker" style="padding: 1mm 2mm;">Breakfast</div>
+    <div class="kicker" style="padding: 1mm 2mm;">Lunch</div>
+    <div class="kicker" style="padding: 1mm 2mm;">Dinner</div>
+  </div>
+  <div class="day"><div class="pill">FRI<span>25 Dec</span></div><div class="cell">Yoghurt, banana and honey, or just banana</div><div class="cell">Cheese and tomato toastie</div><div class="cell">Roast dinner and crumble</div></div>
+  <div class="day"><div class="pill">SAT<span>26 Dec</span></div><div class="cell">Bubble and squeak with an egg</div><div class="cell">Chicken, stuffing and cranberry sandwich</div><div class="cell">Leftover chicken pie</div></div>
+  <div class="day"><div class="pill">SUN<span>27 Dec</span></div><div class="cell">Porridge: 40g oats and 200ml milk</div><div class="cell">Bubble cakes with salad</div><div class="cell">Christmas fried rice</div></div>
+  <div class="day"><div class="pill">MON<span>28 Dec</span></div><div class="cell">Toast and leftover crumble</div><div class="cell">Chicken soup with bread</div><div class="cell">Tomato pasta with chicken</div></div>
+  <div class="day"><div class="pill">TUE<span>29 Dec</span></div><div class="cell">Scrambled eggs on toast</div><div class="cell">Leftover soup</div><div class="cell">Jackets, beans and cheese</div></div>
+  <div class="day"><div class="pill">WED<span>30 Dec</span></div><div class="cell">Banana porridge</div><div class="cell">Hummus, carrot and cheese wrap</div><div class="cell">Lentil and vegetable soup</div></div>
+  <div class="day"><div class="pill">THU<span>31 Dec</span></div><div class="cell">Yoghurt and banana</div><div class="cell">Cheese and salad sandwich</div><div class="cell">Egg fried rice with the last vegetables</div></div>
+  <div class="panel" style="margin-top: 4mm;">
+    <p class="note-label">If you ate the lentil roast</p>
+    <p>Use slices of the roast in the sandwich and the pie, and skip the carcass soup. Make the lentil soup on Monday instead, and put beans or an egg in Thursday’s fried rice. Porridge, eggs and yoghurt follow the methods in the main plan.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>39</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Leftovers · recipes</div>
+  </header>
+  <h1 class="small">Using it up.</h1>
+  <p class="lede">Each of these is for 2. Cool cooked food within 1–2 hours, and reheat it until it is steaming hot all the way through. Reheat rice only once.</p>
+  <div class="cols">
+    <div class="mini">
+      <h3>Bubble and squeak</h3>
+      <p class="ings-line">300g leftover potatoes, a handful of leftover roots or stuffing, 1 tbsp oil, 2 eggs, salt and pepper.</p>
+      <div class="step"><i>1</i><p>Chop the potatoes and the roots. Fry them in the oil for 6–8 minutes, pressed into a cake, until the bottom is golden.</p></div>
+      <div class="step"><i>2</i><p>Turn the cake and fry the other side for about 4 minutes.</p></div>
+      <div class="step"><i>3</i><p>Fry the eggs and serve them on top. Any cake you do not eat becomes Sunday’s lunch.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Cranberry sandwich</h3>
+      <p class="ings-line">4 slices of bread, leftover chicken, 2 tbsp stuffing, 1 tbsp cranberry sauce, a little butter.</p>
+      <div class="step"><i>1</i><p>Butter the bread.</p></div>
+      <div class="step"><i>2</i><p>Layer chicken, stuffing and cranberry. Use lentil-roast slices if that was your main.</p></div>
+      <div class="step"><i>3</i><p>Eat it the day after cooking. Toast it if the bread has dried out.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Leftover chicken pie</h3>
+      <p class="ings-line">150g leftover chicken, 150g leftover vegetables, 150ml gravy, 300g leftover roast potatoes.</p>
+      <div class="step"><i>1</i><p>Heat the oven to 200°C. Mix the chicken, vegetables and gravy in a small dish.</p></div>
+      <div class="step"><i>2</i><p>Lay sliced potatoes on top and brush them with a little oil.</p></div>
+      <div class="step"><i>3</i><p>Bake for 20 minutes, until the gravy is bubbling and the top is crisp.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Christmas fried rice</h3>
+      <p class="ings-line">150g rice, 1 egg, a handful of leftover chicken and vegetables, 1 tsp oil, 1 tbsp soy sauce.</p>
+      <div class="step"><i>1</i><p>Cook the rice and spread it on a plate to cool it quickly. Eat it today, or fridge it and eat it tomorrow. No longer.</p></div>
+      <div class="step"><i>2</i><p>Fry the egg in the oil, break it up, and add the rice, chicken and vegetables.</p></div>
+      <div class="step"><i>3</i><p>Stir in the soy sauce and fry until the rice is steaming hot all the way through.</p></div>
+    </div>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>40</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Leftovers · recipes</div>
+  </header>
+  <h1 class="small">The rest of the week.</h1>
+  <p class="lede">Soup from the carcass is worth the hob time. The other three meals are there for when the meat has run out.</p>
+  <div class="cols">
+    <div class="mini">
+      <h3>Chicken soup</h3>
+      <p class="ings-line">1 carcass, 1 onion, 1 carrot, 1 litre water, salt and pepper, bread to serve.</p>
+      <div class="step"><i>1</i><p>Simmer the carcass, onion, carrot and water for 45 minutes.</p></div>
+      <div class="step"><i>2</i><p>Lift the bones out. Pull off any meat and put it back in the pot. Season it.</p></div>
+      <div class="step"><i>3</i><p>Cool it within 1–2 hours. Fridge it and eat it within 2 days, or freeze half. Reheat until steaming.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Tomato chicken pasta</h3>
+      <p class="ings-line">160g pasta, 1 tin chopped tomatoes, 100g leftover chicken, 1 tsp oil, salt, pepper and dried herbs.</p>
+      <div class="step"><i>1</i><p>Boil the pasta.</p></div>
+      <div class="step"><i>2</i><p>Simmer the tomatoes, chicken, oil and herbs for 8 minutes.</p></div>
+      <div class="step"><i>3</i><p>Toss it with the pasta. The chicken needs to be piping hot, not just warmed through.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Jackets, beans and cheese</h3>
+      <p class="ings-line">2 medium potatoes from the bag, half a tin of baked beans, 40g cheddar, a little oil.</p>
+      <div class="step"><i>1</i><p>Heat the oven to 200°C. Prick the potatoes, rub them with oil and bake for 50–60 minutes, until a knife slides in.</p></div>
+      <div class="step"><i>2</i><p>Heat the beans in a small pan.</p></div>
+      <div class="step"><i>3</i><p>Split the potatoes and add the beans and cheese.</p></div>
+    </div>
+    <div class="mini">
+      <h3>Lentil and vegetable soup</h3>
+      <p class="ings-line">80g red lentils, 1 onion, 1 carrot, 1 tbsp oil, 700ml water, 1 tsp dried sage, salt and pepper.</p>
+      <div class="step"><i>1</i><p>Fry the onion and carrot in the oil for 5 minutes.</p></div>
+      <div class="step"><i>2</i><p>Add the lentils, water and sage. Simmer for 20 minutes, until the lentils are soft.</p></div>
+      <div class="step"><i>3</i><p>Season it. Leave it chunky, or mash it with a fork if you want it smoother.</p></div>
+    </div>
+  </div>
+  <div class="tip panel">
+    <p class="note-label">Toastie, for Christmas Day lunch</p>
+    <p>Butter two slices of bread, fill them with cheddar and tomato, and fry them in a pan over a low heat until the cheese melts. Keep lunch small so dinner is the point of the day.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>41</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Shopping list</div>
+  </header>
+  <h1 class="small">One list. About £33.32.</h1>
+  <p class="lede">For 2 people, Christmas dinner and the seven days. Aldi or Tesco own-brand. Check your cupboard before you buy oil, flour, sugar, salt, pepper or dried herbs.</p>
+  <table style="margin-top: 3.5mm;">
+    <thead><tr><th>Buy</th><th>Pack</th><th class="price">Guide</th></tr></thead>
+    <tbody>
+      <tr class="aisle"><td colspan="2">Fruit and veg</td><td class="price">£8.26</td></tr>
+      <tr><td>Bananas</td><td>1 bunch</td><td class="price">£0.90</td></tr>
+      <tr><td>Tomatoes</td><td>6</td><td class="price">£0.89</td></tr>
+      <tr><td>Carrots</td><td>1kg</td><td class="price">£0.75</td></tr>
+      <tr><td>Parsnips</td><td>500g</td><td class="price">£0.74</td></tr>
+      <tr><td>Potatoes</td><td>2.5kg</td><td class="price">£2.25</td></tr>
+      <tr><td>Onions</td><td>1kg</td><td class="price">£0.85</td></tr>
+      <tr><td>Cooking apples</td><td>4–6</td><td class="price">£1.19</td></tr>
+      <tr><td>Salad leaves</td><td>1 bag</td><td class="price">£0.69</td></tr>
+      <tr class="aisle"><td colspan="2">Meat and chilled</td><td class="price">£14.85</td></tr>
+      <tr><td>Small whole chicken</td><td>about 1.3kg</td><td class="price">£3.49</td></tr>
+      <tr><td>Pigs in blankets</td><td>240g</td><td class="price">£1.99</td></tr>
+      <tr><td>Eggs</td><td>6</td><td class="price">£1.49</td></tr>
+      <tr><td>Cheddar</td><td>250g</td><td class="price">£2.29</td></tr>
+      <tr><td>Greek yoghurt</td><td>500g</td><td class="price">£1.15</td></tr>
+      <tr><td>Milk</td><td>2 pints</td><td class="price">£1.25</td></tr>
+      <tr><td>Butter</td><td>250g</td><td class="price">£1.85</td></tr>
+      <tr><td>Hummus</td><td>200g</td><td class="price">£0.89</td></tr>
+      <tr><td>Cranberry sauce</td><td>about 200g</td><td class="price">£0.45</td></tr>
+    </tbody>
+  </table>
+  <div class="panel" style="margin-top: 6mm;">
+    <p class="note-label">Continued</p>
+    <p>Fruit and veg £8.26. Meat and chilled £14.85. The cupboard aisle, and the £33.32 total, are on the next page.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>42</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Shopping list</div>
+  </header>
+  <h1 class="small">Cupboard, then the total.</h1>
+  <p class="lede">These are the packs that fill breakfasts, the crumble, the gravy and the later dinners. Add them to the fresh shop on the previous page.</p>
+  <table style="margin-top: 5mm;">
+    <thead><tr><th>Buy</th><th>Pack</th><th class="price">Guide</th></tr></thead>
+    <tbody>
+      <tr class="aisle"><td colspan="2">Cupboard</td><td class="price">£10.21</td></tr>
+      <tr><td>Sage and onion stuffing</td><td>170g</td><td class="price">£0.45</td></tr>
+      <tr><td>Gravy granules</td><td>300g</td><td class="price">£0.89</td></tr>
+      <tr><td>Mincemeat</td><td>about 400g</td><td class="price">£1.15</td></tr>
+      <tr><td>Ready-made custard</td><td>500g</td><td class="price">£0.59</td></tr>
+      <tr><td>Rolled oats</td><td>500g</td><td class="price">£0.75</td></tr>
+      <tr><td>Bread</td><td>2 loaves</td><td class="price">£1.50</td></tr>
+      <tr><td>Wraps</td><td>1 pack</td><td class="price">£0.95</td></tr>
+      <tr><td>Long-grain rice</td><td>500g</td><td class="price">£0.55</td></tr>
+      <tr><td>Pasta</td><td>500g</td><td class="price">£0.49</td></tr>
+      <tr><td>Chopped tomatoes</td><td>2 tins</td><td class="price">£0.80</td></tr>
+      <tr><td>Baked beans</td><td>1 tin</td><td class="price">£0.45</td></tr>
+      <tr><td>Red lentils</td><td>500g</td><td class="price">£0.99</td></tr>
+      <tr><td>Soy sauce</td><td>150ml</td><td class="price">£0.65</td></tr>
+      <tr class="total"><td colspan="2">Estimated total for 2 · £8.26 + £14.85 + £10.21</td><td class="price">£33.32</td></tr>
+    </tbody>
+  </table>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>43</span></footer>
+</section>
+
+<section class="sheet">
+  <header class="head">
+    <div class="brand"><img src="logo.jpg" alt="" /><span>MEALMATE</span></div>
+    <div class="kicker">Shopping list</div>
+  </header>
+  <h1 class="small">Adjusting the shop.</h1>
+  <p class="lede">The list you just read is the one to take for 2 people. Change whole packs, not imaginary half-packs.</p>
+  <table style="margin-top: 5mm;">
+    <thead><tr><th>Household</th><th>Change from the £33.32 list</th><th class="price">Guide</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1 person</td>
+        <td>Skip the wraps, buy one loaf instead of two, and buy one tin of tomatoes instead of two. You still buy a whole small chicken. Freeze meat you will not eat within 2 days.</td>
+        <td class="price">£31.22</td>
+      </tr>
+      <tr class="alt">
+        <td>3 people</td>
+        <td>Buy a chicken nearer 1.6kg (about £4.20), one extra loaf, a third tin of tomatoes, and move from 2 pints of milk to 4 (about £1.65). The 2.5kg of potatoes still covers the roast.</td>
+        <td class="price">about £36</td>
+      </tr>
+      <tr>
+        <td>4 people</td>
+        <td>Chicken at £4.69, a second pack of pigs, two extra loaves, a second cheddar, a second pack of apples, a second box of 6 eggs, a second yoghurt, a second 2 pints of milk, and a second pack of tomatoes (£0.89).</td>
+        <td class="price">£46.27</td>
+      </tr>
+      <tr class="alt">
+        <td>Vegetarian, for 2</td>
+        <td>Drop the chicken and the pigs. Add 300g mushrooms at about £0.99. The lentils on the list make the roast and Wednesday’s soup.</td>
+        <td class="price">£28.83</td>
+      </tr>
+      <tr>
+        <td>Turkey crown, for 2</td>
+        <td>Swap the £3.49 chicken for a small crown at about £13.99. Everything else stays.</td>
+        <td class="price">£43.82</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="panel" style="margin-top: 6mm;">
+    <p class="note-label">Not in the total</p>
+    <p>Cooking oil, plain flour, sugar, salt, pepper and dried sage or mixed herbs. Most kitchens already have them. If yours does not, add about £3. A spoon of honey for the carrots is optional, and banana is enough sweetness for the yoghurt.</p>
+  </div>
+  <div class="panel soft" style="margin-top: 4mm;">
+    <p class="note-label">Before you pay</p>
+    <p>Prices move, and a bigger pack is sometimes the only pack. Buy the size closest to the list and use the quantity pages in the main plan to scale the cooking. The figure on this page is a guide so you can budget the shop, not a promise of the till receipt.</p>
+  </div>
+  <footer class="foot"><span>MealMate · 7-day student meal plan</span><span>44</span></footer>
+</section>
+
+</body>
+</html>

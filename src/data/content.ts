@@ -83,7 +83,7 @@ export function subscriptionFaqAnswer(saleActive: boolean) {
 export const faqs: Faq[] = [
   {
     q: 'What is included in MealMate?',
-    a: 'A 7-day meal plan with breakfast, lunch and dinner for each day, 21 recipes with step-by-step instructions, an aisle-organised shopping list, a quantity calculator for one to four people, ingredient substitution and reuse guides, and a kitchen essentials checklist.',
+    a: 'A 7-day meal plan with breakfast, lunch and dinner for each day, 21 recipes with step-by-step instructions, an aisle-organised shopping list, a quantity calculator for one to four people, ingredient substitution and reuse guides, and a kitchen essentials checklist. The same PDF includes a budget Christmas dinner for one to four people, a vegetarian main, a Christmas Day timeline, and a seven-day leftover plan with its own shopping list.',
   },
   {
     q: 'What do I receive after purchasing?',

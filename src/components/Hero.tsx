@@ -78,6 +78,9 @@ export default function Hero() {
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> No subscription
             </span>
+            <span className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> Christmas plan included
+            </span>
           </div>
         </div>
 

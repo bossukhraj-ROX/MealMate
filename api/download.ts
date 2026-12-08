@@ -1,8 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import Stripe from 'stripe'
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-
-const PDF_PATHNAME = 'MEALMATE PLAN.pdf'
+import { ensurePublishedPlan, PDF_PATHNAME } from '../lib/publish-plan'
 
 function setCors(res: VercelResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -47,6 +46,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (session.payment_status !== 'paid') {
     return res.status(402).json({ error: 'Your payment has not been completed. Please complete your purchase to download the meal plan.' })
   }
+
+  await ensurePublishedPlan()
 
   try {
     const token = await issueSignedToken({
