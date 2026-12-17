@@ -33,7 +33,7 @@ export default function ProductPresentation() {
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <p className="section-label">Designed for real life</p>
           <h2 className="section-heading">Designed to be used, not left unopened.</h2>
-          <p className="mt-5 section-body">Keep your meal plan close at hand. Open it on your phone while shopping, view it on your laptop or print it for your kitchen.</p>
+          <p className="mt-5 section-body">Open the cookbook on your phone while you shop, on a laptop while you plan the week, or print a recipe for the kitchen.</p>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {contexts.map((ctx) => (

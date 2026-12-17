@@ -10,7 +10,7 @@ export default function RefundPage() {
     >
       <LegalCard number="01" title="In short">
         <p>
-          The 7-Day Student Meal Plan is a digital download, not a physical product. You normally have 14 days to cancel and get your money back. You lose that cancellation right only if you expressly consent to immediate supply and acknowledge that you lose it, and we then supply the file.
+          The MealMate cookbook is a digital download, not a physical product. You normally have 14 days to cancel and get your money back. You lose that cancellation right only if you expressly consent to immediate supply and acknowledge that you lose it, and we then supply the file.
         </p>
       </LegalCard>
       <LegalCard number="02" title="Who to contact">

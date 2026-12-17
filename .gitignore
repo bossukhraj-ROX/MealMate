@@ -1,2 +1,5 @@
 node_modules/
+dist/
 .env
+pdf/source/cookbook.html
+pdf/source/image-manifest.json

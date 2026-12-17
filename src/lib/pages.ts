@@ -12,22 +12,22 @@ export function scrollToHash(hash: string) {
 }
 
 export const SITE_DESCRIPTION =
-  'A one-off £3.99 PDF for students: 21 simple recipes, a 7-day meal plan, a Christmas dinner section and one aisle-by-aisle shopping list. Instant download. No subscription.'
+  'Discover the world through food. A one-off PDF cookbook: 20 cuisines, 40 main recipes, 10 breakfasts, a weekly planner and shopping lists. Instant download. No subscription.'
 
 export const PAGE_META: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'MealMate — 7-Day Student Meal Plan',
+    title: 'MealMate — Discover the world through food',
     description: SITE_DESCRIPTION,
   },
   '/privacy': {
     title: 'Privacy policy — MealMate',
     description:
-      'How MealMate uses personal data when you buy the 7-Day Student Meal Plan through Stripe, how long it is kept, and your UK GDPR rights.',
+      'How MealMate uses personal data when you buy the cookbook through Stripe, how long it is kept, and your UK GDPR rights.',
   },
   '/terms': {
     title: 'Terms of service — MealMate',
     description:
-      'Terms for buying the MealMate 7-Day Student Meal Plan: the £3.99 price, instant PDF download, and the 14-day cancellation right.',
+      'Terms for buying the MealMate cookbook: the £3.99 price, instant PDF download, and the 14-day cancellation right.',
   },
   '/refund': {
     title: 'Refund policy — MealMate',
@@ -36,10 +36,10 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
   },
   '/contact': {
     title: 'Contact — MealMate',
-    description: 'Email MealMate about a purchase, a download, or the 7-Day Student Meal Plan.',
+    description: 'Email MealMate about a purchase, a download, or the cookbook.',
   },
   '/success': {
     title: 'Your MealMate download',
-    description: 'Download the MealMate 7-Day Student Meal Plan after your payment is confirmed.',
+    description: 'Download the MealMate cookbook after your payment is confirmed.',
   },
 }

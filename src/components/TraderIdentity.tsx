@@ -2,7 +2,7 @@ export default function TraderIdentity() {
   return (
     <>
       <p>
-        MealMate (&quot;we&quot;, &quot;us&quot;) is the trading name of a sole trader in the United Kingdom. This shop sells one digital product: the 7-Day Student Meal Plan.
+        MealMate (&quot;we&quot;, &quot;us&quot;) is the trading name of a sole trader in the United Kingdom. This shop sells one digital product: the MealMate cookbook.
       </p>
       <p>
         Email{' '}

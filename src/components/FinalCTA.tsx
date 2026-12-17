@@ -28,10 +28,10 @@ export default function FinalCTA() {
 
       <div ref={ref} className={`relative z-10 mx-auto max-w-3xl px-6 text-center reveal ${isVisible ? 'is-visible' : ''}`}>
         <h2 className="font-serif text-3xl font-bold leading-tight text-forest-700 sm:text-4xl lg:text-5xl">
-          Make your next week of meals easier to organise.
+          Discover the world through food.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-forest-500">
-          Get 21 recipes, an organised shopping list and a budget Christmas dinner for one simple payment.
+          Forty international mains, ten breakfasts, a planner and shopping lists. One payment, then the PDF is yours.
         </p>
         <div className="mx-auto mt-8 flex max-w-xl flex-col items-center">
           <button

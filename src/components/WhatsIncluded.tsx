@@ -2,12 +2,12 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { BookOpen, ClipboardList, Calculator, RefreshCw, Recycle, UtensilsCrossed } from 'lucide-react'
 
 const components = [
-  { icon: BookOpen, title: '21 Recipes', description: 'Breakfast, lunch and dinner for seven days, with simple step-by-step instructions for every meal.' },
-  { icon: ClipboardList, title: 'Shopping List by Aisle', description: 'Every ingredient consolidated and grouped by supermarket aisle for one efficient trip.' },
-  { icon: Calculator, title: 'Quantity Calculator', description: 'Scale every recipe from one to four people with a simple multiplier table.' },
-  { icon: RefreshCw, title: 'Substitution Guide', description: 'Suggested alternatives for common dietary needs — vegetarian, dairy-free, gluten-free and more.' },
-  { icon: Recycle, title: 'Ingredient Reuse Map', description: 'See exactly where each ingredient is reused across recipes to cut waste and save money.' },
-  { icon: UtensilsCrossed, title: 'Kitchen Essentials Checklist', description: 'A practical list of useful kitchen equipment to have on hand before you start cooking.' },
+  { icon: BookOpen, title: '40 main recipes', description: 'Twenty cuisines, each with one meat dish and one complete vegetarian dish. Full UK quantities and beginner steps.' },
+  { icon: UtensilsCrossed, title: '10 breakfasts', description: 'Quick breakfasts with quantities, a cost per serving, and allergen notes. Not an afterthought.' },
+  { icon: ClipboardList, title: 'Shopping lists by aisle', description: 'A first pantry shop, plus a worked week grouped the way a UK supermarket is laid out.' },
+  { icon: Calculator, title: 'A weekly planner', description: 'A page you can print and write on, and one filled week that reuses ingredients across cuisines.' },
+  { icon: RefreshCw, title: 'Swaps that say what changes', description: 'Substitutes for expensive or hard-to-find ingredients, with allergens and dietary notes on every main.' },
+  { icon: Recycle, title: 'Leftovers, stored safely', description: 'How to turn dinner into lunch, when to freeze rice and chicken, and how to reheat food once.' },
 ]
 
 export default function WhatsIncluded() {
