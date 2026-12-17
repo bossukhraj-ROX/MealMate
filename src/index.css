@@ -1405,13 +1405,15 @@ html[data-sale] .glass-header.is-compact {
   .glass-header.is-compact,
   html[data-sale] .glass-header.is-compact {
     top: auto;
-    right: 50%;
+    right: 0.75rem;
     bottom: calc(13px + env(safe-area-inset-bottom, 0px));
-    left: auto;
+    left: 0.75rem;
     z-index: 70;
-    width: min(calc(100% - 28px), 430px);
+    width: auto;
+    max-width: 26.875rem;
+    margin-inline: auto;
     padding: 0;
-    transform: translateX(50%);
+    transform: none;
     transition:
       width 310ms var(--mm-ease),
       min-height 260ms var(--mm-ease),
@@ -1422,14 +1424,24 @@ html[data-sale] .glass-header.is-compact {
 
   .glass-header.is-compact,
   html[data-sale] .glass-header.is-compact {
-    width: min(calc(100% - 64px), 310px);
+    right: 1.25rem;
+    left: 1.25rem;
+    max-width: 21.25rem;
     min-height: 54px;
     opacity: .9;
-    transform: translateX(50%) translateY(8px);
+    transform: translateY(8px);
   }
 
   .glass-header .glass-nav.mm-toolbar {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .mm-logo-pill {
+    min-width: 0;
   }
 
   .mm-support-menu {
