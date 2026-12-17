@@ -1,4 +1,5 @@
-@font-face { font-family: Fraunces; src: url("fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: Newsreader; src: url("fonts/Newsreader-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+@font-face { font-family: Newsreader; src: url("fonts/Newsreader-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
 @font-face { font-family: Inter; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
 @font-face { font-family: Inter; src: url("fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
 @font-face { font-family: Inter; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
@@ -142,8 +143,8 @@ img { display: block; }
 .cover h1 {
   margin: 0;
   max-width: 175mm;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 42pt;
   line-height: 0.96;
   letter-spacing: -0.03em;
@@ -171,8 +172,8 @@ img { display: block; }
 .cover-stats li:last-child { border: 0; margin: 0; padding: 0; }
 .cover-stats b {
   display: block;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 20pt;
   line-height: 1;
   color: var(--forest);
@@ -192,7 +193,9 @@ img { display: block; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10mm 13mm 0;
+  height: 20mm;
+  padding: 0 13mm;
+  box-sizing: border-box;
 }
 .kicker {
   font-size: 8pt;
@@ -203,8 +206,8 @@ img { display: block; }
 }
 h1.display {
   margin: 6mm 13mm 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 32pt;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -219,7 +222,7 @@ h1.display {
 }
 .toc-wrap {
   position: absolute;
-  top: 42mm;
+  top: 56mm;
   left: 13mm;
   right: 13mm;
   bottom: 16mm;
@@ -244,9 +247,9 @@ h1.display {
 }
 .toc-name { font-size: 10pt; color: var(--ink); }
 .toc-name.main {
-  font-family: Fraunces, Georgia, serif;
+  font-family: Newsreader, Georgia, serif;
   font-size: 11.5pt;
-  font-weight: 560;
+  font-weight: 600;
   color: var(--forest);
 }
 .toc-name.sub { font-size: 9.5pt; color: #3E4A43; padding-left: 3.2mm; }
@@ -274,12 +277,12 @@ h1.display {
 .guide h1.display { font-size: 28pt; }
 .body {
   position: absolute;
-  top: 50mm;
+  top: 52mm;
   left: 13mm;
   right: 13mm;
   bottom: 16mm;
 }
-.body.tall { top: 36mm; }
+.body.tall { top: 42mm; }
 .prose p { margin: 0 0 3mm; font-size: 10.5pt; line-height: 1.45; color: var(--ink); }
 .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; }
 .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
@@ -290,8 +293,8 @@ h1.display {
 }
 .panel h2, .block h2, h2.sec {
   margin: 0 0 1.6mm;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 13pt;
   color: var(--forest);
 }
@@ -328,28 +331,60 @@ h1.display {
   border-radius: 2.2mm;
   padding: 2.4mm 2.8mm 2.6mm;
 }
-.pantry-card b { display: block; font-family: Fraunces, Georgia, serif; font-size: 11pt; font-weight: 560; color: var(--forest); }
+.pantry-card b { display: block; font-family: Newsreader, Georgia, serif; font-size: 11pt; font-weight: 600; color: var(--forest); }
 .pantry-card span { display: block; margin-top: 0.6mm; font-size: 8pt; line-height: 1.3; color: var(--muted); }
 
-table.clean { width: 100%; border-collapse: collapse; }
+table.clean { width: 100%; border-collapse: separate; border-spacing: 0; }
 table.clean th {
   text-align: left;
-  font-size: 7.5pt;
+  font-size: 7.4pt;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #F6F1E7;
   background: var(--forest);
-  padding: 2mm 2.4mm;
+  padding: 2.3mm 3mm;
   font-weight: 600;
+  vertical-align: bottom;
 }
+table.clean th:first-child { border-radius: 2mm 0 0 0; }
+table.clean th:last-child { border-radius: 0 2mm 0 0; }
 table.clean td {
   font-size: 8.2pt;
-  line-height: 1.25;
-  padding: 1.15mm 2.2mm;
-  vertical-align: top;
+  line-height: 1.3;
+  padding: 1.7mm 3mm;
+  vertical-align: middle;
   border-bottom: 0.25mm solid var(--line);
 }
-table.clean tr:nth-child(even) td { background: #F3F0E6; }
+table.clean tbody tr:last-child td { border-bottom: 0; }
+table.clean tr:nth-child(even) td { background: #F4F1E8; }
+table.clean td:first-child { font-weight: 650; color: var(--forest); }
+table.swaps { table-layout: fixed; }
+table.swaps th:nth-child(1), table.swaps td:nth-child(1) { width: 62mm; }
+table.swaps th:nth-child(2), table.swaps td:nth-child(2) { width: 58mm; }
+table.swaps td { padding: 1.05mm 2.4mm; vertical-align: middle; }
+.swap-item { display: flex; align-items: center; gap: 2.2mm; }
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+  flex: none;
+  height: 5.6mm;
+  padding: 0 1.7mm 0 1.1mm;
+  border-radius: 10mm;
+  font-family: Inter, sans-serif;
+  font-size: 6.4pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.cat svg { width: 3.3mm; height: 3.3mm; display: block; }
+.cat-spice { background: #F6E4CC; color: #8A4B12; }
+.cat-dairy { background: #F4EBE3; color: #6A4E3D; }
+.cat-citrus { background: #F8F1C4; color: #7A6410; }
+.cat-veg { background: #E3F0E4; color: #1D543D; }
+.cat-grain { background: #F3E6D0; color: #7A5420; }
+.cat-sauce { background: #F8E3DA; color: #8C3A28; }
 table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; color: var(--forest); }
 
 .banner {
@@ -366,13 +401,13 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   border-radius: 3mm;
   padding: 3.2mm 4mm;
 }
-.callout b { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 12pt; color: var(--forest); }
+.callout b { font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 12pt; color: var(--forest); }
 .callout p { margin: 1mm 0 0; font-size: 9.5pt; line-height: 1.35; }
 
 /* ---------- Breakfast ---------- */
 .bf-list {
   position: absolute;
-  top: 48mm;
+  top: 54mm;
   left: 11mm;
   right: 11mm;
   bottom: 14mm;
@@ -394,8 +429,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .bf-body { padding: 1.8mm 3.2mm 1.6mm 3mm; min-width: 0; }
 .bf-body h3 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 12pt;
   color: var(--forest);
   line-height: 1.05;
@@ -426,13 +461,14 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   text-transform: uppercase;
   color: var(--faint);
   font-weight: 700;
-  padding: 0 2mm 1mm;
+  padding: 1.6mm 2.4mm 1.8mm;
+  vertical-align: bottom;
 }
 .week td {
   background: var(--white);
   border-top: 0.3mm solid var(--line);
   border-bottom: 0.3mm solid var(--line);
-  padding: 1.6mm 2mm;
+  padding: 2mm 2.4mm;
   font-size: 8.4pt;
   line-height: 1.28;
   vertical-align: top;
@@ -454,7 +490,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .write-line { display: block; border-bottom: 0.3mm solid #E4D9C8; height: 5.2mm; margin-top: 0.6mm; }
 .week.roomy td { padding: 3.4mm 2.2mm; }
 .week.roomy .write-line { height: 8mm; }
-.tiny { margin-top: 3mm; font-size: 8.5pt; line-height: 1.35; color: var(--muted); }
+.tiny { margin-top: 2mm; font-size: 8.3pt; line-height: 1.32; color: var(--muted); }
 
 .shop-aisle {
   margin: 2.4mm 0 0.6mm;
@@ -467,9 +503,9 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .shop-row {
   display: grid;
   grid-template-columns: 4.2mm 1fr auto auto;
-  gap: 2mm;
+  gap: 2.2mm;
   align-items: center;
-  padding: 1.15mm 0;
+  padding: 1.05mm 0;
   border-bottom: 0.25mm solid var(--line);
   font-size: 9pt;
 }
@@ -491,7 +527,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   justify-content: space-between;
   align-items: baseline;
 }
-.total-bar b { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 16pt; }
+.total-bar b { font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 16pt; }
 .total-bar span { font-size: 9pt; }
 
 /* ---------- Cuisine opener ---------- */
@@ -518,8 +554,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 }
 .opener-copy h1 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 36pt;
   line-height: 0.95;
   letter-spacing: -0.03em;
@@ -568,8 +604,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .hero-copy .diet-pill { margin-left: 2mm; vertical-align: 0.4mm; }
 .dish-card h3 {
   margin: 0.6mm 0 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 12.5pt;
   line-height: 1.05;
   color: var(--forest);
@@ -590,7 +626,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   border-left: 1.2mm solid var(--accent);
   padding: 0.5mm 0 0.5mm 3.5mm;
 }
-.tech b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 12pt; color: var(--forest); }
+.tech b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 12pt; color: var(--forest); }
 .tech p { margin: 0.8mm 0 0; font-size: 9.5pt; line-height: 1.38; }
 
 /* ---------- Recipe ---------- */
@@ -613,8 +649,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 }
 .hero-copy h2 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 22pt;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -633,8 +669,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .badges .ico { margin: 0 auto 0.8mm; }
 .badges b {
   display: block;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 12pt;
   color: var(--forest);
   line-height: 1;
@@ -662,8 +698,8 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 }
 .cook h3 {
   margin: 0 0 2mm;
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
   font-size: 13pt;
   color: var(--forest);
 }
@@ -675,7 +711,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   overflow: hidden;
 }
 .ing-label {
-  margin: 1.4mm 0 0.2mm;
+  margin: 1mm 0 0.15mm;
   font-size: 7pt;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -688,7 +724,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   display: grid;
   grid-template-columns: 16mm 1fr;
   gap: 1.4mm;
-  padding: 0.62mm 0;
+  padding: 0.42mm 0;
   border-bottom: 0.25mm solid rgba(23, 56, 44, 0.12);
   font-size: 8.5pt;
   line-height: 1.22;
@@ -727,15 +763,15 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   position: absolute;
   left: 13mm;
   right: 13mm;
-  bottom: 12.5mm;
-  height: 56mm;
+  bottom: 16mm;
+  height: 64mm;
   background: var(--wash);
   border-radius: 3mm;
   padding: 2.4mm 3.4mm 2mm;
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 5mm;
-  row-gap: 1.1mm;
+  row-gap: 0.7mm;
   align-content: start;
 }
 .notes .wide { grid-column: 1 / -1; }
@@ -794,12 +830,12 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .cover-stats b { font-size: 16pt; }
 .cover-stats span { letter-spacing: 0.08em; }
 
-.sheet.recipe .recipe-title { position: absolute; top: 15mm; left: 13mm; right: 13mm; margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 18pt; line-height: 1.05; color: var(--forest); height: 12mm; overflow: hidden; }
-.sheet.recipe .recipe-dek { position: absolute; top: 28mm; left: 13mm; right: 13mm; margin: 0; font-size: 9.5pt; color: var(--muted); height: 6mm; overflow: hidden; }
-.sheet.recipe .badges { position: absolute; top: 35mm; left: 13mm; right: 13mm; margin: 0; }
-.sheet.recipe .hero { position: absolute; top: 49mm; left: 13mm; right: 13mm; width: auto; height: 44mm; border-radius: 3.2mm; overflow: hidden; }
-.sheet.recipe .hero img { width: 100%; height: 44mm; object-fit: cover; filter: none; }
-.sheet.recipe .cook { top: 96mm; bottom: 68mm; }
+.sheet.recipe .recipe-title { position: absolute; top: 24mm; left: 13mm; right: 13mm; margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 18pt; line-height: 1.05; color: var(--forest); height: 12mm; overflow: hidden; }
+.sheet.recipe .recipe-dek { position: absolute; top: 37mm; left: 13mm; right: 13mm; margin: 0; font-size: 9.5pt; color: var(--muted); height: 6mm; overflow: hidden; }
+.sheet.recipe .badges { position: absolute; top: 44mm; left: 13mm; right: 13mm; margin: 0; }
+.sheet.recipe .hero { position: absolute; top: 60mm; left: 13mm; right: 13mm; width: auto; height: 36mm; border-radius: 3.2mm; overflow: hidden; }
+.sheet.recipe .hero img { width: 100%; height: 36mm; object-fit: cover; filter: none; }
+.sheet.recipe .cook { top: 99mm; bottom: 83mm; }
 .sheet.recipe .notes { background: var(--sage); }
 
 .opener-hero { height: 78mm; }
@@ -808,10 +844,10 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .opener-main { top: 80mm; }
 .opener-id { display: flex; align-items: center; gap: 3mm; }
 .opener-id .eyebrow { margin: 0; font-size: 8pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.opener-id h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 28pt; line-height: 1; color: var(--forest); }
+.opener-id h1 { margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 28pt; line-height: 1; color: var(--forest); }
 .opener-id .flag { width: 8mm; height: 5.4mm; }
 
-.body.with-photo { bottom: 58mm; overflow: hidden; }
+.body.with-photo { bottom: 56mm; overflow: hidden; }
 .guide-note { position: absolute; left: 13mm; right: 13mm; bottom: 44mm; background: var(--sage); border-radius: 3mm; padding: 2.2mm 3.5mm; font-size: 9pt; line-height: 1.35; color: #24312B; }
 .guide-note b { color: var(--forest); }
 .guide-photo { position: absolute; left: 13mm; right: 13mm; bottom: 14mm; height: 28mm; border-radius: 3mm; overflow: hidden; }

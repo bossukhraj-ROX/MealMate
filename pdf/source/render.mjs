@@ -53,6 +53,10 @@ function images() {
   const list = [
     { file: 'cover.jpg', query: 'indian thali curry rice feast', alt: 'A table of home-cooked food' },
     { file: 'market.jpg', query: 'tomatoes onions peppers vegetables market', alt: 'Fresh vegetables' },
+    { file: 'guide-pantry.jpg', query: 'pantry jars', alt: 'Pantry jars and vegetables' },
+    { file: 'guide-shop.jpg', query: 'shopping ingredients', alt: 'Rice, lentils, lemons and spices' },
+    { file: 'guide-swaps.jpg', query: 'spice bowls', alt: 'Bowls of spices and dairy' },
+    { file: 'guide-fresh.jpg', query: 'fresh vegetables', alt: 'Tomatoes, peppers and herbs' },
   ]
   for (const cuisine of book.cuisines) {
     for (const recipe of cuisine.recipes) {
@@ -285,24 +289,60 @@ function shop(page) {
     .join('')
   return guide(
     page,
-    `<div class="banner"><img src="images/market.jpg" alt="" /></div>
-     <div class="cols-2">
+    `<div class="cols-2">
        <ol class="numlist">${tips}</ol>
        <div>
          <div class="callout"><b>Yellow stickers</b><p>${esc(book.yellowSticker)}</p></div>
          <div class="panel" style="margin-top:3.5mm"><h2>World food aisle</h2><p>${esc(book.worldFood)}</p></div>
        </div>
      </div>`,
+    {
+      photo: 'guide-shop.jpg',
+      note: '<b>One list, one trip.</b> Phone in hand, top to bottom. A second trip for a missing onion is where the money goes.',
+    },
   )
+}
+
+function swapBadge(item) {
+  const kind = {
+    Gochujang: 'spice',
+    Doubanjiang: 'spice',
+    Berbere: 'spice',
+    'Japanese curry block': 'spice',
+    Saffron: 'spice',
+    Paneer: 'dairy',
+    'Twaróg': 'dairy',
+    'Single cream': 'dairy',
+    Tamarind: 'citrus',
+    'Preserved lemon': 'citrus',
+    'Scotch bonnet': 'veg',
+    Plantain: 'veg',
+    Injera: 'grain',
+    'Couscous or bulgur': 'grain',
+    'Fish sauce': 'sauce',
+    Mirin: 'sauce',
+    'Dendê oil': 'sauce',
+    'Kecap manis': 'sauce',
+  }[item] || 'spice'
+  const label = { spice: 'Spice', dairy: 'Dairy', citrus: 'Acid', veg: 'Veg', grain: 'Grain', sauce: 'Sauce' }[kind]
+  const marks = {
+    spice: '<path d="M12 3.2l1.5 3.8 4 .6-3 2.6.9 3.9L12 12.2 8.6 14.1l.9-3.9-3-2.6 4-.6L12 3.2z" fill="currentColor"/>',
+    dairy: '<path d="M9 3.5h6l.8 4.2V18a2 2 0 0 1-2 2H10.2a2 2 0 0 1-2-2V7.7L9 3.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 9.2h7.6" stroke="currentColor" stroke-width="1.7"/>',
+    citrus: '<circle cx="12" cy="13" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V3.4M9.4 4.6 12 6.6l2.6-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    veg: '<path d="M6.2 17.8C11.2 16 15 11.2 18 5.2 13.2 6.8 9.2 11 6.2 17.8z" fill="currentColor"/>',
+    grain: '<path d="M12 20.5V4M12 8c2.6-1.6 4.6-1.5 6.4.2-2 1-4 1.6-6.4.6M12 12.2c-2.6-1.6-4.6-1.5-6.4.2 2 1 4 1.6 6.4.6M12 16.4c2.6-1.6 4.6-1.5 6.4.2-2 1-4 1.6-6.4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    sauce: '<path d="M10 3h4v2.6l1.6 1.8V18a2 2 0 0 1-2 2h-3.2a2 2 0 0 1-2-2V7.4L10 5.6V3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+  }
+  return `<span class="cat cat-${kind}"><svg viewBox="0 0 24 24" aria-hidden="true">${marks[kind]}</svg><b>${label}</b></span>`
 }
 
 function substitutions(page) {
   const rows = book.substitutions
-    .map((row) => `<tr><td>${esc(row.item)}</td><td>${esc(row.use)}</td><td>${esc(row.note)}</td></tr>`)
+    .map((row) => `<tr><td class="swap-item">${swapBadge(row.item)}<span>${esc(row.item)}</span></td><td>${esc(row.use)}</td><td>${esc(row.note)}</td></tr>`)
     .join('')
   return guide(
     page,
-    `<table class="clean"><thead><tr><th>If you can’t find</th><th>Use</th><th>What changes</th></tr></thead><tbody>${rows}</tbody></table>`,
+    `<table class="clean swaps"><thead><tr><th>If you can’t find</th><th>Use</th><th>What changes</th></tr></thead><tbody>${rows}</tbody></table>`,
     {
       photo: 'guide-swaps.jpg',
       note: '<b>How to use this.</b> Swaps on each recipe are for that dish. A vegetarian recipe here is its own meal.',
@@ -530,7 +570,7 @@ function creditsPage(page) {
         <div class="panel"><h2>This edition</h2><p>December 2026. Twenty cuisines, forty main recipes and ten breakfasts for a UK student kitchen. Photographs in this book are MealMate studio images, made for this edition.</p></div>
         <div class="panel"><h2>About the costs</h2><p>The bands are rough UK supermarket guides, not a till receipt and not a promise. Recipes are practical home versions. This book does not claim a test kitchen cooked every pot.</p></div>
       </div>
-      <div class="guide-note" style="position:relative;margin-top:8mm;bottom:auto"><b>Cook with care.</b> Cool food fast, keep the fridge at 5°C or below, and reheat until piping hot, only once.</div>
+      <div class="callout" style="margin-top:8mm"><b>Cook with care.</b><p>Cool food fast, keep the fridge at 5°C or below, and reheat until piping hot, only once.</p></div>
     </div>
     ${footer(page.n, 'Colophon')}
   </section>`
