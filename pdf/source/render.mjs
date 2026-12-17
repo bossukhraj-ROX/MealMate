@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { writeFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { book } from './data/book.mjs'
@@ -120,8 +120,34 @@ function ingredientList(items) {
     .join('')
 }
 
+function flag(id) {
+  const draw = {
+    indian: '<rect width="12" height="2.67" fill="#FF9933"/><rect y="2.67" width="12" height="2.66" fill="#fff"/><rect y="5.33" width="12" height="2.67" fill="#138808"/><circle cx="6" cy="4" r="0.7" fill="#000080"/>',
+    jamaican: '<rect width="12" height="8" fill="#009B3A"/><polygon points="0,0 6,4 0,8" fill="#000"/><polygon points="12,0 6,4 12,8" fill="#000"/><polygon points="6,0.6 11.2,4 6,7.4 0.8,4" fill="#FED100"/>',
+    mexican: '<rect width="4" height="8" fill="#006847"/><rect x="4" width="4" height="8" fill="#fff"/><rect x="8" width="4" height="8" fill="#CE1126"/>',
+    italian: '<rect width="4" height="8" fill="#009246"/><rect x="4" width="4" height="8" fill="#fff"/><rect x="8" width="4" height="8" fill="#CE2B37"/>',
+    chinese: '<rect width="12" height="8" fill="#DE2910"/><polygon points="2.2,1.2 2.5,2.1 3.4,2.1 2.7,2.6 3,3.5 2.2,3 1.4,3.5 1.7,2.6 1,2.1 1.9,2.1" fill="#FFDE00"/>',
+    thai: '<rect width="12" height="1.6" fill="#A51931"/><rect y="1.6" width="12" height="1.6" fill="#fff"/><rect y="3.2" width="12" height="1.6" fill="#2D2A4A"/><rect y="4.8" width="12" height="1.6" fill="#fff"/><rect y="6.4" width="12" height="1.6" fill="#A51931"/>',
+    greek: '<rect width="12" height="8" fill="#0D5EAF"/><rect y="0.9" width="12" height="0.9" fill="#fff"/><rect y="2.7" width="12" height="0.9" fill="#fff"/><rect y="4.5" width="12" height="0.9" fill="#fff"/><rect y="6.3" width="12" height="0.9" fill="#fff"/><rect width="4.4" height="4.4" fill="#0D5EAF"/><rect x="1.8" width="0.8" height="4.4" fill="#fff"/><rect y="1.8" width="4.4" height="0.8" fill="#fff"/>',
+    japanese: '<rect width="12" height="8" fill="#fff"/><circle cx="6" cy="4" r="2.1" fill="#BC002D"/>',
+    nigerian: '<rect width="4" height="8" fill="#008751"/><rect x="4" width="4" height="8" fill="#fff"/><rect x="8" width="4" height="8" fill="#008751"/>',
+    moroccan: '<rect width="12" height="8" fill="#C1272D"/><polygon points="6,1.6 6.5,3.2 8.2,3.2 6.8,4.2 7.3,5.8 6,4.8 4.7,5.8 5.2,4.2 3.8,3.2 5.5,3.2" fill="#006233"/>',
+    korean: '<rect width="12" height="8" fill="#fff"/><circle cx="6" cy="4" r="1.7" fill="#CD2E3A"/><path d="M6 2.3a1.7 1.7 0 0 1 0 3.4 0.85 0.85 0 0 0 0-1.7 0.85 0.85 0 0 1 0-1.7z" fill="#0047A0"/>',
+    turkish: '<rect width="12" height="8" fill="#E30A17"/><circle cx="5" cy="4" r="1.8" fill="#fff"/><circle cx="5.6" cy="4" r="1.45" fill="#E30A17"/>',
+    lebanese: '<rect width="12" height="2.2" fill="#EE161F"/><rect y="2.2" width="12" height="3.6" fill="#fff"/><rect y="5.8" width="12" height="2.2" fill="#EE161F"/><polygon points="6,3 6.5,4.4 6,5.6 5.5,4.4" fill="#00A651"/>',
+    spanish: '<rect width="12" height="2" fill="#AA151B"/><rect y="2" width="12" height="4" fill="#F1BF00"/><rect y="6" width="12" height="2" fill="#AA151B"/>',
+    vietnamese: '<rect width="12" height="8" fill="#DA251D"/><polygon points="6,1.8 6.6,3.6 8.5,3.6 7,4.7 7.6,6.5 6,5.4 4.4,6.5 5,4.7 3.5,3.6 5.4,3.6" fill="#FF0"/>',
+    ethiopian: '<rect width="12" height="2.67" fill="#078930"/><rect y="2.67" width="12" height="2.66" fill="#FCDD09"/><rect y="5.33" width="12" height="2.67" fill="#DA121A"/><circle cx="6" cy="4" r="0.8" fill="#0F47AF"/>',
+    polish: '<rect width="12" height="4" fill="#fff"/><rect y="4" width="12" height="4" fill="#DC143C"/>',
+    brazilian: '<rect width="12" height="8" fill="#009C3B"/><polygon points="6,1.1 11,4 6,6.9 1,4" fill="#FFDF00"/><circle cx="6" cy="4" r="1.35" fill="#002776"/>',
+    malaysian: '<rect width="12" height="8" fill="#fff"/><rect width="12" height="1.15" fill="#CC0001"/><rect y="2.3" width="12" height="1.15" fill="#CC0001"/><rect y="4.6" width="12" height="1.15" fill="#CC0001"/><rect y="6.85" width="12" height="1.15" fill="#CC0001"/><rect width="6" height="4.6" fill="#010066"/><circle cx="2.6" cy="2.2" r="0.9" fill="#FFCC00"/>',
+    french: '<rect width="4" height="8" fill="#0055A4"/><rect x="4" width="4" height="8" fill="#fff"/><rect x="8" width="4" height="8" fill="#EF4135"/>',
+  }
+  return `<span class="flag">${`<svg viewBox="0 0 12 8">${draw[id] || ''}</svg>`}</span>`
+}
+
 function footer(n, label) {
-  return `<footer class="foot"><span class="foot-brand"><img src="logo.jpg" alt="" /><span>MealMate</span><span class="edition">Dec 2026</span></span><span>${esc(label)}</span><b>${n}</b></footer>`
+  return `<footer class="foot"><span class="foot-brand"><img src="logo.jpg" alt="" /><span>MealMate</span><span class="edition">· Dec 2026</span></span><span>${esc(label)}</span><b>${n}</b></footer>`
 }
 
 function brand(light = false) {
@@ -129,38 +155,32 @@ function brand(light = false) {
 }
 
 function cover() {
-  const tiles = [
-    'chicken-tikka-masala.jpg',
-    'thai-green-chicken-curry.jpg',
-    'jollof-chicken.jpg',
-    'black-bean-enchiladas.jpg',
-    'palak-paneer.jpg',
-    'tofu-pad-thai.jpg',
-    'chicken-souvlaki.jpg',
-    'nasi-lemak-chicken.jpg',
-    'mapo-tofu.jpg',
-    'shakshuka-for-one.jpg',
-    'chicken-apricot-tagine.jpg',
-    'punjabi-chole.jpg',
+  const features = [
+    [icon('serves'), 'Meat and vegetarian', 'Two complete mains for every cuisine.'],
+    [icon('prep'), 'A clear weekly plan', 'Cook in fours, then eat the leftovers safely.'],
+    [icon('budget'), 'Rough UK budgets', 'Supermarket bands, not penny promises.'],
   ]
   return `<section class="sheet cover">
     <header class="cover-mast">
       ${brand(false)}
-      <span>Edition · Dec 2026</span>
+      <p class="cover-tag">20 cuisines<br />40 main recipes<br />10 breakfasts</p>
     </header>
-    <div class="cover-mosaic">
-      ${tiles.map((file) => `<img src="images/${file}" alt="" />`).join('')}
+    <div class="cover-split">
+      <div class="cover-copy">
+        <p class="cover-kicker">A student cookbook</p>
+        <h1>Discover the world through food.</h1>
+        <p class="position">Affordable international recipes made simple for student life.</p>
+        <ul class="cover-features">
+          ${features.map(([mark, title, body]) => `<li><span class="badge">${mark}</span><div><b>${title}</b><span>${body}</span></div></li>`).join('')}
+        </ul>
+      </div>
+      <img class="cover-hero" src="images/cover.jpg" alt="" />
     </div>
-    <div class="cover-card">
-      <p class="cover-kicker">A student cookbook</p>
-      <h1>Discover the<br />world through<br />food.</h1>
-      <p class="position">Affordable international recipes made simple for student life.</p>
-      <ul class="cover-stats">
-        <li><b>20</b><span>Cuisines</span></li>
-        <li><b>40</b><span>Main recipes</span></li>
-        <li><b>10</b><span>Breakfasts</span></li>
-      </ul>
-    </div>
+    <ul class="cover-stats">
+      <li><span class="badge">${icon('serves')}</span><div><b>20</b><span>Cuisines</span></div></li>
+      <li><span class="badge">${icon('cook')}</span><div><b>40</b><span>Main recipes</span></div></li>
+      <li><span class="badge">${icon('prep')}</span><div><b>10</b><span>Breakfasts</span></div></li>
+    </ul>
   </section>`
 }
 
@@ -178,7 +198,7 @@ function contentsPage(n, side, pages) {
     .filter((_, index) => (side === 'left' ? index < 10 : index >= 10))
     .map((cuisine) => {
       const rows = [
-        `<div class="toc-row"><span class="toc-name main"><i class="swatch" style="background:${cuisine.accent}"></i>${esc(cuisine.name)}</span><span class="toc-dots"></span><span class="toc-num">${byId[cuisine.id]}</span></div>`,
+        `<div class="toc-row"><span class="toc-name main">${flag(cuisine.id)}${esc(cuisine.name)}</span><span class="toc-dots"></span><span class="toc-num">${byId[cuisine.id]}</span></div>`,
         ...cuisine.recipes.map((recipe) => tocRow(recipe.title, byId[recipe.id], 'sub')),
       ]
       return `<div class="cuisine-block">${rows.join('')}</div>`
@@ -197,7 +217,7 @@ function contentsPage(n, side, pages) {
   const rightCol =
     side === 'left'
       ? ''
-      : `<p class="toc-label">Breakfasts</p>${breakfasts}<p class="toc-label">Also in the book</p>${start}${tocRow('Photograph credits', byId.credits)}`
+      : `<p class="toc-label">Breakfasts</p>${breakfasts}<p class="toc-label">Also in the book</p>${start}${tocRow('A note from MealMate', byId.credits)}`
 
   const columns =
     side === 'left'
@@ -213,12 +233,19 @@ function contentsPage(n, side, pages) {
   </section>`
 }
 
-function guide(page, inner) {
+function guide(page, inner, extras = {}) {
+  const photo = extras.photo
+    ? `<div class="guide-photo"><img src="images/${extras.photo}" alt="" /></div>`
+    : ''
+  const note = extras.note ? `<div class="guide-note">${extras.note}</div>` : ''
+  const cls = photo ? ' with-photo' : ''
   return `<section class="sheet guide">
     <header class="top">${brand()}<div class="kicker">${esc(page.kicker)}</div></header>
     <h1 class="display">${esc(page.title)}</h1>
     ${page.lede ? `<p class="lede">${esc(page.lede)}</p>` : ''}
-    <div class="body${page.lede ? '' : ' tall'}">${inner}</div>
+    <div class="body${page.lede ? '' : ' tall'}${cls}">${inner}</div>
+    ${note}
+    ${photo}
     ${footer(page.n, page.kicker)}
   </section>`
 }
@@ -246,8 +273,10 @@ function pantry(page) {
   const cards = book.pantry
     .map((item) => `<article class="pantry-card"><b>${esc(item.name)}</b><span>${esc(item.note)}</span></article>`)
     .join('')
-  return guide(page, `<div class="pantry-grid">${cards}</div>
-    <p class="tiny">Buy the jar once. A teaspoon in a recipe is costed as a share of that jar, not a new jar every time. The pantry shopping list is the actual first shop.</p>`)
+  return guide(page, `<div class="pantry-grid">${cards}</div>`, {
+    photo: 'guide-pantry.jpg',
+    note: '<b>Buy the jar once.</b> A teaspoon in a recipe is a share of that jar. The pantry shopping list is the first shop.',
+  })
 }
 
 function shop(page) {
@@ -273,8 +302,11 @@ function substitutions(page) {
     .join('')
   return guide(
     page,
-    `<table class="clean"><thead><tr><th>If you can’t find</th><th>Use</th><th>What changes</th></tr></thead><tbody>${rows}</tbody></table>
-     <p class="tiny">Swaps on each recipe are for that dish. This table is the cupboard version. A vegetarian recipe in this book is its own meal — don’t just delete the meat from the other one.</p>`,
+    `<table class="clean"><thead><tr><th>If you can’t find</th><th>Use</th><th>What changes</th></tr></thead><tbody>${rows}</tbody></table>`,
+    {
+      photo: 'guide-swaps.jpg',
+      note: '<b>How to use this.</b> Swaps on each recipe are for that dish. A vegetarian recipe here is its own meal.',
+    },
   )
 }
 
@@ -282,7 +314,10 @@ function waste(page) {
   const cards = book.reuseStories
     .map((story) => `<article class="panel"><h2>${esc(story.title)}</h2><p>${esc(story.body)}</p></article>`)
     .join('')
-  return guide(page, `<div class="cols-2">${cards}</div><div class="callout"><b>The freezer is the second fridge</b><p>${esc(book.freezerRule)}</p></div>`)
+  return guide(page, `<div class="cols-2">${cards}</div>`, {
+    photo: 'guide-fresh.jpg',
+    note: `<b>The freezer is the second fridge.</b> ${esc(book.freezerRule)}`,
+  })
 }
 
 function breakfastPage(page, items) {
@@ -305,6 +340,7 @@ function breakfastPage(page, items) {
     <h1 class="display">${esc(page.title)}</h1>
     <p class="lede">${esc(page.lede)}</p>
     <div class="bf-list">${cards}</div>
+    <div class="guide-note simple-note"><b>Keeping it simple is key.</b> One person, ordinary shops, and a meal you can cook before the day runs away.</div>
     ${footer(page.n, 'Breakfasts')}
   </section>`
 }
@@ -339,22 +375,44 @@ function planner(page) {
   )
 }
 
+function weekPhoto(label) {
+  const pairs = [
+    [/chole/i, 'punjabi-chole.jpg'],
+    [/toastie/i, 'cheese-chilli-toastie.jpg'],
+    [/tikka/i, 'chicken-tikka-masala.jpg'],
+    [/omelette/i, 'masala-omelette.jpg'],
+    [/mujadara/i, 'mujadara.jpg'],
+    [/yoghurt/i, 'yoghurt-honey-orange.jpg'],
+    [/porridge/i, 'apple-cinnamon-porridge.jpg'],
+    [/black bean/i, 'black-bean-breakfast-taco.jpg'],
+    [/tinga/i, 'chicken-tinga-tacos.jpg'],
+    [/pancake/i, 'banana-oat-pancakes.jpg'],
+    [/shakshuka/i, 'shakshuka-for-one.jpg'],
+    [/tortilla/i, 'tortilla-de-patatas.jpg'],
+  ]
+  const hit = pairs.find(([pattern]) => pattern.test(label))
+  return hit ? hit[1] : 'cover.jpg'
+}
+
+function glanceCell(name, note) {
+  return `<td class="meal glance"><img src="images/${weekPhoto(name)}" alt="" /><div><b>${esc(name)}</b><span>${esc(note)}</span></div></td>`
+}
+
 function filledWeek(page) {
   const rows = book.week
     .map(
       (day) => `<tr>
         <td>${esc(day.day)}</td>
-        <td class="meal"><b>${esc(day.breakfast)}</b><span>${esc(day.breakfastNote)}</span></td>
-        <td class="meal"><b>${esc(day.lunch)}</b><span>${esc(day.lunchNote)}</span></td>
-        <td class="meal"><b>${esc(day.dinner)}</b><span>${esc(day.dinnerNote)}</span></td>
-        <td class="meal"><b>${esc(day.keep)}</b></td>
+        ${glanceCell(day.breakfast, day.breakfastNote)}
+        ${glanceCell(day.lunch, day.lunchNote)}
+        ${glanceCell(day.dinner, day.dinnerNote)}
       </tr>`,
     )
     .join('')
   return guide(
     page,
-    `<table class="week">
-      <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>That night</th></tr></thead>
+    `<table class="week glance-week">
+      <thead><tr><th></th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
     <div class="callout"><b>${esc(book.weekTitle)}</b><p>${esc(book.weekNote)}</p></div>`,
@@ -401,13 +459,9 @@ function opener(page, cuisine) {
     <div class="opener-hero">
       <div class="stripe"></div>
       <img src="images/${esc(cuisine.hero)}.jpg" alt="" />
-      <div class="shade"></div>
-      <div class="opener-copy">
-        <p class="eyebrow">${esc(cuisine.region)} · two dinners</p>
-        <h1>${esc(cuisine.name)}</h1>
-      </div>
     </div>
     <div class="opener-main">
+      <div class="opener-id">${flag(cuisine.id)}<div><p class="eyebrow">${esc(cuisine.region)} · two dinners</p><h1>${esc(cuisine.name)}</h1></div></div>
       <p class="intro">${esc(cuisine.intro)}</p>
       <div class="pair">${cards}</div>
       <div class="shared">
@@ -432,16 +486,12 @@ function recipePage(page, cuisine, recipe) {
       return `<li><i>${index + 1}</i><p><b>${esc(lead)}</b> ${esc(rest)}</p></li>`
     })
     .join('')
-  return `<section class="sheet is-${kind}" style="--accent:${cuisine.accent};--wash:${cuisine.wash}">
+  return `<section class="sheet recipe is-${kind}" style="--accent:${cuisine.accent};--wash:${cuisine.sage || '#E5EFE6'}">
+    <header class="top">${brand()}<div class="crumb">${flag(cuisine.id)}<span>${esc(cuisine.name)}</span>${dietPill(recipe.diet)}</div></header>
+    <h2 class="recipe-title">${esc(recipe.title)}</h2>
+    <p class="recipe-dek">${esc(recipe.blurb)}</p>
     <div class="hero">
-      <div class="stripe"></div>
       <img src="images/${esc(recipe.id)}.jpg" alt="" />
-      <div class="shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">${esc(cuisine.name)} ${dietPill(recipe.diet)}</p>
-        <h2>${esc(recipe.title)}</h2>
-        <p class="dek">${esc(recipe.blurb)}</p>
-      </div>
     </div>
     <div class="badges">
       <div>${icon('prep')}<b>${esc(recipe.prep)}</b><span>Prep</span></div>
@@ -470,37 +520,19 @@ function recipePage(page, cuisine, recipe) {
   </section>`
 }
 
-function shortCreator(value) {
-  let creator = String(value || 'Photographer unnamed')
-  creator = creator.replace(/<[^>]+>/g, ' ')
-  creator = creator.replace(/https?:\/\/\S+/g, ' ')
-  creator = creator.split(/[|·(]| would |appreciate|This file|This image/i)[0]
-  creator = creator.replace(/\s+/g, ' ').trim()
-  if (creator.length > 42) creator = `${creator.slice(0, 40).trim()}…`
-  return creator || 'Photographer unnamed'
-}
-
-function sourceHost(value) {
-  try {
-    return new URL(value).hostname.replace(/^www\./, '')
-  } catch {
-    return ''
-  }
-}
-
-function creditsPage(page, credits) {
-  const blocks = credits
-    .map((credit) => {
-      const host = sourceHost(credit.source)
-      return `<p class="credit"><b>${esc(credit.alt)}</b>${esc(shortCreator(credit.creator))} · ${esc(credit.license)}${host ? ` · ${esc(host)}` : ''}</p>`
-    })
-    .join('')
+function creditsPage(page) {
   return `<section class="sheet">
-    <header class="top">${brand()}<div class="kicker">Credits</div></header>
-    <h1 class="display">Photographs</h1>
-    <p class="lede">Pictures are stored in the file, so the book opens offline. Costs are late-2026 UK supermarket estimates, not a till receipt. These are home recipes for a student kitchen, not a test-kitchen claim.</p>
-    <div class="credit-grid">${blocks}</div>
-    ${footer(page.n, 'Credits')}
+    <header class="top">${brand()}<div class="kicker">Colophon</div></header>
+    <h1 class="display">A note from MealMate</h1>
+    <p class="lede">Discover the world through food. Affordable international recipes made simple for student life.</p>
+    <div class="body">
+      <div class="cols-2">
+        <div class="panel"><h2>This edition</h2><p>December 2026. Twenty cuisines, forty main recipes and ten breakfasts for a UK student kitchen. Photographs in this book are MealMate studio images, made for this edition.</p></div>
+        <div class="panel"><h2>About the costs</h2><p>The bands are rough UK supermarket guides, not a till receipt and not a promise. Recipes are practical home versions. This book does not claim a test kitchen cooked every pot.</p></div>
+      </div>
+      <div class="guide-note" style="position:relative;margin-top:8mm;bottom:auto"><b>Cook with care.</b> Cool food fast, keep the fridge at 5°C or below, and reheat until piping hot, only once.</div>
+    </div>
+    ${footer(page.n, 'Colophon')}
   </section>`
 }
 
@@ -553,7 +585,7 @@ function buildPages() {
   return pages
 }
 
-function renderPage(page, pages, credits) {
+function renderPage(page, pages) {
   if (page.kind === 'cover') return cover()
   if (page.kind === 'contents') return contentsPage(page.n, page.side, pages)
   if (page.kind === 'welcome') return welcome(page)
@@ -572,7 +604,7 @@ function renderPage(page, pages, credits) {
   if (page.kind === 'pantry-shop') return shopList(page, book.pantryShop)
   if (page.kind === 'opener') return opener(page, page.cuisine)
   if (page.kind === 'recipe') return recipePage(page, page.cuisine, page.recipe)
-  if (page.kind === 'credits') return creditsPage(page, credits)
+  if (page.kind === 'credits') return creditsPage(page)
   throw new Error(`Unknown page ${page.kind}`)
 }
 
@@ -584,9 +616,6 @@ if (manifestOnly) {
 }
 
 audit()
-const creditsPath = path.join(here, 'credits.json')
-if (!existsSync(creditsPath)) throw new Error('Missing pdf/source/credits.json. Run scripts/fetch-cookbook-images.py')
-const credits = JSON.parse(readFileSync(creditsPath, 'utf8'))
 for (const image of manifest) {
   const file = path.join(here, 'images', image.file)
   if (!existsSync(file)) throw new Error(`Missing image ${image.file}`)
@@ -600,7 +629,7 @@ const html = `<!DOCTYPE html>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-${pages.map((page) => renderPage(page, pages, credits)).join('\n')}
+${pages.map((page) => renderPage(page, pages)).join('\n')}
 </body>
 </html>`
 writeFileSync(path.join(here, 'cookbook.html'), html)

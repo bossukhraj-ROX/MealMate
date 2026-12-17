@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild pdf/mealmate-plan.pdf from pdf/source.
-# Photographs must already be in pdf/source/images (see scripts/fetch-cookbook-images.py).
+# Photographs must already be in pdf/source/images.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
