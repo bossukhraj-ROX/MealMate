@@ -3,8 +3,7 @@ import Navbar from './components/Navbar'
 import SaleBanner from './components/SaleBanner'
 import Hero from './components/Hero'
 import CuisineShowcase from './components/CuisineShowcase'
-import InsideBook from './components/InsideBook'
-import Budget from './components/Budget'
+import PreviewStrip from './components/PreviewStrip'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
@@ -60,8 +59,11 @@ export default function App() {
   else if (path !== '/') page = <NotFoundPage />
 
   return (
-    <div className="site-shell">
-      <a className="skip" href="#top">
+    <div className="min-h-screen">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-forest-600 focus:px-3 focus:py-2 focus:text-ivory"
+      >
         Skip to content
       </a>
       <SaleBanner />
@@ -77,8 +79,7 @@ function Home() {
     <>
       <Hero />
       <CuisineShowcase />
-      <InsideBook />
-      <Budget />
+      <PreviewStrip />
       <FAQ />
       <FinalCTA />
     </>

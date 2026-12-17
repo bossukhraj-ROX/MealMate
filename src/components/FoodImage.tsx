@@ -12,7 +12,7 @@ export default function FoodImage({ name, alt, className, priority = false }: Fo
       <img
         src={`/images/${name}.jpg`}
         alt={alt}
-        className={className}
+        className={`block w-full ${className ?? ''}`}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
       />
