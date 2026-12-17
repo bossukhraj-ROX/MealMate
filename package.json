@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pdf": "bash scripts/build-meal-plan-pdf.sh"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",

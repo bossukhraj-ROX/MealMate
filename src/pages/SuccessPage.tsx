@@ -8,7 +8,7 @@ type ErrorReason = 'missing' | 'invalid' | 'unpaid' | 'expired' | 'server'
 const errorMessages: Record<ErrorReason, string> = {
   missing: "We couldn't find your payment details. Please use the link from your email receipt or return to the home page to start again.",
   invalid: 'Your payment session could not be verified. Please check your email for a receipt or try again.',
-  unpaid: 'Your payment has not been completed yet. Please complete your purchase to download the meal plan.',
+  unpaid: 'Your payment has not been completed yet. Please complete your purchase to download the cookbook.',
   expired: 'Your download link has expired. Please refresh the page to get a new one, or return to the home page to start again.',
   server: 'Something went wrong on our end. Please try again in a moment, or return to the home page.',
 }
@@ -105,14 +105,14 @@ export default function SuccessPage() {
                 Payment successful
               </h1>
               <p className="mt-4 text-lg text-forest-500">
-                Your MealMate 7-Day Student Meal Plan is ready, including the Christmas section.
+                Your MealMate cookbook is ready: 20 cuisines, 40 main recipes, breakfasts, a planner and shopping lists.
               </p>
             </div>
 
             {downloadUrl && (
               <a
                 href={downloadUrl}
-                download="MEALMATE-7-Day-Meal-Plan.pdf"
+                download="MEALMATE-Cookbook.pdf"
                 className="btn-primary mt-4 text-lg"
               >
                 Download your MealMate plan

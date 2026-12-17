@@ -8,7 +8,7 @@ MEALMATE helps students and young adults plan affordable, practical meals.
 
 ## First product
 
-The 7-Day Student Meal Plan.
+The MealMate cookbook: 20 cuisines, 40 main recipes, breakfasts, a planner and shopping lists. Rebuild the PDF with `bash scripts/build-meal-plan-pdf.sh`.
 
 ## Technology
 

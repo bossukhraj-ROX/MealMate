@@ -40,15 +40,15 @@ export default function Hero() {
         <div>
           <div className="hero-enter hero-enter-delay-1 mb-6 inline-flex items-center gap-2 rounded-full bg-sage-100 px-4 py-2 border border-sage-200">
             <Sparkles size={16} className="text-forest-500" />
-            <span className="text-sm font-medium text-forest-600">The 7-Day Student Meal Plan</span>
+            <span className="text-sm font-medium text-forest-600">A student cookbook</span>
           </div>
 
           <h1 className="hero-enter hero-enter-delay-2 font-serif text-4xl font-bold leading-[1.1] text-forest-600 sm:text-5xl lg:text-6xl">
-            Eating well shouldn&apos;t be this difficult.
+            Discover the world through food.
           </h1>
 
           <p className="hero-enter hero-enter-delay-3 mt-6 max-w-xl text-lg leading-relaxed text-grey-green sm:text-xl">
-            Seven days of simple meals, 21 recipes and one organised shopping list. Plan your meals, organise your ingredients and make student cooking simpler.
+            Affordable international recipes made simple for student life. Twenty cuisines, forty main recipes, ten breakfasts, a weekly planner and shopping lists.
           </p>
 
           <div className="hero-enter hero-enter-delay-4 mt-8 flex flex-col items-start gap-3">
@@ -79,7 +79,7 @@ export default function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> No subscription
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> Christmas plan included
+              <span className="h-1.5 w-1.5 rounded-full bg-lime-accent" /> Meat and vegetarian mains
             </span>
           </div>
         </div>
@@ -102,8 +102,8 @@ export default function Hero() {
             </div>
 
             <div className="absolute -top-4 -right-3 rounded-2xl bg-white px-5 py-3 shadow-xl border border-border-warm float-anim" style={{ animationDelay: '2s' }}>
-              <p className="font-serif text-2xl font-bold leading-none text-forest-600">21</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-grey-green">Recipes</p>
+              <p className="font-serif text-2xl font-bold leading-none text-forest-600">40</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wider text-grey-green">Main recipes</p>
             </div>
 
             <div className="absolute -right-8 bottom-16 h-28 w-28 overflow-hidden rounded-2xl shadow-xl ring-2 ring-white float-anim" style={{ animationDelay: '4s' }}>

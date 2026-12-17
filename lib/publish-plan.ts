@@ -12,7 +12,7 @@ export const PDF_PATHNAME = 'MEALMATE PLAN.pdf'
  */
 const LEGACY_PATHNAME = 'MEAL MATE OFFICIAL PLAN .pdf'
 const VERSION_PATH = 'mealmate-plan.version'
-const PLAN_VERSION = 'christmas-2026-1'
+const PLAN_VERSION = 'world-kitchen-2026-1'
 
 async function readBundledPlan(): Promise<Buffer> {
   const here = path.dirname(fileURLToPath(import.meta.url))

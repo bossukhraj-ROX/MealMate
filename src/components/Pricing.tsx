@@ -5,13 +5,12 @@ import { ButtonPrice, CheckoutHint, DisplayPrice } from './SalePrice'
 import AppLink from './AppLink'
 
 const included = [
-  '21 recipes — breakfast, lunch & dinner',
-  'Shopping list organised by aisle',
-  'Quantity calculator for 1–4 people',
-  'Substitution guide',
-  'Ingredient reuse map',
-  'Kitchen essentials checklist',
-  'Christmas dinner, timeline and leftover week',
+  '40 mains across 20 cuisines',
+  'A meat dish and a vegetarian dish in each',
+  '10 breakfasts, costed per serving',
+  'Weekly planner and an example budget week',
+  'Shopping lists grouped by aisle',
+  'Swaps, allergens and storage notes',
 ]
 
 export default function Pricing() {
@@ -42,10 +41,10 @@ export default function Pricing() {
         <div className="mx-auto max-w-lg">
           <div className="glass-panel overflow-hidden rounded-3xl p-8 sm:p-10">
             <p className="mb-4 inline-flex items-center rounded-full border border-sage-200 bg-sage-100 px-3 py-1 text-sm font-medium text-forest-600">
-              New: Christmas meal plan included
+              20 cuisines · 40 main recipes
             </p>
             <p className="font-serif text-lg font-medium text-forest-400">
-              The 7-Day Student Meal Plan
+              The MealMate Cookbook
             </p>
 
             <div className="mt-4 flex items-end gap-2">
@@ -58,7 +57,7 @@ export default function Pricing() {
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-forest-500">
-              21 recipes, an organised shopping list, and a budget Christmas dinner with a leftover week.
+              Discover the world through food: affordable international recipes for student life, in one PDF.
             </p>
 
             <button
@@ -66,7 +65,7 @@ export default function Pricing() {
               onClick={goToCheckout}
               className="btn-primary btn-glow mt-8 w-full text-lg"
             >
-              <span className="text-balance text-center">Get My Meal Plan — <ButtonPrice /></span>
+              <span className="text-balance text-center">Get the cookbook — <ButtonPrice /></span>
               <ArrowRight size={20} className="shrink-0" />
             </button>
             <PurchaseConsent align="center" className="mt-3" />

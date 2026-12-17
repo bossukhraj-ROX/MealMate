@@ -3,23 +3,22 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { Sun, Sandwich, Moon, ShoppingCart, RefreshCw, Recycle, Check, Users } from 'lucide-react'
 
 const shoppingAisles = [
-  { name: 'Produce', items: ['Spinach', 'Tomatoes', 'Avocado', 'Bananas', 'Sweet potatoes'] },
-  { name: 'Bakery', items: ['Wholemeal bread', 'Tortilla wraps'] },
-  { name: 'Dairy', items: ['Eggs', 'Greek yoghurt', 'Cheddar cheese'] },
-  { name: 'Pantry', items: ['Pasta', 'Rice', 'Lentils', 'Honey', 'Olive oil'] },
+  { name: 'Produce', items: ['Onions', 'Garlic', 'Coriander', 'Tomatoes', 'Limes'] },
+  { name: 'Meat and dairy', items: ['Chicken thighs', 'Yoghurt', 'Eggs', 'Cheddar'] },
+  { name: 'Cupboard', items: ['Basmati', 'Green lentils', 'Tortillas', 'Chopped tomatoes'] },
 ]
 
 const substitutions = [
-  { original: 'Chicken', alternative: 'Tofu or chickpeas', note: 'For vegetarian versions' },
-  { original: "Cow's milk", alternative: 'Oat or soya milk', note: 'For dairy-free diets' },
-  { original: 'Regular pasta', alternative: 'Gluten-free pasta', note: 'For gluten-free needs' },
-  { original: 'Honey', alternative: 'Maple syrup', note: 'For vegan diets' },
+  { original: 'Berbere', alternative: 'Paprika, chilli, cumin', note: 'A red stew, not the real blend' },
+  { original: 'Gochujang', alternative: 'Miso, chilli, sugar', note: 'Flatter, still savoury' },
+  { original: 'Couscous', alternative: 'Rice', note: 'Then follow the rice rule' },
+  { original: 'Fish sauce', alternative: 'Soy and lime', note: 'Only where the recipe allows it' },
 ]
 
 const reuseExamples = [
-  { ingredient: 'Spinach', usedIn: 'Monday lunch, Tuesday dinner, Friday lunch' },
-  { ingredient: 'Eggs', usedIn: 'Tuesday breakfast, Friday dinner, Saturday breakfast' },
-  { ingredient: 'Pasta', usedIn: 'Monday dinner, Thursday dinner, Sunday dinner' },
+  { ingredient: 'Chicken thighs', usedIn: 'Tikka on Monday, tinga on Thursday, from one pack' },
+  { ingredient: 'Onions and cumin', usedIn: 'Tikka, mujadara and tinga' },
+  { ingredient: 'Rice', usedIn: 'Eat tomorrow, or freeze the same night and reheat once' },
 ]
 
 const mealTypes = [
@@ -29,16 +28,16 @@ const mealTypes = [
 ] as const
 
 const sampleDay = [
-  { meal: 'Overnight oats with banana & honey', time: 'Breakfast' },
-  { meal: 'Chicken & avocado wrap', time: 'Lunch' },
-  { meal: 'One-pot tomato pasta with basil', time: 'Dinner' },
+  { meal: 'Peanut overnight oats', time: 'Breakfast' },
+  { meal: 'Tikka, reheated once', time: 'Lunch' },
+  { meal: 'Mujadara with yoghurt', time: 'Dinner' },
 ]
 
 const recipeLabels = [
+  { img: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Chicken tikka' },
   { img: 'https://images.pexels.com/photos/128865/pexels-photo-128865.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Overnight oats' },
-  { img: 'https://images.pexels.com/photos/7936680/pexels-photo-7936680.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Chicken wrap' },
-  { img: 'https://images.pexels.com/photos/1438672/pexels-photo-1438672.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Tomato pasta' },
-  { img: 'https://images.pexels.com/photos/4451874/pexels-photo-4451874.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Scrambled eggs' },
+  { img: 'https://images.pexels.com/photos/4958946/pexels-photo-4958946.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Mujadara' },
+  { img: 'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Pancakes' },
 ]
 
 function PlanStage() {
@@ -51,10 +50,10 @@ function PlanStage() {
       </div>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h3 className="font-serif text-2xl font-bold text-forest-600 sm:text-3xl">21 recipes across breakfast, lunch and dinner.</h3>
-          <p className="mt-4 text-base leading-relaxed text-grey-green">Every meal for seven days, organised in advance. No last-minute decisions — just open the plan and cook.</p>
+          <h3 className="font-serif text-2xl font-bold text-forest-600 sm:text-3xl">Forty mains, and a week that reuses the shop.</h3>
+          <p className="mt-4 text-base leading-relaxed text-grey-green">Each cuisine has a meat dish and a vegetarian dish that stands on its own. The planner shows one way to cook four pots and eat all week.</p>
           <div className="card mt-8 p-6">
-            <p className="font-serif text-sm font-bold uppercase tracking-wider text-grey-green">Monday — Sample</p>
+            <p className="font-serif text-sm font-bold uppercase tracking-wider text-grey-green">Tuesday — from the example week</p>
             <div className="mt-4 space-y-3">
               {sampleDay.map((item) => {
                 const mealType = mealTypes.find((m) => m.label === item.time)
@@ -122,7 +121,7 @@ function ShopStage() {
         </div>
         <div className="order-1 lg:order-2">
           <h3 className="font-serif text-2xl font-bold text-forest-600 sm:text-3xl">Know what you need before you reach the supermarket.</h3>
-          <p className="mt-4 text-base leading-relaxed text-grey-green">Every ingredient from all 21 meals is consolidated into one list, grouped by aisle. Take it on your phone or print it — one trip, nothing forgotten.</p>
+          <p className="mt-4 text-base leading-relaxed text-grey-green">The example week is one list, grouped by aisle, with an estimated basket total. A second list is the pantry you buy once: cumin, soy, rice, lentils, oil.</p>
           <div className="mt-8 space-y-4">
             <div className="flex items-start gap-3">
               <div className="icon-badge flex-shrink-0"><ShoppingCart size={20} /></div>
@@ -143,10 +142,10 @@ function PrepareStage() {
   const { ref, isVisible } = useScrollReveal()
   const [people, setPeople] = useState(1)
   const quantities = {
-    pasta: `${100 * people}g`,
-    eggs: people === 1 ? '2' : `${2 * people}`,
-    spinach: `${50 * people}g`,
-    sauce: `${3 * people} tbsp`,
+    'chicken thighs': `${150 * people}g`,
+    'natural yoghurt': `${40 * people}g`,
+    'basmati rice': `${75 * people}g`,
+    'single cream': `${25 * people}ml`,
   }
 
   return (
@@ -157,15 +156,15 @@ function PrepareStage() {
       </div>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h3 className="font-serif text-2xl font-bold text-forest-600 sm:text-3xl">Make more informed use of the ingredients in your plan.</h3>
-          <p className="mt-4 text-base leading-relaxed text-grey-green">Swap ingredients confidently with the substitution guide, and see exactly where each ingredient is reused across the week.</p>
+          <h3 className="font-serif text-2xl font-bold text-forest-600 sm:text-3xl">Cook four portions. Eat them across the week.</h3>
+          <p className="mt-4 text-base leading-relaxed text-grey-green">Mains serve four. Halve them, or box them: one for tonight, one for tomorrow, two for the freezer. Rice is the stricter rule.</p>
 
           <div className="card mt-8 p-6">
             <div className="mb-4 flex items-center gap-2">
               <Users size={18} className="text-forest-500" />
               <p className="font-serif text-sm font-bold uppercase tracking-wider text-forest-600">Quantity Calculator</p>
             </div>
-            <p className="mb-4 text-xs text-grey-green">One-pot tomato pasta with basil</p>
+            <p className="mb-4 text-xs text-grey-green">Chicken tikka masala — main ingredients, scaled</p>
             <div className="mb-5 flex gap-2">
               {[1, 2, 3, 4].map((n) => (
                 <button key={n} onClick={() => setPeople(n)}
@@ -184,7 +183,7 @@ function PrepareStage() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-grey-green">Tap a number to scale the recipe. The full plan calculates quantities for every meal this way.</p>
+            <p className="mt-3 text-xs text-grey-green">Tap a number to scale these ingredients. In the cookbook the full recipe serves four, which is the useful batch.</p>
           </div>
         </div>
 
@@ -230,8 +229,8 @@ export default function ProductShowcase() {
       <div ref={ref} className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto mb-20 max-w-2xl text-center">
           <p className="section-label">The product</p>
-          <h2 className="section-heading">Your week, thoughtfully organised.</h2>
-          <p className="mt-5 section-body">Three stages — plan, shop, prepare — all in one practical guide.</p>
+          <h2 className="section-heading">Plan it, shop it, cook it.</h2>
+          <p className="mt-5 section-body">Twenty cuisines in one PDF: choose a dish, shop the aisle list, then turn the leftovers into lunch.</p>
         </div>
         <div className="space-y-24 lg:space-y-32">
           <PlanStage />

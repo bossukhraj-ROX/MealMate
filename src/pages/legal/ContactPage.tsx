@@ -7,7 +7,7 @@ export default function ContactPage() {
     <LegalLayout
       kicker="Contact"
       title="We’re here to help."
-      description="Questions about a purchase, a download, or the 7-Day Student Meal Plan? Send a message and we’ll help as soon as we can."
+      description="Questions about a purchase, a download, or the cookbook? Send a message and we’ll help as soon as we can."
     >
       <article className="legal-card legal-contact-hero">
         <Mail className="text-forest-600" size={22} aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { mealPlan } from '../data/content'
+import { cuisines, mealPlan } from '../data/content'
 import { Sun, Sandwich, Moon } from 'lucide-react'
 
 const mealTypes = [
@@ -18,9 +18,16 @@ export default function MealPlan() {
     <section id="meal-plan" className="section-padding" ref={ref}>
       <div className={`section-container reveal ${isVisible ? 'is-visible' : ''}`}>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="section-label">Sample meal plan</p>
-          <h2 className="section-heading">A week of real, doable meals.</h2>
-          <p className="mt-4 section-body">Here&apos;s a taste of what&apos;s inside. Tap a day to see what&apos;s on the menu.</p>
+          <p className="section-label">Twenty cuisines</p>
+          <h2 className="section-heading">A week that crosses borders.</h2>
+          <p className="mt-4 section-body">One example from the cookbook: Indian, Lebanese, Mexican and Spanish food from a single shop. Tap a day.</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            {cuisines.map((name) => (
+              <li key={name} className="rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-forest-600">
+                {name}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="mt-12 flex flex-wrap justify-center gap-2 sm:gap-3">
           {mealPlan.map((d, i) => (
@@ -53,7 +60,7 @@ export default function MealPlan() {
             )
           })}
         </div>
-        <p className="mt-8 text-center text-sm text-grey-green">This is a sample. The full plan includes recipes, quantities and substitutions for every meal.</p>
+        <p className="mt-8 text-center text-sm text-grey-green">This is the example week. The PDF has the full recipes, quantities, costs and the other sixteen cuisines.</p>
       </div>
     </section>
   )

@@ -44,8 +44,8 @@ export default function Footer() {
         </AppLink>
 
         <div className="mm-footer-signature">
-          <p className="mm-footer-kicker">Student meal plans</p>
-          <p className="mm-footer-tagline">Simple meals, one shopping list, one payment.</p>
+          <p className="mm-footer-kicker">A student cookbook</p>
+          <p className="mm-footer-tagline">Discover the world through food.</p>
         </div>
 
         <nav className="mm-footer-socials" aria-label="MealMate social media">
