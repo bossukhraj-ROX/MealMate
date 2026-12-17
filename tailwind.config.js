@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#F8F7F1',
+        ivory: '#F7F5EE',
         sage: {
           DEFAULT: '#E9EFE5',
           50: '#F2F6F0',
@@ -42,7 +42,7 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['Fraunces', 'Georgia', 'serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {

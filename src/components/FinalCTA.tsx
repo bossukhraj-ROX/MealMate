@@ -1,55 +1,39 @@
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import { ArrowRight } from 'lucide-react'
+import FoodImage from './FoodImage'
 import PurchaseConsent from './PurchaseConsent'
-import { ButtonPrice, CheckoutHint } from './SalePrice'
+import { CheckoutHint } from './SalePrice'
+import { goToCheckout } from '../lib/checkout'
+import { SALE } from '../data/sale'
+import { useSaleActive } from '../hooks/useSale'
+
+const strip = [
+  { name: 'jollof-chicken', alt: 'Jollof rice with roast chicken.' },
+  { name: 'jerk-chicken-rice-peas', alt: 'Jerk chicken with rice and peas.' },
+  { name: 'weeknight-chicken-pho', alt: 'Weeknight chicken pho.' },
+]
 
 export default function FinalCTA() {
-  const { ref, isVisible } = useScrollReveal()
-
-  const goToCheckout = () => {
-    const link = import.meta.env.VITE_STRIPE_PAYMENT_LINK_URL
-    if (link) {
-      window.location.href = link
-    }
-  }
+  const sale = useSaleActive()
 
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28">
-      {/* Cinematic background */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.pexels.com/photos/5645095/pexels-photo-5645095.jpeg?auto=compress&cs=tinysrgb&h=800&w=1600"
-          alt=""
-          className="h-full w-full object-cover opacity-10"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory via-ivory/90 to-ivory" />
-      </div>
-
-      <div ref={ref} className={`relative z-10 mx-auto max-w-3xl px-6 text-center reveal ${isVisible ? 'is-visible' : ''}`}>
-        <h2 className="font-serif text-3xl font-bold leading-tight text-forest-700 sm:text-4xl lg:text-5xl">
-          Discover the world through food.
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-forest-500">
-          Forty international mains, ten breakfasts, a planner and shopping lists. One payment, then the PDF is yours.
-        </p>
-        <div className="mx-auto mt-8 flex max-w-xl flex-col items-center">
-          <button
-            type="button"
-            onClick={goToCheckout}
-            className="btn-primary btn-glow max-w-full text-lg"
-          >
-            <span className="text-balance text-center">
-              Get MealMate — <ButtonPrice />
-            </span>
-            <ArrowRight size={20} className="shrink-0" />
-          </button>
-          <CheckoutHint align="center" className="mt-3" />
-          <PurchaseConsent align="center" className="mt-3" />
+    <section className="close">
+      <div className="wrap">
+        <div className="close-strip" aria-hidden="true">
+          {strip.map((photo) => (
+            <FoodImage key={photo.name} name={photo.name} alt="" />
+          ))}
         </div>
-        <p className="mt-4 text-sm text-forest-400">
-          Instant download. No subscription. No account needed.
+        <p className="kicker">Instant PDF</p>
+        <h2>Discover the world through food.</h2>
+        <p className="lede">
+          Seventy-six pages, twenty cuisines, on your phone before the next shop. {sale ? SALE.salePrice : SALE.listPrice}, once.
         </p>
+        <div className="hero-actions">
+          <button type="button" className="buy" onClick={goToCheckout}>
+            Download the PDF — {sale ? SALE.salePrice : SALE.listPrice}
+          </button>
+        </div>
+        <CheckoutHint />
+        <PurchaseConsent />
       </div>
     </section>
   )

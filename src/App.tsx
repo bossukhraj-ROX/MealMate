@@ -2,11 +2,9 @@ import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import SaleBanner from './components/SaleBanner'
 import Hero from './components/Hero'
-import ProductShowcase from './components/ProductShowcase'
-import ProductPresentation from './components/ProductPresentation'
-import MealPlan from './components/MealPlan'
-import WhatsIncluded from './components/WhatsIncluded'
-import Pricing from './components/Pricing'
+import CuisineShowcase from './components/CuisineShowcase'
+import InsideBook from './components/InsideBook'
+import Budget from './components/Budget'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
@@ -62,7 +60,10 @@ export default function App() {
   else if (path !== '/') page = <NotFoundPage />
 
   return (
-    <div className="min-h-screen">
+    <div className="site-shell">
+      <a className="skip" href="#top">
+        Skip to content
+      </a>
       <SaleBanner />
       <Navbar />
       <main>{page}</main>
@@ -75,11 +76,9 @@ function Home() {
   return (
     <>
       <Hero />
-      <ProductShowcase />
-      <ProductPresentation />
-      <MealPlan />
-      <WhatsIncluded />
-      <Pricing />
+      <CuisineShowcase />
+      <InsideBook />
+      <Budget />
       <FAQ />
       <FinalCTA />
     </>

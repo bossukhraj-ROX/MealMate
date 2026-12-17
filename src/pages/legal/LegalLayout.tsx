@@ -32,7 +32,7 @@ export function LegalCard({
 
 export default function LegalLayout({ kicker, title, description, children }: LegalLayoutProps) {
   return (
-    <article className="legal-sheet px-4 pb-28 pt-28 lg:px-6 lg:pb-20 lg:pt-44">
+    <article className="legal-sheet px-4 pb-20 pt-10 lg:px-6 lg:pb-16 lg:pt-14">
       <div className="mx-auto max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-forest-500">{kicker}</p>
         <h1 className="mt-3 text-balance font-serif text-4xl font-bold text-forest-700 sm:text-5xl">{title}</h1>
