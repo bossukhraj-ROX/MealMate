@@ -649,13 +649,14 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 
 .cook {
   position: absolute;
-  top: 92mm;
+  top: 90mm;
   left: 13mm;
   right: 13mm;
-  bottom: 74mm;
+  bottom: 80mm;
   display: grid;
   grid-template-columns: 70mm 1fr;
   gap: 5mm;
+  overflow: hidden;
 }
 .cook h3 {
   margin: 0 0 2mm;
@@ -667,11 +668,12 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 .ing-card {
   background: var(--wash);
   border-radius: 3mm;
-  padding: 3mm 3.2mm 2mm;
+  padding: 2.4mm 3.2mm 1.8mm;
   height: 100%;
+  overflow: hidden;
 }
 .ing-label {
-  margin: 2.2mm 0 0.4mm;
+  margin: 1.4mm 0 0.2mm;
   font-size: 7pt;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -684,10 +686,10 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   display: grid;
   grid-template-columns: 16mm 1fr;
   gap: 1.4mm;
-  padding: 0.95mm 0;
+  padding: 0.62mm 0;
   border-bottom: 0.25mm solid rgba(23, 56, 44, 0.12);
-  font-size: 8.8pt;
-  line-height: 1.25;
+  font-size: 8.5pt;
+  line-height: 1.22;
 }
 .ings li:last-child { border-bottom: 0; }
 .ings .qty { font-weight: 700; color: var(--forest); font-variant-numeric: tabular-nums; }
@@ -724,7 +726,7 @@ table.clean td.num { text-align: right; font-variant-numeric: tabular-nums; whit
   left: 13mm;
   right: 13mm;
   bottom: 12.5mm;
-  height: 58mm;
+  height: 56mm;
   background: var(--wash);
   border-radius: 3mm;
   padding: 2.4mm 3.4mm 2mm;
