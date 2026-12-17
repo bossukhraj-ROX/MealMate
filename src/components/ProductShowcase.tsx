@@ -28,14 +28,14 @@ const mealTypes = [
 ] as const
 
 const sampleDay = [
-  { meal: 'Peanut overnight oats', time: 'Breakfast' },
+  { meal: 'Masala omelette', time: 'Breakfast' },
   { meal: 'Tikka, reheated once', time: 'Lunch' },
   { meal: 'Mujadara with yoghurt', time: 'Dinner' },
 ]
 
 const recipeLabels = [
   { img: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Chicken tikka' },
-  { img: 'https://images.pexels.com/photos/128865/pexels-photo-128865.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Overnight oats' },
+  { img: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Punjabi chole' },
   { img: 'https://images.pexels.com/photos/4958946/pexels-photo-4958946.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Mujadara' },
   { img: 'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&h=400&w=400', label: 'Pancakes' },
 ]

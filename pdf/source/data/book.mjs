@@ -4,22 +4,27 @@ import { cuisinesB } from './cuisines-b.mjs'
 
 const breakfasts = [
   {
-    id: 'peanut-overnight-oats',
-    title: 'Peanut overnight oats',
-    time: '5 min, plus overnight',
+    id: 'punjabi-chole',
+    title: 'Punjabi chole with yoghurt',
+    time: '25 min',
     serves: 1,
-    diet: 'Vegetarian · milk, gluten, peanuts',
-    imageQuery: 'overnight oats banana peanut butter jar',
+    diet: 'Vegetarian · milk, gluten',
+    imageQuery: 'chana masala chickpea curry yoghurt',
     ingredients: [
-      i('50g', 'oats', 6),
-      i('120ml', 'milk', 9),
-      i('1', 'banana', 18),
-      i('15g', 'peanut butter', 8),
-      i('a pinch', 'cinnamon', 1),
+      i('200g', 'tinned chickpeas, drained', 25),
+      i('½', 'onion, plus a few slices of red onion', 12),
+      i('1', 'garlic clove and 5g ginger', 6),
+      i('100g', 'chopped tomatoes', 12),
+      i('½ tsp', 'cumin, coriander and chilli', 4),
+      i('1 tsp', 'oil', 2),
+      i('60g', 'natural yoghurt', 12),
+      i('1', 'pitta or small paratha', 18),
+      i('a few sprigs', 'coriander', 15),
     ],
     steps: [
-      'Stir the oats, milk, peanut butter and cinnamon in a jar.',
-      'Refrigerate overnight. In the morning, slice the banana on top.',
+      'Fry the chopped onion in the oil for 4 minutes. Add garlic, ginger and the spices for 30 seconds.',
+      'Add tomatoes and chickpeas with a pinch of salt and 3 tbsp water. Simmer 12 minutes, mashing a few chickpeas so the sauce thickens.',
+      'Warm the pitta. Serve the chole with cool yoghurt, red onion and coriander. This keeps in the fridge for 3 days. Reheat the chickpeas until piping hot. Do not reheat the yoghurt.',
     ],
   },
   {
@@ -201,7 +206,7 @@ const breakfasts = [
 ]
 
 const disclaimer =
-  'Prices are UK supermarket estimates for late 2026, mostly Aldi, Lidl, Tesco and Asda own-brand. They are a guide for the amount on the list, not a guaranteed till total. Yellow-sticker and world-food prices move. Check the shelf.'
+  'Bands are rough UK supermarket budget guides for late 2026, mostly Aldi, Lidl, Tesco and Asda own-brand. They are not a till receipt. Yellow-sticker and world-food prices move. Check the shelf.'
 
 export const book = {
   cuisines: [...cuisinesA, ...cuisinesB],
@@ -212,7 +217,7 @@ export const book = {
     { id: 'shop', kind: 'shop', toc: 'start', kicker: 'Shopping', title: 'Shop like a student', lede: 'The same onion costs less if you know which aisle, which sticker, and which tin is worth it.' },
     { id: 'subs', kind: 'subs', toc: 'start', kicker: 'Substitutions', title: 'When you can’t find it', lede: 'A substitute changes the dish. These are the honest ones. Each recipe also has a swap for that pot.' },
     { id: 'waste', kind: 'waste', toc: 'start', kicker: 'Waste less', title: 'Use it twice', lede: 'The saving is not a new recipe. It is the second meal from a pot you already cooked, kept safely.' },
-    { id: 'breakfasts-a', kind: 'breakfasts', toc: 'start', kicker: 'Breakfasts', title: 'Ten breakfasts', lede: 'Each one is for one person, with a UK cost estimate. Costs assume ordinary own-brand shops, not a café.' },
+    { id: 'breakfasts-a', kind: 'breakfasts', toc: 'start', kicker: 'Breakfasts', title: 'Ten breakfasts', lede: 'Each one is for one person, with a rough UK budget band. Figures assume ordinary own-brand shops, not a café.' },
     { id: 'breakfasts-b', kind: 'breakfasts', toc: 'back', kicker: 'Breakfasts', title: 'Ten breakfasts, continued', lede: 'The rest of the breakfasts. Same rules: lion-mark eggs, and rice only if it is fresh or was frozen the night you cooked it.' },
     { id: 'lunch', kind: 'lunch', toc: 'start', kicker: 'Lunch', title: 'Lunch from dinner', lede: 'A lunch is a dinner that was cooled fast and reheated once. Here is how to turn the pots in this book into the next day.' },
     { id: 'planner', kind: 'planner', toc: 'start', kicker: 'Planner', title: 'Weekly planner', lede: 'Print this page and write on it. A filled example is on the next page.' },
@@ -224,7 +229,7 @@ export const book = {
     'Every main serves four, with the rice, bread or noodles included, so the cost is the plate and not just the sauce. For two, halve the recipe. For one, cook four and box it. That is cheaper and calmer than cooking a single portion every night.',
     'You need a chopping board, a sharp knife, a saucepan, a frying pan and an oven. A blender is mentioned only as a help. Fan oven temperatures are given first, with conventional and gas in brackets.',
     'Medium heat means a steady simmer, not a rolling boil. If a pan of oil smokes, it is too hot. These recipes are written for a UK student kitchen. They are practical versions of dishes people cook at home. They are not a claim that a test kitchen cooked every pot. Taste, and use the safety lines.',
-    'Costs are estimates for the amount used, including a few pence of a spice jar, at UK supermarket own-brand prices. Your till total will move. The label on each recipe says so.',
+    'Costs are rough budget bands for the amount used, including a share of a spice jar, at UK supermarket own-brand prices. Your till total will move. The label on each recipe says so.',
   ],
   safety: [
     { title: 'The fridge', body: 'Keep it at 5°C or below. Do not leave cooked food out overnight. Cool a pot within 2 hours. Spread rice on a plate so it cools within 1 hour, then box it.' },
@@ -293,7 +298,7 @@ export const book = {
   lunches: [
     { title: 'The next-day bowl', body: 'Heat a frozen or fridge portion of tikka, tinga, jollof, mujadara or estrogonofe until piping hot. Fridge rice only if it was cooked yesterday and cooled within an hour. Otherwise cook 75g of fresh rice, or reheat a portion you froze the night you cooked it. Once.' },
     { title: 'The wrap', body: 'Warm a tortilla or pitta. Add a hot portion of tinga, shawarma or souvlaki, plus cabbage or tomato. Sauce from the original recipe, not a new jar. Do not pack it warm in a bag for six hours. Pack it cold and heat it, or eat it within two hours of heating.' },
-    { title: 'Cheese and chilli toastie', body: 'Two slices of bread, 40g cheddar, one tomato, a pinch of chilli, fried in a dry pan. About 80p. It is in the breakfast chapter and it is also Monday’s lunch in the budget week. Contains milk and gluten.' },
+    { title: 'Cheese and chilli toastie', body: 'Two slices of bread, 40g cheddar, one tomato, a pinch of chilli, fried in a dry pan. Roughly under £1. It is in the breakfast chapter and it is also Monday’s lunch in the budget week. Contains milk and gluten.' },
     { title: 'Mujadara pitta', body: 'Heat a portion of mujadara until steaming. Spoon it into a warm pitta with cucumber, tomato, parsley and 2 tbsp yoghurt. Vegetarian. The yoghurt contains milk. The pitta contains gluten.' },
     { title: 'Beans on something else', body: 'Gigantes or kuru fasulye on toast, reheated until hot, with the cheese already in the beans or added and grilled. A tin of chickpeas, a chopped tomato and cumin is the emergency version when the pot is gone: fry 5 minutes, salt it, eat with bread.' },
     { title: 'Batch without boredom', body: 'Cook two mains on Sunday and Thursday, not seven different dinners. The planner is there so Tuesday’s lunch is a decision you already made. Leftover roast vegetables go into a tortilla or next to eggs. They are not a reason to keep rice for a week.' },
@@ -302,7 +307,7 @@ export const book = {
   weekNote:
     'This week cooks four pots of four portions: tikka, mujadara, tinga and a tortilla. You eat one portion hot. One portion can stay in the fridge for the next day. Freeze the other two the same night. Rice follows the stricter rule: cool it within an hour, eat the fridge portion the next day, and only reheat rice once. Chicken should be piping hot, 75°C in the centre if you can check. The basket and the estimate are on the next page.',
   week: [
-    { day: 'Mon', breakfast: 'Peanut overnight oats', breakfastNote: 'Jar in the fridge the night before.', lunch: 'Cheese and chilli toastie', lunchNote: 'Breakfast chapter, eaten at lunch.', dinner: 'Chicken tikka and rice', dinnerNote: 'Cook all four portions.', keep: 'Fridge one for Tue. Freeze two the same night.' },
+    { day: 'Mon', breakfast: 'Punjabi chole', breakfastNote: 'Chickpeas, cool yoghurt, flatbread.', lunch: 'Cheese and chilli toastie', lunchNote: 'Breakfast chapter, eaten at lunch.', dinner: 'Chicken tikka and rice', dinnerNote: 'Cook all four portions.', keep: 'Fridge one for Tue. Freeze two the same night.' },
     { day: 'Tue', breakfast: 'Masala omelette', breakfastNote: 'Two eggs and toast.', lunch: 'Tikka, fridge portion', lunchNote: 'Reheat once, until piping hot, with its rice.', dinner: 'Mujadara', dinnerNote: 'Cook all four. Onions take 20 minutes.', keep: 'Fridge one for Wed. Freeze two.' },
     { day: 'Wed', breakfast: 'Yoghurt, honey, orange', breakfastNote: 'Five minutes.', lunch: 'Mujadara in a pitta', lunchNote: 'Fridge portion, reheated, with yoghurt.', dinner: 'Tikka from the freezer', dinnerNote: 'Reheat once from frozen until 75°C.', keep: 'That portion is finished. Do not chill it again.' },
     { day: 'Thu', breakfast: 'Apple porridge', breakfastNote: 'Oats and one apple.', lunch: 'Second frozen tikka', lunchNote: 'Reheat once. Cook fresh rice if Monday’s rice is gone.', dinner: 'Chicken tinga', dinnerNote: 'Uses the rest of the thigh pack. Cook four.', keep: 'Fridge one for Fri. Freeze two.' },
@@ -326,7 +331,7 @@ export const book = {
           { item: 'Cucumber', qty: '1', p: 55, note: 'Mujadara' },
           { item: 'Potatoes', qty: '750g', p: 70, note: 'Tortilla' },
           { item: 'Chillies', qty: '2', p: 30, note: 'Omelette and toastie' },
-          { item: 'Bananas', qty: '5', p: 90, note: 'Oats and pancakes' },
+          { item: 'Bananas', qty: '4', p: 72, note: 'Pancakes' },
           { item: 'Apples', qty: '2', p: 50, note: 'Porridge' },
           { item: 'Oranges', qty: '2', p: 60, note: 'Yoghurt bowl' },
           { item: 'Pepper', qty: '1', p: 40, note: 'Shakshuka' },
@@ -352,7 +357,8 @@ export const book = {
           { item: 'Tomato purée', qty: '1 tube', p: 55, note: 'A tablespoon each in two pots' },
           { item: 'Black beans', qty: '1 tin', p: 55, note: 'Friday taco. Use the rest within 3 days' },
           { item: 'Corn or wheat tortillas', qty: '2 packs', p: 170, note: 'Tinga and the breakfast taco' },
-          { item: 'Pitta', qty: '6', p: 55, note: 'Mujadara lunches' },
+          { item: 'Chickpeas', qty: '1 tin', p: 45, note: 'Monday chole' },
+          { item: 'Pitta', qty: '6', p: 55, note: 'Chole and mujadara lunches' },
           { item: 'Bread', qty: '1 loaf', p: 55, note: 'Toastie, shakshuka, tortilla' },
         ],
       },

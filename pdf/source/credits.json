@@ -378,15 +378,6 @@
     "source": "https://commons.wikimedia.org/w/index.php?curid=12670571"
   },
   {
-    "file": "peanut-overnight-oats.jpg",
-    "alt": "Peanut overnight oats",
-    "query": "overnight oats banana peanut butter jar",
-    "title": "Overnight oats with pear, blueberries, banana, chia seeds, vanilla soy yoghurt, coconut rice milk, flax seeds and dried mulberries",
-    "creator": "Sebastiaan ter Burg",
-    "license": "CC BY 2.0",
-    "source": "https://www.flickr.com/photos/31013861@N00/35654289166"
-  },
-  {
     "file": "masala-omelette.jpg",
     "alt": "Masala omelette",
     "query": "indian masala omelette toast",
@@ -466,5 +457,14 @@
     "creator": "veganLazySmurf",
     "license": "CC BY 2.0",
     "source": "https://www.flickr.com/photos/22693495@N02/8453889270"
+  },
+  {
+    "file": "punjabi-chole.jpg",
+    "alt": "Punjabi chole with yoghurt",
+    "query": "chana masala chickpea curry",
+    "title": "Chana masala",
+    "creator": "goblinbox_(queen_of_ad_hoc_bento)",
+    "license": "CC BY 2.0",
+    "source": "https://www.flickr.com/photos/25977089@N00/6028014237"
   }
 ]

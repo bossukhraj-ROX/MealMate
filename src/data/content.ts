@@ -29,10 +29,10 @@ export const cuisines = [
 export const mealPlan = [
   {
     day: 'Monday',
-    breakfast: 'Peanut overnight oats',
+    breakfast: 'Punjabi chole with yoghurt',
     lunch: 'Cheese and chilli toastie',
     dinner: 'Chicken tikka masala and rice',
-    breakfastImg: img('128865/pexels-photo-128865.jpeg'),
+    breakfastImg: img('2474661/pexels-photo-2474661.jpeg'),
     lunchImg: img('6467/food-vegetables-meal-breakfast.jpg'),
     dinnerImg: img('2474661/pexels-photo-2474661.jpeg'),
   },
@@ -125,7 +125,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'How does the shopping list work?',
-    a: 'There are two aisle-by-aisle lists: a first pantry shop (the spices, oils and dry goods that unlock more than one cuisine) and a worked example week that reuses chicken, onions, rice and yoghurt across Indian, Lebanese, Mexican and Spanish meals. Costs are labelled as UK supermarket estimates, not guaranteed prices.',
+    a: 'There are two aisle-by-aisle lists: a first pantry shop (the spices, oils and dry goods that unlock more than one cuisine) and a worked example week that reuses chicken, onions, rice and yoghurt across Indian, Lebanese, Mexican and Spanish meals. Costs are rough UK supermarket budget ranges, not guaranteed prices.',
   },
   {
     q: 'Can I use the guide on my phone or print it?',

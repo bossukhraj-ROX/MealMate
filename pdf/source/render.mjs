@@ -9,18 +9,44 @@ const manifestOnly = process.argv.includes('--manifest-only')
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))
 
-function money(pence) {
-  const negative = pence < 0
-  const v = Math.abs(Math.round(pence))
-  const pounds = Math.floor(v / 100)
-  const p = String(v % 100).padStart(2, '0')
-  return `${negative ? '-' : ''}£${pounds}.${p}`
-}
-
 function recipeCost(recipe) {
   const total = recipe.ingredients.reduce((sum, item) => sum + item.p, 0)
   const each = Math.round(total / recipe.serves)
   return { total, each }
+}
+
+function poundBand(pence) {
+  const pounds = Math.max(0, pence) / 100
+  if (pounds < 1) return 'under £1'
+  const low = Math.floor(pounds)
+  const high = Math.max(low + 1, Math.ceil(pounds))
+  return `£${low}–£${high}`
+}
+
+function servingBand(pence) {
+  if (pence < 100) return 'Under £1'
+  if (pence < 200) return '£1–£2'
+  if (pence < 300) return '£2–£3'
+  const low = Math.floor(pence / 100)
+  return `£${low}–£${low + 1}`
+}
+
+function servingPhrase(pence) {
+  if (pence < 100) return 'under £1 a serving'
+  if (pence < 200) return 'under £2 a serving'
+  return `about ${servingBand(pence)} a serving`
+}
+
+function costNote(total, each) {
+  const pot = total < 100 ? 'under £1' : poundBand(total)
+  return `Rough estimate: ${pot} for the pot (${servingPhrase(each)}) — fits comfortably within a £15–£25 weekly student budget. A UK supermarket guide, not a guaranteed price.`
+}
+
+function basketBand(pence) {
+  const pounds = pence / 100
+  const low = Math.floor(pounds / 5) * 5
+  const high = low + 5
+  return `About £${low}–£${high}`
 }
 
 function images() {
@@ -39,8 +65,63 @@ function images() {
   return list
 }
 
+function icon(name) {
+  const paths = {
+    prep: 'M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18',
+    cook: 'M8.5 14.5c.4 3.2 6.6 3.2 7 0V7h-7v7.5zM10 7V4.5M14 7V4.5M12 14.5V18',
+    serves: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4',
+    budget: 'M12 3.5v17M16.5 7.5H9.2a2.7 2.7 0 0 0 0 5.4h5.6a2.7 2.7 0 0 1 0 5.4H7.5',
+    meat: 'M5 14.5c1.2-5 6.5-7.2 13-4.2-1.4 5.2-6.8 7.4-13 4.2zM8.2 13.2c.8.7 1.8.6 2.6-.2',
+    leaf: 'M6 18.5C12 17 16.5 11 19 5 13.5 6.2 8.5 10.5 6 18.5zM9 15.5c1.6-1.6 3.4-3.2 6-4.6',
+    swap: 'M7 8h11l-3.2-3.2M17 16H6l3.2 3.2',
+    allergens: 'M12 9.2v4.2M12 16.8h.01M12 4l8.2 15H3.8L12 4z',
+    keep: 'M5 9h14v9.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9zM5 9l1.8-3.5h10.4L19 9M9 13.2h6',
+    tip: 'M9.2 18h5.6M10 20.5h4M12 3.8a5.4 5.4 0 0 1 2.6 10c-.5.4-.9.9-.9 1.7h-3.4c0-.8-.4-1.3-.9-1.7A5.4 5.4 0 0 1 12 3.8z',
+  }
+  return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+}
+
+function dietPill(diet) {
+  const veg = diet === 'Vegetarian'
+  return `<span class="diet-pill ${veg ? 'veg' : 'meat'}">${icon(veg ? 'leaf' : 'meat')}${veg ? 'Vegetarian' : 'Meat'}</span>`
+}
+
+function leadIn(step) {
+  const period = step.indexOf('. ')
+  if (period >= 12 && period <= 52) {
+    return { lead: step.slice(0, period + 1), rest: step.slice(period + 2).trim() }
+  }
+  const words = step.split(' ')
+  const count = words.length > 7 ? 3 : 2
+  const lead = words.slice(0, count).join(' ')
+  return { lead, rest: words.slice(count).join(' ') }
+}
+
+function ingredientGroup(item) {
+  const text = `${item.qty} ${item.item}`.toLowerCase()
+  if (/to serve|rice|pitta|couscous|bulgur|noodle|tortilla|bread|naan/.test(text)) return 'To serve'
+  if (/(^|\s)(tsp|pinch)\b/.test(text) && /salt|pepper|cumin|coriander|turmeric|paprika|masala|oregano|thyme|cinnamon|chilli|allspice|berbere|nutmeg|curry powder|garam|harissa|sesame/.test(text)) {
+    return 'Spices'
+  }
+  return 'For the pot'
+}
+
+function ingredientList(items) {
+  const order = ['For the pot', 'Spices', 'To serve']
+  const buckets = Object.fromEntries(order.map((name) => [name, []]))
+  for (const item of items) buckets[ingredientGroup(item)].push(item)
+  return order
+    .filter((name) => buckets[name].length)
+    .map(
+      (name) => `<p class="ing-label">${esc(name)}</p><ul class="ings">${buckets[name]
+        .map((item) => `<li><span class="qty">${esc(item.qty)}</span><span>${esc(item.item)}</span></li>`)
+        .join('')}</ul>`,
+    )
+    .join('')
+}
+
 function footer(n, label) {
-  return `<footer class="foot"><span>MealMate</span><span>${esc(label)}</span><b>${n}</b></footer>`
+  return `<footer class="foot"><span class="foot-brand"><img src="logo.jpg" alt="" /><span>MealMate</span><span class="edition">Dec 2026</span></span><span>${esc(label)}</span><b>${n}</b></footer>`
 }
 
 function brand(light = false) {
@@ -48,21 +129,37 @@ function brand(light = false) {
 }
 
 function cover() {
+  const tiles = [
+    'chicken-tikka-masala.jpg',
+    'thai-green-chicken-curry.jpg',
+    'jollof-chicken.jpg',
+    'black-bean-enchiladas.jpg',
+    'palak-paneer.jpg',
+    'tofu-pad-thai.jpg',
+    'chicken-souvlaki.jpg',
+    'nasi-lemak-chicken.jpg',
+    'mapo-tofu.jpg',
+    'shakshuka-for-one.jpg',
+    'chicken-apricot-tagine.jpg',
+    'punjabi-chole.jpg',
+  ]
   return `<section class="sheet cover">
-    <img class="cover-photo" src="images/cover.jpg" alt="" />
-    <div class="cover-scrim"></div>
-    <div class="cover-inner">
-      ${brand(true)}
-      <div>
-        <p class="cover-kicker">A student cookbook</p>
-        <h1>Discover the<br />world through<br />food.</h1>
-        <p class="position">Affordable international recipes made simple for student life.</p>
-        <ul class="cover-stats">
-          <li><b>20</b><span>Cuisines</span></li>
-          <li><b>40</b><span>Main recipes</span></li>
-          <li><b>10</b><span>Breakfasts</span></li>
-        </ul>
-      </div>
+    <header class="cover-mast">
+      ${brand(false)}
+      <span>Edition · Dec 2026</span>
+    </header>
+    <div class="cover-mosaic">
+      ${tiles.map((file) => `<img src="images/${file}" alt="" />`).join('')}
+    </div>
+    <div class="cover-card">
+      <p class="cover-kicker">A student cookbook</p>
+      <h1>Discover the<br />world through<br />food.</h1>
+      <p class="position">Affordable international recipes made simple for student life.</p>
+      <ul class="cover-stats">
+        <li><b>20</b><span>Cuisines</span></li>
+        <li><b>40</b><span>Main recipes</span></li>
+        <li><b>10</b><span>Breakfasts</span></li>
+      </ul>
     </div>
   </section>`
 }
@@ -196,7 +293,7 @@ function breakfastPage(page, items) {
         <img src="images/${esc(item.id)}.jpg" alt="" />
         <div class="bf-body">
           <h3>${esc(item.title)}</h3>
-          <p class="bf-meta">${esc(item.time)} · serves ${item.serves} · ${money(cost.each)} est. a serving · ${esc(item.diet)}</p>
+          <p class="bf-meta">${esc(item.time)} · serves ${item.serves} · Est. ${servingBand(cost.each)} a serving · ${esc(item.diet)}</p>
           <p class="bf-ing">${item.ingredients.map((ing) => `<b>${esc(ing.qty)}</b> ${esc(ing.item)}`).join(' · ')}</p>
           <ol class="bf-steps">${item.steps.map((step, index) => `<li><b>${index + 1}</b> ${esc(step)}</li>`).join('')}</ol>
         </div>
@@ -270,7 +367,7 @@ function shopList(page, list) {
     .map((aisle) => {
       const rows = aisle.items
         .map(
-          (item) => `<div class="shop-row"><span class="box"></span><span>${esc(item.item)}${item.note ? ` <span class="qty">— ${esc(item.note)}</span>` : ''}</span><span class="qty">${esc(item.qty)}</span><span class="price">${money(item.p)}</span></div>`,
+          (item) => `<div class="shop-row"><span class="box"></span><span>${esc(item.item)}${item.note ? ` <span class="qty">— ${esc(item.note)}</span>` : ''}</span><span class="qty">${esc(item.qty)}</span><span class="price">${servingBand(item.p)}</span></div>`,
         )
         .join('')
       return `<p class="shop-aisle">${esc(aisle.name)}</p>${rows}`
@@ -279,7 +376,7 @@ function shopList(page, list) {
   return guide(
     page,
     `${blocks}
-     <div class="total-bar"><span>${esc(list.totalLabel)}</span><b>${money(total)}</b></div>
+     <div class="total-bar"><span>${esc(list.totalLabel)}</span><b>${basketBand(total)}</b></div>
      <p class="tiny">${esc(list.disclaimer)}</p>`,
   )
 }
@@ -288,12 +385,13 @@ function opener(page, cuisine) {
   const cards = cuisine.recipes
     .map((recipe) => {
       const cost = recipeCost(recipe)
-      return `<article class="dish-card">
+      const kind = recipe.diet === 'Vegetarian' ? 'veg' : 'meat'
+      return `<article class="dish-card ${kind}">
         <img src="images/${esc(recipe.id)}.jpg" alt="" />
         <div class="txt">
-          <p class="tag">${esc(recipe.diet)}</p>
+          ${dietPill(recipe.diet)}
           <h3>${esc(recipe.title)}</h3>
-          <p class="meta">${esc(recipe.prep)} prep · ${esc(recipe.cook)} cook<br />Serves ${recipe.serves} · ${money(cost.each)} est. a serving</p>
+          <p class="meta">${esc(recipe.prep)} prep · ${esc(recipe.cook)} cook<br />Serves ${recipe.serves} · Est. ${servingBand(cost.each)} / serving</p>
         </div>
       </article>`
     })
@@ -327,45 +425,46 @@ function opener(page, cuisine) {
 
 function recipePage(page, cuisine, recipe) {
   const cost = recipeCost(recipe)
-  const ingredients = recipe.ingredients
-    .map((item) => `<li><span class="qty">${esc(item.qty)}</span><span>${esc(item.item)}</span></li>`)
-    .join('')
+  const kind = recipe.diet === 'Vegetarian' ? 'veg' : 'meat'
   const steps = recipe.steps
-    .map((step, index) => `<li><i>${index + 1}</i><p>${esc(step)}</p></li>`)
+    .map((step, index) => {
+      const { lead, rest } = leadIn(step)
+      return `<li><i>${index + 1}</i><p><b>${esc(lead)}</b> ${esc(rest)}</p></li>`
+    })
     .join('')
-  return `<section class="sheet" style="--accent:${cuisine.accent};--wash:${cuisine.wash}">
+  return `<section class="sheet is-${kind}" style="--accent:${cuisine.accent};--wash:${cuisine.wash}">
     <div class="hero">
       <div class="stripe"></div>
       <img src="images/${esc(recipe.id)}.jpg" alt="" />
       <div class="shade"></div>
       <div class="hero-copy">
-        <p class="eyebrow">${esc(cuisine.name)} · ${esc(recipe.diet)}</p>
+        <p class="eyebrow">${esc(cuisine.name)} ${dietPill(recipe.diet)}</p>
         <h2>${esc(recipe.title)}</h2>
         <p class="dek">${esc(recipe.blurb)}</p>
       </div>
     </div>
     <div class="badges">
-      <div><b>${esc(recipe.prep)}</b><span>Prep</span></div>
-      <div><b>${esc(recipe.cook)}</b><span>Cook</span></div>
-      <div><b>${recipe.serves}</b><span>Serves</span></div>
-      <div><b>${money(cost.each)}</b><span>Est. / serving</span></div>
+      <div>${icon('prep')}<b>${esc(recipe.prep)}</b><span>Prep</span></div>
+      <div>${icon('cook')}<b>${esc(recipe.cook)}</b><span>Cook</span></div>
+      <div>${icon('serves')}<b>${recipe.serves}</b><span>Serves</span></div>
+      <div>${icon('budget')}<b>${servingBand(cost.each)}</b><span>Est. / serving</span></div>
     </div>
     <div class="cook">
-      <div>
+      <div class="ing-card">
         <h3>Ingredients</h3>
-        <ul class="ings">${ingredients}</ul>
+        ${ingredientList(recipe.ingredients)}
       </div>
-      <div>
+      <div class="method">
         <h3>Method</h3>
         <ol class="steps">${steps}</ol>
       </div>
     </div>
     <aside class="notes">
-      <div><b>Cost</b><p>About ${money(cost.total)} for the pot, ${money(cost.each)} a serving. UK supermarket estimate, not a guaranteed price.</p></div>
-      <div><b>Swap</b><p>${esc(recipe.swap)}</p></div>
-      <div class="wide"><b>Diet &amp; allergens</b><p>${esc(recipe.dietNotes)}</p></div>
-      <div class="wide"><b>Keep &amp; reheat</b><p>${esc(recipe.keep)}</p></div>
-      <div class="wide"><b>Tip</b><p>${esc(recipe.tip)}</p></div>
+      <div class="wide"><b>${icon('budget')} Cost</b><p>${esc(costNote(cost.total, cost.each))}</p></div>
+      <div class="wide"><b>${icon('swap')} Swap</b><p>${esc(recipe.swap)}</p></div>
+      <div class="wide"><b>${icon('allergens')} Diet &amp; allergens</b><p>${esc(recipe.dietNotes)}</p></div>
+      <div class="wide"><b>${icon('keep')} Keep &amp; reheat</b><p>${esc(recipe.keep)}</p></div>
+      <div class="wide"><b>${icon('tip')} Tip</b><p>${esc(recipe.tip)}</p></div>
     </aside>
     ${footer(page.n, `${cuisine.name} · ${recipe.title}`)}
   </section>`
@@ -432,7 +531,7 @@ function audit() {
       }
       const cost = recipeCost(recipe)
       if (cost.total < 80) throw new Error(`${recipe.title} cost looks too low (${cost.total}p)`)
-      if (cost.each > 350) console.warn(`PRICEY ${recipe.title} ${money(cost.each)} a serving`)
+      if (cost.each > 350) console.warn(`PRICEY ${recipe.title} ${servingBand(cost.each)} a serving`)
     }
   }
   if (book.breakfasts.length !== 10) throw new Error('Expected 10 breakfasts')
