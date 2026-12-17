@@ -2,11 +2,8 @@ import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import SaleBanner from './components/SaleBanner'
 import Hero from './components/Hero'
-import ProductShowcase from './components/ProductShowcase'
-import ProductPresentation from './components/ProductPresentation'
-import MealPlan from './components/MealPlan'
-import WhatsIncluded from './components/WhatsIncluded'
-import Pricing from './components/Pricing'
+import CuisineShowcase from './components/CuisineShowcase'
+import PreviewStrip from './components/PreviewStrip'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
@@ -63,6 +60,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-forest-600 focus:px-3 focus:py-2 focus:text-ivory"
+      >
+        Skip to content
+      </a>
       <SaleBanner />
       <Navbar />
       <main>{page}</main>
@@ -75,11 +78,8 @@ function Home() {
   return (
     <>
       <Hero />
-      <ProductShowcase />
-      <ProductPresentation />
-      <MealPlan />
-      <WhatsIncluded />
-      <Pricing />
+      <CuisineShowcase />
+      <PreviewStrip />
       <FAQ />
       <FinalCTA />
     </>

@@ -5,7 +5,7 @@ const TIKTOK_URL = 'https://www.tiktok.com/@mealmateplanpromote1'
 const ROX_URL = 'https://rox-wallpaper-store.vercel.app'
 
 const footerLinks = [
-  { label: 'Meal plan', href: '/#meal-plan' },
+  { label: 'Cuisines', href: '/#cuisines' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Refund', href: '/refund' },
