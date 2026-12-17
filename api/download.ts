@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import Stripe from 'stripe'
 import { issueSignedToken, presignUrl } from '@vercel/blob'
-import { ensurePublishedPlan, PDF_PATHNAME } from '../lib/publish-plan'
+import { ensurePublishedPlan, PDF_PATHNAME } from '../lib/publish-plan.js'
 
 function setCors(res: VercelResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*')
