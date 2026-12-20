@@ -8,6 +8,18 @@
       "includeFiles": "pdf/mealmate-plan.pdf"
     }
   },
+  "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/support",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "destination": "/support",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/success",
@@ -26,6 +38,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/support",
+      "destination": "/index.html"
+    },
+    {
       "source": "/privacy/",
       "destination": "/index.html"
     },
@@ -35,6 +51,10 @@
     },
     {
       "source": "/refund/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/support/",
       "destination": "/index.html"
     }
   ]

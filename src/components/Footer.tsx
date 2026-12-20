@@ -7,7 +7,7 @@ const MONEY_RESET_URL = 'https://money-reset-2027-pi.vercel.app'
 
 const footerLinks = [
   { label: 'Cuisines', href: '/#cuisines' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '/support' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Refund', href: '/refund' },
   { label: 'Terms', href: '/terms' },

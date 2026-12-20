@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CHECKOUT_HINT, SALE, formatTimeLeft } from '../data/sale'
 import { useSaleActive, useSaleRemaining } from '../hooks/useSale'
+import { STRIPE_PAYMENT_LINK } from '../lib/checkout'
 
 function openCheckout() {
-  const link = import.meta.env.VITE_STRIPE_PAYMENT_LINK_URL
+  const link = STRIPE_PAYMENT_LINK
   if (link) window.location.href = link
 }
 
