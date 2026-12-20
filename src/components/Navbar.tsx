@@ -3,13 +3,14 @@ import AppLink from './AppLink'
 import { SALE } from '../data/sale'
 import { useSaleActive } from '../hooks/useSale'
 import { useToolbarCompact } from '../hooks/useToolbarMotion'
+import { goToCheckout } from '../lib/checkout'
 
 const supportLinks = [
-  { label: 'Contact', href: '/contact' },
+  { label: 'Support centre', href: '/support' },
   { label: 'Refunds', href: '/refund' },
-  { label: 'Terms', href: '/terms' },
   { label: 'Privacy', href: '/privacy' },
-  { label: 'Email', href: 'mailto:mealmatesupportmms@gmail.com' },
+  { label: 'Terms', href: '/terms' },
+  { label: 'Email us', href: 'mailto:mealmatesupportmms@gmail.com' },
 ]
 
 export default function Navbar() {
@@ -72,12 +73,8 @@ export default function Navbar() {
     setSupportOpen(true)
   }
 
-  const goToCheckout = () => {
-    const link = import.meta.env.VITE_STRIPE_PAYMENT_LINK_URL
-    if (link) window.location.href = link
-  }
-
   const menuVisible = supportOpen || supportClosing
+  const buyLabel = sale ? `Get it · ${SALE.salePrice}` : 'Get it · £3.99'
 
   return (
     <header className={`glass-header ${scrolled ? 'is-scrolled' : ''} ${compact ? 'is-compact' : ''}`}>
@@ -87,57 +84,59 @@ export default function Navbar() {
           <span>MEALMATE</span>
         </AppLink>
 
-        <button
-          type="button"
-          className="mm-nav-buy"
-          onClick={goToCheckout}
-          aria-label={
-            sale
-              ? `Buy now for ${SALE.salePrice} with code ${SALE.code}, was ${SALE.listPrice}`
-              : 'Buy now for £3.99'
-          }
-        >
-          {sale ? (
-            <>
-              <span>
-                <s className="mm-buy-was">{SALE.listPrice}</s> {SALE.salePrice}
-              </span>
-              <span className="mm-buy-code">with {SALE.code}</span>
-            </>
-          ) : (
-            <span>£3.99</span>
-          )}
-        </button>
+        <div className="mm-nav-actions">
+          <div className="mm-support" ref={supportRef}>
+            <button
+              type="button"
+              className="mm-support-control"
+              aria-expanded={supportOpen}
+              aria-controls="mealmate-support-menu"
+              onClick={toggleSupport}
+            >
+              Support
+            </button>
+            {menuVisible && (
+              <div
+                id="mealmate-support-menu"
+                className={`mm-support-menu ${supportClosing ? 'is-closing' : 'is-open'}`}
+                role="menu"
+              >
+                {supportLinks.map((item) =>
+                  item.href.startsWith('mailto:') ? (
+                    <a key={item.label} href={item.href} role="menuitem" onClick={closeSupport}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <AppLink key={item.label} href={item.href} role="menuitem" onClick={closeSupport}>
+                      {item.label}
+                    </AppLink>
+                  ),
+                )}
+              </div>
+            )}
+          </div>
 
-        <div className="mm-support" ref={supportRef}>
           <button
             type="button"
-            className="mm-support-control"
-            aria-expanded={supportOpen}
-            aria-controls="mealmate-support-menu"
-            onClick={toggleSupport}
+            className="mm-nav-buy"
+            onClick={goToCheckout}
+            aria-label={
+              sale
+                ? `Get it for ${SALE.salePrice} with code ${SALE.code}, was ${SALE.listPrice}`
+                : 'Get it for £3.99'
+            }
           >
-            Support
+            {sale ? (
+              <>
+                <span>
+                  Get it · <s className="mm-buy-was">{SALE.listPrice}</s> {SALE.salePrice}
+                </span>
+                <span className="mm-buy-code">with {SALE.code}</span>
+              </>
+            ) : (
+              <span>{buyLabel}</span>
+            )}
           </button>
-          {menuVisible && (
-            <div
-              id="mealmate-support-menu"
-              className={`mm-support-menu ${supportClosing ? 'is-closing' : 'is-open'}`}
-              role="menu"
-            >
-              {supportLinks.map((item) =>
-                item.href.startsWith('mailto:') ? (
-                  <a key={item.label} href={item.href} role="menuitem" onClick={closeSupport}>
-                    {item.label}
-                  </a>
-                ) : (
-                  <AppLink key={item.label} href={item.href} role="menuitem" onClick={closeSupport}>
-                    {item.label}
-                  </AppLink>
-                ),
-              )}
-            </div>
-          )}
         </div>
       </nav>
     </header>

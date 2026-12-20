@@ -4,6 +4,11 @@ export function normalizePath(pathname: string) {
   return trimmed || '/'
 }
 
+export function canonicalPath(pathname: string) {
+  const path = normalizePath(pathname)
+  return path === '/contact' ? '/support' : path
+}
+
 const HASH_ID = /^#[A-Za-z][\w-]*$/
 
 export function scrollToHash(hash: string) {
@@ -34,9 +39,10 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     description:
       'When you can cancel a MealMate download, when the 14-day right is lost, and your remedies if the PDF is faulty under the Consumer Rights Act 2015.',
   },
-  '/contact': {
-    title: 'Contact — MealMate',
-    description: 'Email MealMate about a purchase, a download, or the cookbook.',
+  '/support': {
+    title: 'Support Centre — MealMate',
+    description:
+      'Help with a MealMate purchase, instant PDF download, refunds, and how to email mealmatesupportmms@gmail.com.',
   },
   '/success': {
     title: 'Your MealMate download',

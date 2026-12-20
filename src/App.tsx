@@ -11,15 +11,24 @@ import SuccessPage from './pages/SuccessPage'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
-import ContactPage from './pages/legal/ContactPage'
+import SupportPage from './pages/legal/SupportPage'
 import NotFoundPage from './pages/NotFoundPage'
-import { normalizePath, PAGE_META, scrollToHash } from './lib/pages'
+import { canonicalPath, PAGE_META, scrollToHash } from './lib/pages'
+
+function readPath() {
+  const raw = window.location.pathname
+  const next = canonicalPath(raw)
+  if (raw === '/contact' || raw === '/contact/') {
+    window.history.replaceState(null, '', `/support${window.location.search}${window.location.hash}`)
+  }
+  return next
+}
 
 export default function App() {
-  const [path, setPath] = useState(() => normalizePath(window.location.pathname))
+  const [path, setPath] = useState(() => readPath())
 
   useEffect(() => {
-    const onPop = () => setPath(normalizePath(window.location.pathname))
+    const onPop = () => setPath(readPath())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -47,15 +56,12 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [path])
 
-  if (path === '/success') {
-    return <SuccessPage />
-  }
-
   let page = <Home />
-  if (path === '/privacy') page = <PrivacyPage />
+  if (path === '/success') page = <SuccessPage />
+  else if (path === '/privacy') page = <PrivacyPage />
   else if (path === '/terms') page = <TermsPage />
   else if (path === '/refund') page = <RefundPage />
-  else if (path === '/contact') page = <ContactPage />
+  else if (path === '/support') page = <SupportPage />
   else if (path !== '/') page = <NotFoundPage />
 
   return (
@@ -66,7 +72,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <SaleBanner />
+      {path !== '/success' && <SaleBanner />}
       <Navbar />
       <main>{page}</main>
       <Footer />

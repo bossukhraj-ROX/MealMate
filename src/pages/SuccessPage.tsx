@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Leaf, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, Home } from 'lucide-react'
+import { Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, Home } from 'lucide-react'
 
 type Status = 'loading' | 'success' | 'error'
 
@@ -67,20 +67,8 @@ export default function SuccessPage() {
   }
 
   return (
-    <div className="min-h-screen">
-      {/* Minimal nav */}
-      <header className="flex items-center justify-between px-6 py-4 lg:px-10">
-        <a href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-600 text-ivory">
-            <Leaf size={18} />
-          </span>
-          <span className="font-serif text-2xl font-bold tracking-tight text-forest-600">
-            MEALMATE
-          </span>
-        </a>
-      </header>
-
-      <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-2xl flex-col items-center justify-center px-6 pb-20 text-center">
+    <div className="min-h-[70vh] pt-28 lg:pt-40">
+      <div className="mx-auto flex min-h-[calc(70vh-80px)] max-w-2xl flex-col items-center justify-center px-6 pb-20 text-center">
         {status === 'loading' && (
           <div className="flex flex-col items-center gap-6">
             <Loader2 size={48} className="animate-spin text-forest-400" />

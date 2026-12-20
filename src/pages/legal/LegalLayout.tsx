@@ -39,7 +39,7 @@ export default function LegalLayout({ kicker, title, description, children }: Le
         <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-grey-green">{description}</p>
         <div className="mt-10 grid gap-4">{children}</div>
         <nav aria-label="Other policies" className="mt-12 flex flex-wrap gap-x-4 gap-y-2 border-t border-forest-100 pt-6 text-sm">
-          <AppLink href="/contact" className="link-inline">Contact</AppLink>
+          <AppLink href="/support" className="link-inline">Support</AppLink>
           <AppLink href="/privacy" className="link-inline">Privacy</AppLink>
           <AppLink href="/terms" className="link-inline">Terms</AppLink>
           <AppLink href="/refund" className="link-inline">Refunds</AppLink>
