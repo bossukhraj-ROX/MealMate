@@ -3,6 +3,7 @@ import AppLink from './AppLink'
 const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan'
 const TIKTOK_URL = 'https://www.tiktok.com/@mealmateplanpromote1'
 const ROX_URL = 'https://rox-wallpaper-store.vercel.app'
+const MONEY_RESET_URL = 'https://money-reset-2027-pi.vercel.app'
 
 const footerLinks = [
   { label: 'Cuisines', href: '/#cuisines' },
@@ -69,6 +70,32 @@ export default function Footer() {
           </a>
         </nav>
 
+        <div className="mm-footer-family">
+          <p className="mm-footer-family-title">More from the same founder</p>
+          <div className="mm-footer-family-pills">
+            <a
+              className="mm-brand-pill"
+              href={ROX_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit ROX wallpapers"
+            >
+              <img src="/images/brand-rox.png" alt="" width="36" height="36" />
+              <span>ROX</span>
+            </a>
+            <a
+              className="mm-brand-pill"
+              href={MONEY_RESET_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="Visit Money Reset"
+            >
+              <img src="/images/brand-mr.svg" alt="" width="36" height="36" />
+              <span>Money Reset</span>
+            </a>
+          </div>
+        </div>
+
         <nav aria-label="Footer">
           <ul className="mm-footer-links">
             {footerLinks.map((link) => (
@@ -89,12 +116,6 @@ export default function Footer() {
           mealmatesupportmms@gmail.com
         </a>
 
-        <p className="mm-footer-other">
-          Check out our other store:{' '}
-          <a href={ROX_URL} target="_blank" rel="noreferrer noopener">
-            ROX wallpapers
-          </a>
-        </p>
         <p className="mm-footer-copy">© 2026 MealMate All Rights Reserved</p>
       </div>
     </footer>
