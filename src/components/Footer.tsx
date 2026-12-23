@@ -4,6 +4,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan'
 const TIKTOK_URL = 'https://www.tiktok.com/@mealmateplanpromote1'
 const ROX_URL = 'https://rox-wallpaper-store.vercel.app'
 const MONEY_RESET_URL = 'https://money-reset-2027-pi.vercel.app'
+const LEVEL_REPLY_URL = 'https://levelreply.vercel.app'
 
 const footerLinks = [
   { label: 'Cuisines', href: '/#cuisines' },
@@ -92,6 +93,16 @@ export default function Footer() {
             >
               <img src="/images/brand-mr.svg" alt="" width="36" height="36" />
               <span>Money Reset</span>
+            </a>
+            <a
+              className="mm-brand-pill"
+              href={LEVEL_REPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit LevelReply"
+            >
+              <img src="/images/brand-lr.svg" alt="" width="36" height="36" />
+              <span>LevelReply</span>
             </a>
           </div>
         </div>
