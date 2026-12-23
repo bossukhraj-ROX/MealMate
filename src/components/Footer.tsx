@@ -91,7 +91,7 @@ export default function Footer() {
               rel="noopener"
               aria-label="Visit Money Reset"
             >
-              <img src="/images/brand-mr.svg" alt="" width="36" height="36" />
+              <img src="/images/brand-mr.svg?v=concept-c" alt="" width="36" height="36" />
               <span>Money Reset</span>
             </a>
             <a
