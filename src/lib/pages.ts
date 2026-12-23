@@ -42,7 +42,7 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
   '/support': {
     title: 'Support Centre — MealMate',
     description:
-      'Help with a MealMate purchase, instant PDF download, refunds, and how to email mealmatesupportmms@gmail.com.',
+      'Help with a MealMate purchase, instant PDF download, refunds, and how to email rroyalhq@gmail.com.',
   },
   '/success': {
     title: 'Your MealMate download',

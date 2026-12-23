@@ -123,8 +123,8 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <a className="mm-footer-email" href="mailto:mealmatesupportmms@gmail.com">
-          mealmatesupportmms@gmail.com
+        <a className="mm-footer-email" href="mailto:rroyalhq@gmail.com">
+          rroyalhq@gmail.com
         </a>
 
         <p className="mm-footer-copy">© 2026 MealMate All Rights Reserved</p>

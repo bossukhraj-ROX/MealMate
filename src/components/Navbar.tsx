@@ -10,7 +10,7 @@ const supportLinks = [
   { label: 'Refunds', href: '/refund' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
-  { label: 'Email us', href: 'mailto:mealmatesupportmms@gmail.com' },
+  { label: 'Email us', href: 'mailto:rroyalhq@gmail.com' },
 ]
 
 export default function Navbar() {

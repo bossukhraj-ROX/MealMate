@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: 'What if my download does not work?',
-    a: 'Email mealmatesupportmms@gmail.com with the email address you used at checkout and a short description of what happened. We will check the Stripe payment and send the file.',
+    a: 'Email rroyalhq@gmail.com with the email address you used at checkout and a short description of what happened. We will check the Stripe payment and send the file.',
   },
   {
     q: 'Will it work on my phone?',
@@ -88,8 +88,8 @@ export default function SupportPage() {
                   ) : item.q === 'What if my download does not work?' ? (
                     <>
                       Email{' '}
-                      <a className="link-inline" href="mailto:mealmatesupportmms@gmail.com">
-                        mealmatesupportmms@gmail.com
+                      <a className="link-inline" href="mailto:rroyalhq@gmail.com">
+                        rroyalhq@gmail.com
                       </a>{' '}
                       with the email address you used at checkout and a short description of what happened. We will check the Stripe payment and send the file.
                     </>
@@ -121,11 +121,11 @@ export default function SupportPage() {
           <p className="mt-3">
             If you could not find the answer above, email MealMate support and we will help as soon as we can. Include the email you used at Stripe checkout.
           </p>
-          <a className="legal-email" href="mailto:mealmatesupportmms@gmail.com">
-            mealmatesupportmms@gmail.com
+          <a className="legal-email" href="mailto:rroyalhq@gmail.com">
+            rroyalhq@gmail.com
           </a>
           <div className="support-contact-actions">
-            <a className="btn-primary" href="mailto:mealmatesupportmms@gmail.com">
+            <a className="btn-primary" href="mailto:rroyalhq@gmail.com">
               Email support
             </a>
             <AppLink href="/" className="btn-secondary">
