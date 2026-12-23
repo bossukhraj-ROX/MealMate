@@ -53,7 +53,7 @@ export default function TermsPage() {
       </LegalCard>
       <LegalCard number="08" title="Liability and law">
         <p>
-          Nothing in these Terms removes a right the law does not allow a seller to remove. Subject to that, our liability for a claim about the plan is limited to the price you paid. These Terms are governed by the law of England and Wales. Questions: <a className="link-inline" href="mailto:mealmatesupportmms@gmail.com">mealmatesupportmms@gmail.com</a>.
+          Nothing in these Terms removes a right the law does not allow a seller to remove. Subject to that, our liability for a claim about the plan is limited to the price you paid. These Terms are governed by the law of England and Wales. Questions: <a className="link-inline" href="mailto:rroyalhq@gmail.com">rroyalhq@gmail.com</a>.
         </p>
       </LegalCard>
     </LegalLayout>

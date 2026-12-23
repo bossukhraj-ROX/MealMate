@@ -6,7 +6,7 @@ export default function TraderIdentity() {
       </p>
       <p>
         Email{' '}
-        <a href="mailto:mealmatesupportmms@gmail.com">mealmatesupportmms@gmail.com</a>{' '}
+        <a href="mailto:rroyalhq@gmail.com">rroyalhq@gmail.com</a>{' '}
         about an order, a download, your personal data, or these pages.
       </p>
       {/*

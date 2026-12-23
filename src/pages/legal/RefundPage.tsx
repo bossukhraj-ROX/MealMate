@@ -15,7 +15,7 @@ export default function RefundPage() {
       </LegalCard>
       <LegalCard number="02" title="Who to contact">
         <p>
-          Email <a className="link-inline" href="mailto:mealmatesupportmms@gmail.com">mealmatesupportmms@gmail.com</a> and say that you want to cancel or that the file is faulty. Include the email you used at checkout.
+          Email <a className="link-inline" href="mailto:rroyalhq@gmail.com">rroyalhq@gmail.com</a> and say that you want to cancel or that the file is faulty. Include the email you used at checkout.
         </p>
       </LegalCard>
       <LegalCard number="03" title="Changing your mind">
