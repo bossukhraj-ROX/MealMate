@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import CountryFlag from './CountryFlag'
 import FoodImage from './FoodImage'
 import { CloseIcon } from './Icons'
 import { useStudio } from '../context/StudioContext'
@@ -37,7 +38,10 @@ export default function CuisineModal() {
       <div className="pack-modal-sheet">
         <div className="pack-modal-header">
           <div className="pack-modal-title-wrap">
-            <h2 id="cuisine-modal-title">{cuisine ? `${cuisine.name} cuisine` : 'Cuisine preview'}</h2>
+            <div className="pack-modal-title-row">
+              {cuisine && <CountryFlag code={cuisine.flag} label={`${cuisine.name} flag`} />}
+              <h2 id="cuisine-modal-title">{cuisine ? `${cuisine.name} cuisine` : 'Cuisine preview'}</h2>
+            </div>
             <p>{cuisine ? `${cuisine.region} · 1 meat main · 1 vegetarian main · about £1–£2 a serving` : ''}</p>
           </div>
           <button className="pack-modal-close" type="button" aria-label="Close cuisine preview" onClick={closeCuisine}>

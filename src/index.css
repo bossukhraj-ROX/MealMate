@@ -12,9 +12,9 @@
   --ink-light-muted: rgba(255, 255, 255, 0.68);
   --hairline: #e8eaef;
   --hairline-dark: rgba(255, 255, 255, 0.14);
-  --glow-1: rgba(255, 153, 51, 0.30);
-  --glow-2: rgba(255, 255, 255, 0.18);
-  --glow-3: rgba(19, 136, 8, 0.26);
+  --glow-1: rgba(255, 153, 51, 0.62);
+  --glow-2: rgba(255, 244, 220, 0.28);
+  --glow-3: rgba(19, 136, 8, 0.52);
   --radius-hero: 30px;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
@@ -29,19 +29,19 @@
 @property --glow-1 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(255, 153, 51, 0.30);
+  initial-value: rgba(255, 153, 51, 0.62);
 }
 
 @property --glow-2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(255, 255, 255, 0.18);
+  initial-value: rgba(255, 244, 220, 0.28);
 }
 
 @property --glow-3 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(19, 136, 8, 0.26);
+  initial-value: rgba(19, 136, 8, 0.52);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -141,6 +141,19 @@ img { display: block; max-width: 100%; }
   }
 }
 
+.hero-card:not(.sub-hero-card) {
+  background:
+    radial-gradient(ellipse 90% 80% at 12% 18%, var(--glow-1) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 70% at 88% 22%, var(--glow-2) 0%, transparent 54%),
+    radial-gradient(ellipse 95% 85% at 50% 88%, var(--glow-3) 0%, transparent 60%),
+    linear-gradient(135deg, var(--glow-1) 0%, #111216 46%, var(--glow-3) 100%);
+  transition:
+    --glow-1 700ms ease,
+    --glow-2 700ms ease,
+    --glow-3 700ms ease,
+    background 700ms ease;
+}
+
 .hero-glow {
   position: absolute;
   inset: 0;
@@ -152,21 +165,28 @@ img { display: block; max-width: 100%; }
 .hero-glow::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 56%;
-  width: min(560px, 125vw);
-  height: min(560px, 125vw);
-  transform: translate(-50%, -50%);
+  inset: 0;
   background:
-    radial-gradient(circle at 36% 40%, var(--glow-1) 0%, transparent 58%),
-    radial-gradient(circle at 64% 46%, var(--glow-2) 0%, transparent 54%),
-    radial-gradient(circle at 50% 64%, var(--glow-3) 0%, transparent 62%);
-  filter: blur(28px);
+    radial-gradient(ellipse 70% 62% at 28% 42%, var(--glow-1) 0%, transparent 64%),
+    radial-gradient(ellipse 64% 58% at 74% 38%, var(--glow-2) 0%, transparent 60%),
+    radial-gradient(ellipse 78% 70% at 52% 72%, var(--glow-3) 0%, transparent 66%);
+  filter: blur(18px);
+  opacity: 0.92;
   transition:
     --glow-1 700ms ease,
     --glow-2 700ms ease,
     --glow-3 700ms ease,
     background 700ms ease;
+}
+
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(17, 18, 22, 0.38) 0%, rgba(17, 18, 22, 0.08) 24%, rgba(17, 18, 22, 0.12) 58%, rgba(17, 18, 22, 0.72) 100%),
+    radial-gradient(ellipse at center, transparent 46%, rgba(17, 18, 22, 0.42) 100%);
+  pointer-events: none;
 }
 
 .hero-card::after {
@@ -596,6 +616,7 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-counter {
+  display: block;
   margin: 0 0 6px;
   font-size: 0.78rem;
   font-weight: 500;
@@ -1994,6 +2015,29 @@ img { display: block; max-width: 100%; }
 }
 .flag svg { width: 100%; height: 100%; }
 
+.country-flag {
+  display: inline-flex;
+  width: 28px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+.country-flag .flag {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.pack-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Sale banner kept, restyled to the new canvas */
 .sale-banner {
   position: sticky;
@@ -2346,9 +2390,9 @@ img { display: block; max-width: 100%; }
   }
 
   .hero-glow::before {
-    top: 50%;
-    width: min(640px, 54vw);
-    height: min(640px, 54vw);
+    inset: 0;
+    width: auto;
+    height: auto;
   }
 
   .edge-arrow {
@@ -2468,9 +2512,9 @@ img { display: block; max-width: 100%; }
   }
 
   .hero-glow::before {
-    top: 36%;
-    width: min(280px, 72vw);
-    height: min(280px, 72vw);
+    inset: 0;
+    width: auto;
+    height: auto;
   }
 
   .stage-wrapper {
@@ -2539,6 +2583,6 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-float, .stage-shadow { animation: none; }
-  .stage-item, .hero-glow::before, .plate-frame, .stage-shadow, :root { transition: none; }
+  .stage-item, .hero-card, .hero-glow::before, .plate-frame, .stage-shadow, :root { transition: none; }
   html { scroll-behavior: auto; }
 }

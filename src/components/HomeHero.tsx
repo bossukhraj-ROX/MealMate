@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import CountryFlag from './CountryFlag'
 import FoodImage from './FoodImage'
 import PurchaseConsent from './PurchaseConsent'
 import { HomeHeroChrome } from './SiteChrome'
@@ -198,6 +199,7 @@ export default function HomeHero() {
           <div className="hero-meta-pack">
             <p className="hero-counter">— {cuisine.index} / {CUISINE_COUNT_LABEL}</p>
             <div className="hero-col-head">
+              <CountryFlag code={cuisine.flag} label={`${cuisine.name} flag`} />
               <h2 className="hero-col-name">{cuisine.name}</h2>
               <span className="hero-col-price">2 mains</span>
             </div>
