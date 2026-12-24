@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react'
-import Navbar from './components/Navbar'
 import SaleBanner from './components/SaleBanner'
-import Hero from './components/Hero'
-import CuisineShowcase from './components/CuisineShowcase'
-import PreviewStrip from './components/PreviewStrip'
+import HomeHero from './components/HomeHero'
+import CuisineGrid from './components/CuisineGrid'
+import InsideSection from './components/InsideSection'
+import HowItWorks from './components/HowItWorks'
 import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
+import CuisineModal from './components/CuisineModal'
+import { MenuDrawer, SubpageHero } from './components/SiteChrome'
 import SuccessPage from './pages/SuccessPage'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
 import SupportPage from './pages/legal/SupportPage'
 import NotFoundPage from './pages/NotFoundPage'
+import { StudioProvider } from './context/StudioContext'
 import { canonicalPath, PAGE_META, scrollToHash } from './lib/pages'
 
 function readPath() {
@@ -22,6 +25,34 @@ function readPath() {
     window.history.replaceState(null, '', `/support${window.location.search}${window.location.hash}`)
   }
   return next
+}
+
+const SUBPAGE_HERO: Record<string, { eyebrow: string; title: string; description: string }> = {
+  '/privacy': {
+    eyebrow: 'Privacy',
+    title: 'Privacy Policy',
+    description: 'What MealMate uses when you buy the plan through Stripe, why we use it, and the rights you have under UK GDPR.',
+  },
+  '/terms': {
+    eyebrow: 'Terms',
+    title: 'Terms & Conditions',
+    description: 'A clear agreement for buying the MealMate cookbook: one digital PDF, one payment, and the rights that still apply.',
+  },
+  '/refund': {
+    eyebrow: 'Refunds',
+    title: 'Refund Policy',
+    description: 'You can change your mind within 14 days unless you have expressly agreed to an instant download and acknowledged that you lose that right.',
+  },
+  '/support': {
+    eyebrow: 'Support',
+    title: 'Support Centre',
+    description: 'Need help with a purchase, an instant download, or a question about MealMate? Start here, then email us if you still need a hand.',
+  },
+  '/success': {
+    eyebrow: 'Download',
+    title: 'Your MealMate download',
+    description: 'Download the MealMate cookbook after your payment is confirmed.',
+  },
 }
 
 export default function App() {
@@ -56,6 +87,7 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [path])
 
+  const subHero = SUBPAGE_HERO[path]
   let page = <Home />
   if (path === '/success') page = <SuccessPage />
   else if (path === '/privacy') page = <PrivacyPage />
@@ -65,27 +97,35 @@ export default function App() {
   else if (path !== '/') page = <NotFoundPage />
 
   return (
-    <div className="min-h-screen">
-      <a
-        href="#top"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-forest-600 focus:px-3 focus:py-2 focus:text-ivory"
-      >
-        Skip to content
-      </a>
-      {path !== '/success' && <SaleBanner />}
-      <Navbar />
-      <main>{page}</main>
-      <Footer />
-    </div>
+    <StudioProvider path={path}>
+      <div className="min-h-screen">
+        <a href="#top" className="skip-link">Skip to content</a>
+        {path !== '/success' && <SaleBanner />}
+        {path === '/' ? null : subHero ? (
+          <SubpageHero {...subHero} />
+        ) : (
+          <SubpageHero
+            eyebrow="MealMate"
+            title="This page is not on the menu."
+            description="The link may be out of date. The cookbook is still on the home page."
+          />
+        )}
+        <main id={path === '/' ? undefined : 'main-content'}>{page}</main>
+        <Footer />
+        <MenuDrawer />
+        <CuisineModal />
+      </div>
+    </StudioProvider>
   )
 }
 
 function Home() {
   return (
     <>
-      <Hero />
-      <CuisineShowcase />
-      <PreviewStrip />
+      <HomeHero />
+      <CuisineGrid />
+      <InsideSection />
+      <HowItWorks />
       <FAQ />
       <FinalCTA />
     </>

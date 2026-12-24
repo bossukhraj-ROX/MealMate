@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import AppLink from '../../components/AppLink'
 
 type LegalLayoutProps = {
-  kicker: string
-  title: string
-  description: string
+  kicker?: string
+  title?: string
+  description?: string
   children: ReactNode
 }
 
@@ -30,22 +30,19 @@ export function LegalCard({
   )
 }
 
-export default function LegalLayout({ kicker, title, description, children }: LegalLayoutProps) {
+export default function LegalLayout({ children }: LegalLayoutProps) {
   return (
-    <article className="legal-sheet px-4 pb-28 pt-28 lg:px-6 lg:pb-20 lg:pt-44">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-forest-500">{kicker}</p>
-        <h1 className="mt-3 text-balance font-serif text-4xl font-bold text-forest-700 sm:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-grey-green">{description}</p>
-        <div className="mt-10 grid gap-4">{children}</div>
-        <nav aria-label="Other policies" className="mt-12 flex flex-wrap gap-x-4 gap-y-2 border-t border-forest-100 pt-6 text-sm">
-          <AppLink href="/support" className="link-inline">Support</AppLink>
-          <AppLink href="/privacy" className="link-inline">Privacy</AppLink>
-          <AppLink href="/terms" className="link-inline">Terms</AppLink>
-          <AppLink href="/refund" className="link-inline">Refunds</AppLink>
-          <AppLink href="/" className="link-inline">Home</AppLink>
-        </nav>
+    <article className="sub-main">
+      <div className="legal-grid" style={{ display: 'grid', gap: 12 }}>
+        {children}
       </div>
+      <nav aria-label="Other policies" className="legal-nav">
+        <AppLink href="/support">Support</AppLink>
+        <AppLink href="/privacy">Privacy</AppLink>
+        <AppLink href="/terms">Terms</AppLink>
+        <AppLink href="/refund">Refunds</AppLink>
+        <AppLink href="/">Home</AppLink>
+      </nav>
     </article>
   )
 }

@@ -67,93 +67,52 @@ export default function SuccessPage() {
   }
 
   return (
-    <div className="min-h-[70vh] pt-28 lg:pt-40">
-      <div className="mx-auto flex min-h-[calc(70vh-80px)] max-w-2xl flex-col items-center justify-center px-6 pb-20 text-center">
+    <div className="sub-main">
+      <div className="success-panel">
         {status === 'loading' && (
-          <div className="flex flex-col items-center gap-6">
-            <Loader2 size={48} className="animate-spin text-forest-400" />
-            <div>
-              <h1 className="font-serif text-3xl font-bold text-forest-700">
-                Verifying your payment...
-              </h1>
-              <p className="mt-3 text-base text-forest-500">
-                We're confirming everything with Stripe. This only takes a moment.
-              </p>
-            </div>
-          </div>
+          <>
+            <Loader2 size={48} className="animate-spin" style={{ margin: '0 auto 16px', color: '#059669' }} />
+            <h1>Verifying your payment...</h1>
+            <p>We're confirming everything with Stripe. This only takes a moment.</p>
+          </>
         )}
 
         {status === 'success' && (
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-forest-50">
-              <CheckCircle2 size={48} className="text-forest-500" />
-            </div>
-            <div>
-              <h1 className="font-serif text-4xl font-bold text-forest-700 sm:text-5xl">
-                Payment successful
-              </h1>
-              <p className="mt-4 text-lg text-forest-500">
-                Your MealMate cookbook is ready: 20 cuisines, 40 main recipes, breakfasts, a planner and shopping lists.
-              </p>
-            </div>
-
+          <>
+            <CheckCircle2 size={48} style={{ margin: '0 auto 16px', color: '#059669' }} />
+            <h1>Payment successful</h1>
+            <p>Your MealMate cookbook is ready: 20 cuisines, 40 main recipes, breakfasts, a planner and shopping lists.</p>
             {downloadUrl && (
-              <a
-                href={downloadUrl}
-                download="MEALMATE-Cookbook.pdf"
-                className="btn-primary mt-4 text-lg"
-              >
+              <a href={downloadUrl} download="MEALMATE-Cookbook.pdf" className="btn-primary" style={{ marginTop: 18 }}>
                 Download your MealMate plan
                 <Download size={20} />
               </a>
             )}
-
-            <div className="mt-6 rounded-xl bg-forest-50 px-6 py-4">
-              <p className="text-sm text-forest-500">
-                Your download link is valid for 10 minutes. If it expires, just refresh this page to get a new one.
-              </p>
-            </div>
-
-            <button
-              onClick={goHome}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-forest-400 transition-colors hover:text-forest-600"
-            >
+            <p className="success-note">
+              Your download link is valid for 10 minutes. If it expires, just refresh this page to get a new one.
+            </p>
+            <button onClick={goHome} className="btn-secondary" style={{ marginTop: 16 }}>
               <Home size={16} />
               Back to home
             </button>
-          </div>
+          </>
         )}
 
         {status === 'error' && (
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-50">
-              <AlertCircle size={48} className="text-red-500" />
-            </div>
-            <div>
-              <h1 className="font-serif text-3xl font-bold text-forest-700 sm:text-4xl">
-                Something went wrong
-              </h1>
-              <p className="mt-4 max-w-md text-base text-forest-500">
-                {errorMessages[errorReason]}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                onClick={verifyAndFetch}
-                className="btn-primary"
-              >
+          <>
+            <AlertCircle size={48} style={{ margin: '0 auto 16px', color: '#dc2626' }} />
+            <h1>Something went wrong</h1>
+            <p>{errorMessages[errorReason]}</p>
+            <div className="support-contact-actions" style={{ justifyContent: 'center' }}>
+              <button onClick={verifyAndFetch} className="btn-primary">
                 Try again
                 <ArrowRight size={18} />
               </button>
-              <button
-                onClick={goHome}
-                className="btn-secondary"
-              >
+              <button onClick={goHome} className="btn-secondary">
                 Back to home
               </button>
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>

@@ -1,27 +1,21 @@
-import { ArrowRight } from 'lucide-react'
-import FoodImage from './FoodImage'
 import PurchaseConsent from './PurchaseConsent'
-import { ButtonPrice, CheckoutHint } from './SalePrice'
-import { goToCheckout } from '../lib/checkout'
-
-const photos = ['jollof-chicken', 'jerk-chicken-rice-peas', 'palak-paneer']
+import { CheckoutHint } from './SalePrice'
+import { STRIPE_PAYMENT_LINK } from '../lib/checkout'
+import { SALE } from '../data/sale'
+import { useSaleActive } from '../hooks/useSale'
 
 export default function FinalCTA() {
+  const sale = useSaleActive()
   return (
-    <section className="px-6 pb-16 lg:px-10 lg:pb-24">
-      <div className="glass-panel mx-auto max-w-3xl rounded-3xl px-6 py-8 text-center lg:px-10">
-        <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
-          {photos.map((name) => (
-            <FoodImage key={name} name={name} alt="" className="aspect-square w-full rounded-2xl object-cover" />
-          ))}
-        </div>
-        <h2 className="mt-6 font-serif text-3xl font-bold text-forest-700 sm:text-4xl">Twenty cuisines. One PDF.</h2>
-        <button type="button" onClick={goToCheckout} className="btn-primary btn-glow mt-6 text-lg">
-          <span>Get MealMate — <ButtonPrice /></span>
-          <ArrowRight size={20} />
-        </button>
-        <CheckoutHint align="center" className="mt-3" />
-        <PurchaseConsent align="center" className="mx-auto" />
+    <section className="final-cta">
+      <div className="final-cta-panel">
+        <h2>Twenty cuisines. One PDF.</h2>
+        <p>The full 76-page MealMate cookbook, ready to download after a single £3.99 payment.</p>
+        <a className="hero-pill-primary" href={STRIPE_PAYMENT_LINK}>
+          Get MealMate — {sale ? SALE.salePrice : '£3.99'}
+        </a>
+        <CheckoutHint align="center" className="hero-consent" />
+        <PurchaseConsent align="center" className="hero-consent" />
       </div>
     </section>
   )
