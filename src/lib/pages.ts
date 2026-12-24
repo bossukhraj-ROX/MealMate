@@ -17,7 +17,7 @@ export function scrollToHash(hash: string) {
 }
 
 export const SITE_DESCRIPTION =
-  'Discover the world through food. Affordable international recipes made simple for student life. A 76-page PDF: 20 cuisines, 40 mains and 10 breakfasts. £3.99 one-off, instant download.'
+  'Discover the world through food. Affordable international recipes made simple for everyday home cooking. A 76-page PDF: 20 cuisines, 40 mains and 10 breakfasts. £3.99 one-off, instant download.'
 
 export const PAGE_META: Record<string, { title: string; description: string }> = {
   '/': {

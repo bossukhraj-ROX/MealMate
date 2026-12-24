@@ -850,7 +850,7 @@ export const budgetDisclaimer = "Bands are rough UK supermarket budget guides fo
 export const pantry = [
   {
     "name": "Fine salt",
-    "note": "Every savoury pot. Cheap, and the thing most student food is missing."
+    "note": "Every savoury pot. Cheap, and the thing most everyday cooking is missing."
   },
   {
     "name": "Black pepper",

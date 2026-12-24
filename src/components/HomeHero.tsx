@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import CountryFlag from './CountryFlag'
 import FoodImage from './FoodImage'
 import PurchaseConsent from './PurchaseConsent'
 import { HomeHeroChrome } from './SiteChrome'
@@ -132,7 +133,7 @@ export default function HomeHero() {
         <HomeHeroChrome />
 
         <div className="hero-heading">
-          <p className="hero-eyebrow">International Student Cookbook</p>
+          <p className="hero-eyebrow">International Cookbook</p>
           <h1 className="hero-title">
             <span>Meal</span>
             <span>Mate</span>
@@ -198,6 +199,7 @@ export default function HomeHero() {
           <div className="hero-meta-pack">
             <p className="hero-counter">— {cuisine.index} / {CUISINE_COUNT_LABEL}</p>
             <div className="hero-col-head">
+              <CountryFlag code={cuisine.flag} label={`${cuisine.name} flag`} />
               <h2 className="hero-col-name">{cuisine.name}</h2>
               <span className="hero-col-price">2 mains</span>
             </div>
@@ -206,7 +208,7 @@ export default function HomeHero() {
 
           <div className="hero-meta-cta">
             <p className="hero-blurb">
-              Twenty international cuisines and 50 student recipes in a 76-page illustrated cookbook. Tap any dish to preview — instant PDF after checkout.
+              Twenty international cuisines and 50 everyday recipes in a 76-page illustrated cookbook. Tap any dish to preview — instant PDF after checkout.
             </p>
             <div className="hero-cta-row">
               <a className="hero-pill-primary" href={STRIPE_PAYMENT_LINK}>

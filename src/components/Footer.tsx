@@ -1,4 +1,5 @@
 import AppLink from './AppLink'
+import MealMateLogo from './MealMateLogo'
 import { InstagramIcon, TikTokIcon } from './Icons'
 import {
   INSTAGRAM_URL,
@@ -15,11 +16,11 @@ export default function Footer() {
         <div className="rx-footer-top">
           <div className="rx-footer-brand">
             <AppLink href="/" className="mm-footer-brand" aria-label="MealMate home">
-              <img src="/favicon.png" alt="" width="46" height="46" className="mm-footer-logo" />
+              <MealMateLogo className="mm-footer-logo" />
               <span className="mm-footer-name">MealMate</span>
             </AppLink>
             <div className="mm-footer-signature">
-              <p className="mm-footer-kicker">A student cookbook</p>
+              <p className="mm-footer-kicker">An international cookbook</p>
               <p className="mm-footer-tagline">Discover the world through food.</p>
             </div>
             <nav className="mm-footer-socials" aria-label="MealMate social media">

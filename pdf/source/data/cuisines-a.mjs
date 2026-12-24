@@ -469,7 +469,7 @@ export const cuisinesA = [
         swap: 'No doubanjiang: 1 tbsp miso plus 1 tsp chilli flakes is a flatter substitute, still edible. The jar of chilli bean paste keeps for months and is the better buy. Silken tofu is more traditional and much easier to smash.',
         dietNotes: 'Vegetarian and vegan as written if the stock cube is. Contains soya. Some chilli bean pastes contain wheat, and a few contain meat or fish — read the jar and choose one without. This is not a minced-beef mapo. The tofu is the meal.',
         keep: vegRice,
-        tip: 'Firm tofu is the version that survives a student frying pan. If you use silken, do not stir.',
+        tip: 'Firm tofu is the version that survives a home frying pan. If you use silken, do not stir.',
       },
     ],
   },
