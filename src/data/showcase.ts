@@ -66,15 +66,44 @@ export type ShowcaseCuisine = Cuisine & {
   plateZoom: number
 }
 
-export const showcaseCuisines: ShowcaseCuisine[] = cuisines.map((cuisine, i) => ({
-  ...cuisine,
-  index: String(i + 1).padStart(2, '0'),
-  glow: FLAG_GLOW[cuisine.id] ?? DEFAULT_FLAG_GLOW,
-  featuredDishId: cuisine.dishes[0].id,
-  featuredDishTitle: cuisine.dishes[0].title,
-  shortDesc: cuisine.intro,
-  plateZoom: plateZooms[cuisine.id] ?? 1.46,
-}))
+const SHOWCASE_ORDER = [
+  'indian',
+  'greek',
+  'mexican',
+  'spanish',
+  'nigerian',
+  'japanese',
+  'brazilian',
+  'turkish',
+  'french',
+  'jamaican',
+  'vietnamese',
+  'korean',
+  'italian',
+  'malaysian',
+  'moroccan',
+  'polish',
+  'ethiopian',
+  'chinese',
+  'lebanese',
+  'thai',
+] as const
+
+const cuisineByCatalogId = new Map(cuisines.map((cuisine) => [cuisine.id, cuisine]))
+
+export const showcaseCuisines: ShowcaseCuisine[] = SHOWCASE_ORDER.map((id, i) => {
+  const cuisine = cuisineByCatalogId.get(id)
+  if (!cuisine) throw new Error(`Missing showcase cuisine: ${id}`)
+  return {
+    ...cuisine,
+    index: String(i + 1).padStart(2, '0'),
+    glow: FLAG_GLOW[cuisine.id] ?? DEFAULT_FLAG_GLOW,
+    featuredDishId: cuisine.dishes[0].id,
+    featuredDishTitle: cuisine.dishes[0].title,
+    shortDesc: cuisine.intro,
+    plateZoom: plateZooms[cuisine.id] ?? 1.46,
+  }
+})
 
 export const CUISINE_COUNT = showcaseCuisines.length
 export const CUISINE_COUNT_LABEL = String(CUISINE_COUNT).padStart(2, '0')
