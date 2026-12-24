@@ -10,6 +10,29 @@ export const SUPPORT_EMAIL = 'rroyalhq@gmail.com'
 export const EMERALD_GLOW = 'rgba(16, 185, 129, 0.38)'
 export const FOREST_GLOW = 'rgba(5, 150, 105, 0.24)'
 
+const plateZooms: Record<string, number> = {
+  indian: 1.52,
+  jamaican: 1.42,
+  mexican: 1.88,
+  italian: 1.58,
+  chinese: 1.46,
+  thai: 1.46,
+  greek: 1.68,
+  japanese: 1.52,
+  nigerian: 1.34,
+  moroccan: 1.3,
+  korean: 1.46,
+  turkish: 1.5,
+  lebanese: 2.52,
+  spanish: 1.3,
+  vietnamese: 1.68,
+  ethiopian: 1.42,
+  polish: 1.46,
+  brazilian: 1.46,
+  malaysian: 1.46,
+  french: 1.46,
+}
+
 const cuisineTints: Record<string, string> = {
   indian: 'rgba(217, 119, 6, 0.22)',
   jamaican: 'rgba(234, 179, 8, 0.20)',
@@ -40,6 +63,7 @@ export type ShowcaseCuisine = Cuisine & {
   featuredDishId: string
   featuredDishTitle: string
   shortDesc: string
+  plateZoom: number
 }
 
 export const showcaseCuisines: ShowcaseCuisine[] = cuisines.map((cuisine, i) => ({
@@ -50,6 +74,7 @@ export const showcaseCuisines: ShowcaseCuisine[] = cuisines.map((cuisine, i) => 
   featuredDishId: cuisine.dishes[0].id,
   featuredDishTitle: cuisine.dishes[0].title,
   shortDesc: cuisine.intro,
+  plateZoom: plateZooms[cuisine.id] ?? 1.46,
 }))
 
 export const CUISINE_COUNT = showcaseCuisines.length

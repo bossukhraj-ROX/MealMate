@@ -166,19 +166,19 @@ export default function HomeHero() {
                       else goTo(index)
                     }
                   }}
+                  style={{ ['--plate-zoom' as string]: String(item.plateZoom) }}
                 >
                   <div className="stage-float">
-                    <div className="cuisine-slab">
-                      <div className="cuisine-screen">
+                    <div className="plate-frame">
+                      <div className="plate-photo">
                         <FoodImage
                           name={item.featuredDishId}
                           alt={`${item.featuredDishTitle} from the ${item.name} chapter`}
                           priority={index < 3}
                         />
-                        <div className="cuisine-sheen" aria-hidden="true" />
-                        <span className="slab-inspect-tag">Tap to preview</span>
                       </div>
                     </div>
+                    <span className="plate-inspect-tag">Tap to preview</span>
                     <div className="stage-shadow" aria-hidden="true" />
                   </div>
                 </div>
