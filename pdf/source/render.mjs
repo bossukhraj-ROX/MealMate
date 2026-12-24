@@ -39,7 +39,7 @@ function servingPhrase(pence) {
 
 function costNote(total, each) {
   const pot = total < 100 ? 'under £1' : poundBand(total)
-  return `Rough estimate: ${pot} for the pot (${servingPhrase(each)}) — fits comfortably within a £15–£25 weekly student budget. A UK supermarket guide, not a guaranteed price.`
+  return `Rough estimate: ${pot} for the pot (${servingPhrase(each)}) — fits comfortably within a £15–£25 weekly household budget. A UK supermarket guide, not a guaranteed price.`
 }
 
 function basketBand(pence) {
@@ -171,9 +171,9 @@ function cover() {
     </header>
     <div class="cover-split">
       <div class="cover-copy">
-        <p class="cover-kicker">A student cookbook</p>
+        <p class="cover-kicker">An international cookbook</p>
         <h1>Discover the world through food.</h1>
-        <p class="position">Affordable international recipes made simple for student life.</p>
+        <p class="position">Affordable international recipes made simple for everyday home cooking.</p>
         <ul class="cover-features">
           ${features.map(([mark, title, body]) => `<li><span class="badge">${mark}</span><div><b>${title}</b><span>${body}</span></div></li>`).join('')}
         </ul>
@@ -564,10 +564,10 @@ function creditsPage(page) {
   return `<section class="sheet">
     <header class="top">${brand()}<div class="kicker">Colophon</div></header>
     <h1 class="display">A note from MealMate</h1>
-    <p class="lede">Discover the world through food. Affordable international recipes made simple for student life.</p>
+    <p class="lede">Discover the world through food. Affordable international recipes made simple for everyday home cooking.</p>
     <div class="body">
       <div class="cols-2">
-        <div class="panel"><h2>This edition</h2><p>December 2026. Twenty cuisines, forty main recipes and ten breakfasts for a UK student kitchen. Photographs in this book are MealMate studio images, made for this edition.</p></div>
+        <div class="panel"><h2>This edition</h2><p>December 2026. Twenty cuisines, forty main recipes and ten breakfasts for a UK home kitchen. Photographs in this book are MealMate studio images, made for this edition.</p></div>
         <div class="panel"><h2>About the costs</h2><p>The bands are rough UK supermarket guides, not a till receipt and not a promise. Recipes are practical home versions. This book does not claim a test kitchen cooked every pot.</p></div>
       </div>
       <div class="callout" style="margin-top:8mm"><b>Cook with care.</b><p>Cool food fast, keep the fridge at 5°C or below, and reheat until piping hot, only once.</p></div>

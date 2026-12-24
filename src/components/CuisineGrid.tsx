@@ -16,7 +16,7 @@ export default function CuisineGrid() {
           <span>CUISINE</span>
         </h2>
         <p className="editorial-sub">
-          Twenty chapters, each with one meat plate and one vegetarian plate, written for a UK supermarket shop and a student kitchen.
+          Twenty chapters, each with one meat plate and one vegetarian plate, written for a UK supermarket shop and an everyday home kitchen.
         </p>
       </section>
 

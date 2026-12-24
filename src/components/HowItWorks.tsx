@@ -14,7 +14,7 @@ export default function HowItWorks() {
         </li>
         <li className="rx-step">
           <div className="rx-step-top"><span className="rx-step-num">02</span><span className="rx-step-line" aria-hidden="true" /></div>
-          <h3>Budget-friendly student meals</h3>
+          <h3>Budget-friendly everyday meals</h3>
           <p>Twenty cuisines written for a UK supermarket shop, with mains that land around £1–£2 a serving.</p>
         </li>
         <li className="rx-step">

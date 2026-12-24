@@ -132,7 +132,7 @@ export default function HomeHero() {
         <HomeHeroChrome />
 
         <div className="hero-heading">
-          <p className="hero-eyebrow">International Student Cookbook</p>
+          <p className="hero-eyebrow">International Cookbook</p>
           <h1 className="hero-title">
             <span>Meal</span>
             <span>Mate</span>
@@ -206,7 +206,7 @@ export default function HomeHero() {
 
           <div className="hero-meta-cta">
             <p className="hero-blurb">
-              Twenty international cuisines and 50 student recipes in a 76-page illustrated cookbook. Tap any dish to preview — instant PDF after checkout.
+              Twenty international cuisines and 50 everyday recipes in a 76-page illustrated cookbook. Tap any dish to preview — instant PDF after checkout.
             </p>
             <div className="hero-cta-row">
               <a className="hero-pill-primary" href={STRIPE_PAYMENT_LINK}>

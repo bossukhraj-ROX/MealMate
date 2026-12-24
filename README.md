@@ -1,10 +1,10 @@
 # MEALMATE
 
-A premium student meal-planning brand.
+A premium international cookbook brand.
 
 ## Project
 
-MEALMATE helps students and young adults plan affordable, practical meals.
+MEALMATE helps everyday home cooks plan affordable, practical meals.
 
 ## First product
 

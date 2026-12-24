@@ -61,8 +61,9 @@ export function StudioProvider({ path, children }: { path: string; children: Rea
   useEffect(() => {
     const cuisine = showcaseCuisines[activeIndex]
     if (!cuisine) return
-    document.documentElement.style.setProperty('--glow-color', cuisine.glow)
-    document.documentElement.style.setProperty('--glow-secondary', cuisine.glow2)
+    document.documentElement.style.setProperty('--glow-1', cuisine.glow[0])
+    document.documentElement.style.setProperty('--glow-2', cuisine.glow[1])
+    document.documentElement.style.setProperty('--glow-3', cuisine.glow[2])
   }, [activeIndex])
 
   const value = useMemo(

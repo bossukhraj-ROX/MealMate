@@ -212,9 +212,9 @@ export const book = {
   cuisines: [...cuisinesA, ...cuisinesB],
   breakfasts,
   sections: [
-    { id: 'welcome', kind: 'welcome', toc: 'start', kicker: 'Start here', title: 'How to use this book', lede: 'Forty main recipes, twenty cuisines, one student kitchen. Read this page once. The rules on it apply to every pot.' },
-    { id: 'pantry', kind: 'pantry', toc: 'start', kicker: 'Pantry', title: 'The student pantry', lede: 'These jars and bags unlock more than one cuisine. Buy them once. A teaspoon in a recipe is costed as a share of the jar.' },
-    { id: 'shop', kind: 'shop', toc: 'start', kicker: 'Shopping', title: 'Shop like a student', lede: 'The same onion costs less if you know which aisle, which sticker, and which tin is worth it.' },
+    { id: 'welcome', kind: 'welcome', toc: 'start', kicker: 'Start here', title: 'How to use this book', lede: 'Forty main recipes, twenty cuisines, one home kitchen. Read this page once. The rules on it apply to every pot.' },
+    { id: 'pantry', kind: 'pantry', toc: 'start', kicker: 'Pantry', title: 'The everyday pantry', lede: 'These jars and bags unlock more than one cuisine. Buy them once. A teaspoon in a recipe is costed as a share of the jar.' },
+    { id: 'shop', kind: 'shop', toc: 'start', kicker: 'Shopping', title: 'Shop on a budget', lede: 'The same onion costs less if you know which aisle, which sticker, and which tin is worth it.' },
     { id: 'subs', kind: 'subs', toc: 'start', kicker: 'Substitutions', title: 'When you can’t find it', lede: 'A substitute changes the dish. These are the honest ones. Each recipe also has a swap for that pot.' },
     { id: 'waste', kind: 'waste', toc: 'start', kicker: 'Waste less', title: 'Use it twice', lede: 'The saving is not a new recipe. It is the second meal from a pot you already cooked, kept safely.' },
     { id: 'breakfasts-a', kind: 'breakfasts', toc: 'start', kicker: 'Breakfasts', title: 'Ten breakfasts', lede: 'Each one is for one person, with a rough UK budget band. Figures assume ordinary own-brand shops, not a café.' },
@@ -228,7 +228,7 @@ export const book = {
   welcome: [
     'Every main serves four, with the rice, bread or noodles included, so the cost is the plate and not just the sauce. For two, halve the recipe. For one, cook four and box it. That is cheaper and calmer than cooking a single portion every night.',
     'You need a chopping board, a sharp knife, a saucepan, a frying pan and an oven. A blender is mentioned only as a help. Fan oven temperatures are given first, with conventional and gas in brackets.',
-    'Medium heat means a steady simmer, not a rolling boil. If a pan of oil smokes, it is too hot. These recipes are written for a UK student kitchen. They are practical versions of dishes people cook at home. They are not a claim that a test kitchen cooked every pot. Taste, and use the safety lines.',
+    'Medium heat means a steady simmer, not a rolling boil. If a pan of oil smokes, it is too hot. These recipes are written for a UK home kitchen. They are practical versions of dishes people cook at home. They are not a claim that a test kitchen cooked every pot. Taste, and use the safety lines.',
     'Costs are rough budget bands for the amount used, including a share of a spice jar, at UK supermarket own-brand prices. Your till total will move. The label on each recipe says so.',
   ],
   safety: [
@@ -240,7 +240,7 @@ export const book = {
     { title: 'Who this is for', body: 'This is general home-kitchen guidance. If you are pregnant, older, or immunocompromised, follow NHS and Food Standards Agency advice, and the labels on cheese, eggs and pâté, over a cookbook.' },
   ],
   pantry: [
-    { name: 'Fine salt', note: 'Every savoury pot. Cheap, and the thing most student food is missing.' },
+    { name: 'Fine salt', note: 'Every savoury pot. Cheap, and the thing most everyday cooking is missing.' },
     { name: 'Black pepper', note: 'A grinder lasts months. Used across Europe and the Middle East.' },
     { name: 'Cumin', note: 'Indian, Mexican, Moroccan, Turkish, Lebanese. One jar, five cuisines.' },
     { name: 'Paprika and chilli', note: 'Sweet or smoked paprika, and a mild chilli powder. Spanish, Mexican, Turkish, Ethiopian substitutes.' },

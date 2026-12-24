@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1] / "pdf" / "source"
 MANIFEST = ROOT / "image-manifest.json"
 CREDITS = ROOT / "credits.json"
 IMAGE_DIR = ROOT / "images"
-UA = "MealMateCookbook/1.0 (student cookbook; local educational build)"
+UA = "MealMateCookbook/1.0 (international cookbook; local build)"
 ALLOWED = {"cc0", "pdm", "by", "by-sa"}
 SKIP = ("logo", "icon", "cartoon", "illustration", "drawing", "vector", "package", "raw chicken", "selfie", "portrait", "menu", "advert")
 

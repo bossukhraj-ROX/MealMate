@@ -12,13 +12,36 @@
   --ink-light-muted: rgba(255, 255, 255, 0.68);
   --hairline: #e8eaef;
   --hairline-dark: rgba(255, 255, 255, 0.14);
-  --glow-color: rgba(16, 185, 129, 0.38);
-  --glow-secondary: rgba(5, 150, 105, 0.24);
+  --glow-1: rgba(255, 153, 51, 0.30);
+  --glow-2: rgba(255, 255, 255, 0.18);
+  --glow-3: rgba(19, 136, 8, 0.26);
   --radius-hero: 30px;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --emerald: #10b981;
   --forest: #059669;
+  transition:
+    --glow-1 700ms ease,
+    --glow-2 700ms ease,
+    --glow-3 700ms ease;
+}
+
+@property --glow-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 153, 51, 0.30);
+}
+
+@property --glow-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.18);
+}
+
+@property --glow-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(19, 136, 8, 0.26);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -134,9 +157,16 @@ img { display: block; max-width: 100%; }
   width: min(560px, 125vw);
   height: min(560px, 125vw);
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--glow-color) 0%, var(--glow-secondary) 42%, transparent 72%);
+  background:
+    radial-gradient(circle at 36% 40%, var(--glow-1) 0%, transparent 58%),
+    radial-gradient(circle at 64% 46%, var(--glow-2) 0%, transparent 54%),
+    radial-gradient(circle at 50% 64%, var(--glow-3) 0%, transparent 62%);
   filter: blur(28px);
-  transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    --glow-1 700ms ease,
+    --glow-2 700ms ease,
+    --glow-3 700ms ease,
+    background 700ms ease;
 }
 
 .hero-card::after {
@@ -189,10 +219,13 @@ img { display: block; max-width: 100%; }
   color: #111216;
 }
 
-.notch-brand img {
+.notch-brand img,
+.notch-brand svg {
+  display: block;
   width: 24px;
   height: 24px;
   object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .hero-btn-circle {
@@ -418,8 +451,15 @@ img { display: block; max-width: 100%; }
     inset 0 2px 6px rgba(255, 255, 255, 0.24),
     inset 0 -10px 22px rgba(0, 0, 0, 0.42),
     0 32px 64px -12px rgba(0, 0, 0, 0.78),
-    0 0 42px var(--glow-color);
+    0 0 28px var(--glow-1),
+    0 0 40px var(--glow-2),
+    0 0 52px var(--glow-3);
   transform-style: preserve-3d;
+  transition:
+    --glow-1 700ms ease,
+    --glow-2 700ms ease,
+    --glow-3 700ms ease,
+    box-shadow 700ms ease;
 }
 
 .plate-frame::after {
@@ -492,10 +532,17 @@ img { display: block; max-width: 100%; }
   width: 74%;
   height: 18px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, rgba(16, 185, 129, 0.22) 38%, transparent 74%);
+  background:
+    radial-gradient(ellipse at 38% 50%, var(--glow-1) 0%, transparent 62%),
+    radial-gradient(ellipse at 62% 50%, var(--glow-3) 0%, transparent 64%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, var(--glow-2) 38%, transparent 74%);
   filter: blur(7px);
   pointer-events: none;
   animation: mmShadow 4.8s ease-in-out infinite;
+  transition:
+    --glow-1 700ms ease,
+    --glow-2 700ms ease,
+    --glow-3 700ms ease;
 }
 
 .stage-item:not([data-slot="center"]) .stage-shadow {
@@ -1495,9 +1542,11 @@ img { display: block; max-width: 100%; }
 }
 
 .mm-footer-logo {
+  display: block;
   width: 46px;
   height: 46px;
   object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .mm-footer-name {
@@ -2490,6 +2539,6 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-float, .stage-shadow { animation: none; }
-  .stage-item, .hero-glow::before { transition: none; }
+  .stage-item, .hero-glow::before, .plate-frame, .stage-shadow, :root { transition: none; }
   html { scroll-behavior: auto; }
 }

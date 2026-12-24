@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import AppLink from './AppLink'
+import MealMateLogo from './MealMateLogo'
 import {
   ChevronDownIcon,
   CloseIcon,
@@ -18,7 +19,7 @@ function BrandNotch({ onNavigate }: { onNavigate?: () => void }) {
     <div className="top-notch">
       <NotchEars />
       <AppLink href="/" className="notch-brand" aria-label="MealMate home" onNavigate={onNavigate}>
-        <img src="/favicon.png" alt="" width="24" height="24" />
+        <MealMateLogo />
         <span>MealMate</span>
       </AppLink>
     </div>
