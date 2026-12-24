@@ -9,7 +9,7 @@ export default function PrivacyPage() {
     >
       <LegalCard number="01" title="Who we are">
         <p>
-          MealMate (“we”, “us”) is the controller of the personal data described here. We are a sole trader in the United Kingdom selling one digital PDF. We do not publish a personal name or address on this page. Email <a className="link-inline" href="mailto:rroyalhq@gmail.com">rroyalhq@gmail.com</a> about your data.
+          MealMate (“we”, “us”) is the controller of the personal data described here. We are a sole trader in the United Kingdom selling one digital PDF. We do not publish a personal name or address on this page. Email <a href="mailto:rroyalhq@gmail.com">rroyalhq@gmail.com</a> about your data.
         </p>
       </LegalCard>
       <LegalCard number="02" title="What we collect">
