@@ -89,7 +89,7 @@ export default function Footer() {
               <span>Money Reset</span>
             </a>
             <a className="founder-pill" href={LEVEL_REPLY_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit LevelReply">
-              <img src="/images/brand-lr.svg" alt="" width="28" height="28" />
+              <img src="/images/brand-lr.svg?v=glossy" alt="" width="28" height="28" />
               <span>LevelReply</span>
             </a>
           </div>
