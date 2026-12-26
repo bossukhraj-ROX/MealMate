@@ -18,8 +18,13 @@
   --radius-hero: 30px;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --emerald: #10b981;
-  --forest: #059669;
+  --emerald: #4ade80;
+  --emerald-bright: #84f56c;
+  --forest: #16a34a;
+  --forest-dark: #22c55e;
+  --emerald-soft: #f0fdf4;
+  --emerald-tint: rgba(74, 222, 128, 0.18);
+  --on-level: #0b1115;
   transition:
     --glow-1 700ms ease,
     --glow-2 700ms ease,
@@ -646,8 +651,8 @@ img { display: block; max-width: 100%; }
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(16, 185, 129, 0.38);
+  background: var(--emerald-tint);
+  border: 1px solid rgba(74, 222, 128, 0.42);
   font-size: 0.82rem;
   font-weight: 700;
   color: #ffffff;
@@ -704,8 +709,8 @@ img { display: block; max-width: 100%; }
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #0f3d2e;
-  color: #ffffff;
+  background: var(--emerald);
+  color: var(--on-level);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1045,7 +1050,7 @@ img { display: block; max-width: 100%; }
 .pack-card-price {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #059669;
+  color: var(--forest);
 }
 
 .pack-card-desc {
@@ -1475,7 +1480,7 @@ img { display: block; max-width: 100%; }
 }
 
 .diet-pill.meat { background: rgba(248, 230, 222, 0.16); color: #f3c2b4; }
-.diet-pill.veg { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.diet-pill.veg { background: var(--emerald-tint); color: var(--emerald); }
 
 .pack-modal-footer {
   padding: 14px 20px;
@@ -1773,7 +1778,7 @@ img { display: block; max-width: 100%; }
   left: 50%; top: 62%;
   width: min(620px, 120vw); height: min(420px, 90vw);
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.32) 0%, rgba(5, 150, 105, 0.16) 42%, transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.34) 0%, rgba(132, 245, 108, 0.16) 42%, transparent 72%);
   filter: blur(26px);
 }
 
@@ -2045,7 +2050,7 @@ img { display: block; max-width: 100%; }
   z-index: 60;
   color: #f8f7f1;
   background: #121714;
-  border-bottom: 2px solid #10b981;
+  border-bottom: 2px solid var(--emerald);
   padding-top: env(safe-area-inset-top, 0px);
 }
 .sale-banner-inner {
@@ -2087,8 +2092,8 @@ img { display: block; max-width: 100%; }
 .sale-banner-code {
   min-width: 7.6rem;
   padding: 0 10px;
-  background: #10b981;
-  color: #06281c;
+  background: var(--emerald);
+  color: var(--on-level);
   font-size: 12px;
 }
 .sale-banner-buy {
@@ -2329,8 +2334,8 @@ img { display: block; max-width: 100%; }
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #141518;
-    color: #ffffff;
+    background: var(--emerald);
+    color: var(--on-level);
     display: inline-flex;
     align-items: center;
     justify-content: center;

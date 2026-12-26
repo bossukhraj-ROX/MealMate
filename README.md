@@ -39,9 +39,9 @@ src/
 
 ## Design system
 
-- **Primary**: Deep forest green (#1B3A2F)
-- **Background**: Warm ivory (#FAF8F3)
-- **Accent**: Subtle lime/citrus (#C5D86D)
+- **Primary**: Bright lime green (#4ADE80), matching Level Reply
+- **Background**: White (#FFFFFF)
+- **Accent**: Lime highlight (#84F56C) with readable green text on light backgrounds (#16A34A)
 - **Typography**: Fraunces (editorial headings) + Inter (body text)
 - **Spacing**: 8px grid system
 - **Responsive**: Mobile-first with breakpoints at sm, md, and lg
