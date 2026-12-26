@@ -39,9 +39,9 @@ src/
 
 ## Design system
 
-- **Primary**: Deep forest green (#1B3A2F)
-- **Background**: Warm ivory (#FAF8F3)
-- **Accent**: Subtle lime/citrus (#C5D86D)
+- **Primary**: Emerald green (#059669), matching Level Reply
+- **Background**: White (#FFFFFF)
+- **Accent**: Emerald (#10B981) with darker hover/text green (#047857)
 - **Typography**: Fraunces (editorial headings) + Inter (body text)
 - **Spacing**: 8px grid system
 - **Responsive**: Mobile-first with breakpoints at sm, md, and lg

@@ -19,7 +19,11 @@
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --emerald: #10b981;
+  --emerald-bright: #34d399;
   --forest: #059669;
+  --forest-dark: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-tint: rgba(5, 150, 105, 0.18);
   transition:
     --glow-1 700ms ease,
     --glow-2 700ms ease,
@@ -646,8 +650,8 @@ img { display: block; max-width: 100%; }
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(16, 185, 129, 0.38);
+  background: var(--emerald-tint);
+  border: 1px solid rgba(5, 150, 105, 0.38);
   font-size: 0.82rem;
   font-weight: 700;
   color: #ffffff;
@@ -704,7 +708,7 @@ img { display: block; max-width: 100%; }
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #0f3d2e;
+  background: var(--forest-dark);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -1045,7 +1049,7 @@ img { display: block; max-width: 100%; }
 .pack-card-price {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #059669;
+  color: var(--forest);
 }
 
 .pack-card-desc {
@@ -1475,7 +1479,7 @@ img { display: block; max-width: 100%; }
 }
 
 .diet-pill.meat { background: rgba(248, 230, 222, 0.16); color: #f3c2b4; }
-.diet-pill.veg { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.diet-pill.veg { background: var(--emerald-tint); color: var(--emerald-bright); }
 
 .pack-modal-footer {
   padding: 14px 20px;
@@ -2045,7 +2049,7 @@ img { display: block; max-width: 100%; }
   z-index: 60;
   color: #f8f7f1;
   background: #121714;
-  border-bottom: 2px solid #10b981;
+  border-bottom: 2px solid var(--emerald);
   padding-top: env(safe-area-inset-top, 0px);
 }
 .sale-banner-inner {
@@ -2087,8 +2091,8 @@ img { display: block; max-width: 100%; }
 .sale-banner-code {
   min-width: 7.6rem;
   padding: 0 10px;
-  background: #10b981;
-  color: #06281c;
+  background: var(--forest);
+  color: #ffffff;
   font-size: 12px;
 }
 .sale-banner-buy {

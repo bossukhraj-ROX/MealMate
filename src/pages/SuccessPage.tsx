@@ -71,7 +71,7 @@ export default function SuccessPage() {
       <div className="success-panel">
         {status === 'loading' && (
           <>
-            <Loader2 size={48} className="animate-spin" style={{ margin: '0 auto 16px', color: '#059669' }} />
+            <Loader2 size={48} className="animate-spin" style={{ margin: '0 auto 16px', color: 'var(--forest)' }} />
             <h1>Verifying your payment...</h1>
             <p>We're confirming everything with Stripe. This only takes a moment.</p>
           </>
@@ -79,7 +79,7 @@ export default function SuccessPage() {
 
         {status === 'success' && (
           <>
-            <CheckCircle2 size={48} style={{ margin: '0 auto 16px', color: '#059669' }} />
+            <CheckCircle2 size={48} style={{ margin: '0 auto 16px', color: 'var(--forest)' }} />
             <h1>Payment successful</h1>
             <p>Your MealMate cookbook is ready: 20 cuisines, 40 main recipes, breakfasts, a planner and shopping lists.</p>
             {downloadUrl && (
