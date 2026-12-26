@@ -8,6 +8,8 @@ import FAQ from './components/FAQ'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 import CuisineModal from './components/CuisineModal'
+import WorldTourModal from './components/WorldTourModal'
+import WorldTourSection from './components/WorldTourSection'
 import { MenuDrawer, SubpageHero } from './components/SiteChrome'
 import SuccessPage from './pages/SuccessPage'
 import PrivacyPage from './pages/legal/PrivacyPage'
@@ -94,14 +96,15 @@ export default function App() {
   else if (path === '/terms') page = <TermsPage />
   else if (path === '/refund') page = <RefundPage />
   else if (path === '/support') page = <SupportPage />
+  else if (path === '/tour') page = <TourRedirect />
   else if (path !== '/') page = <NotFoundPage />
 
   return (
     <StudioProvider path={path}>
       <div className="min-h-screen">
         <a href="#top" className="skip-link">Skip to content</a>
-        {path !== '/success' && <SaleBanner />}
-        {path === '/' ? null : subHero ? (
+        {path !== '/success' && path !== '/tour' && <SaleBanner />}
+        {path === '/' || path === '/tour' ? null : subHero ? (
           <SubpageHero {...subHero} />
         ) : (
           <SubpageHero
@@ -111,11 +114,21 @@ export default function App() {
           />
         )}
         <main id={path === '/' ? undefined : 'main-content'}>{page}</main>
-        <Footer />
-        <MenuDrawer />
-        <CuisineModal />
+        {path !== '/tour' && <Footer />}
+        {path !== '/tour' && <MenuDrawer />}
+        {path !== '/tour' && <CuisineModal />}
+        {path !== '/tour' && <WorldTourModal />}
       </div>
     </StudioProvider>
+  )
+}
+
+function TourRedirect() {
+  useEffect(() => {
+    window.location.replace('/tour/')
+  }, [])
+  return (
+    <p className="tour-redirect">Opening the MealMate World Tour…</p>
   )
 }
 
@@ -123,6 +136,7 @@ function Home() {
   return (
     <>
       <HomeHero />
+      <WorldTourSection />
       <CuisineGrid />
       <InsideSection />
       <HowItWorks />

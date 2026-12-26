@@ -48,4 +48,9 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     title: 'Your MealMate download',
     description: 'Download the MealMate cookbook after your payment is confirmed.',
   },
+  '/tour': {
+    title: 'MealMate World Tour',
+    description:
+      'Try MealMate: tap a dinner problem, pick five cuisines, and see a week of dinners. Then get the 76-page cookbook for £3.99.',
+  },
 }
