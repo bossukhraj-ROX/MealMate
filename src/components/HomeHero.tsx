@@ -41,13 +41,14 @@ export default function HomeHero() {
     modalCuisineId,
     drawerOpen,
     dropdownOpen,
+    tourOpen,
   } = useStudio()
   const sale = useSaleActive()
   const stageRef = useRef<HTMLDivElement>(null)
   const itemsRef = useRef<(HTMLDivElement | null)[]>([])
   const total = showcaseCuisines.length
   const cuisine = showcaseCuisines[activeIndex]
-  const paused = Boolean(modalCuisineId) || drawerOpen || dropdownOpen
+  const paused = Boolean(modalCuisineId) || drawerOpen || dropdownOpen || tourOpen
 
   const goTo = (index: number) => {
     setActiveIndex(((index % total) + total) % total)

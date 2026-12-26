@@ -10,6 +10,7 @@ import {
   type SetStateAction,
 } from 'react'
 import { cuisineIndexById, showcaseCuisines } from '../data/showcase'
+import { openTourExperience } from '../lib/tour'
 
 type StudioContextValue = {
   path: string
@@ -19,6 +20,9 @@ type StudioContextValue = {
   modalCuisineId: string | null
   openCuisine: (id: string) => void
   closeCuisine: () => void
+  tourOpen: boolean
+  openTour: () => void
+  closeTour: () => void
   activeIndex: number
   setActiveIndex: Dispatch<SetStateAction<number>>
   dropdownOpen: boolean
@@ -30,33 +34,45 @@ const StudioContext = createContext<StudioContextValue | null>(null)
 export function StudioProvider({ path, children }: { path: string; children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [modalCuisineId, setModalCuisineId] = useState<string | null>(null)
+  const [tourOpen, setTourOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
   const openDrawer = useCallback(() => setDrawerOpen(true), [])
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const closeCuisine = useCallback(() => setModalCuisineId(null), [])
+  const closeTour = useCallback(() => setTourOpen(false), [])
 
   const openCuisine = useCallback((id: string) => {
     const index = cuisineIndexById(id)
     if (index >= 0) setActiveIndex(index)
     setModalCuisineId(id)
+    setTourOpen(false)
     setDrawerOpen(false)
     setDropdownOpen(false)
+  }, [])
+
+  const openTour = useCallback(() => {
+    setDrawerOpen(false)
+    setDropdownOpen(false)
+    setModalCuisineId(null)
+    if (openTourExperience()) return
+    setTourOpen(true)
   }, [])
 
   useEffect(() => {
     setDrawerOpen(false)
     setDropdownOpen(false)
+    setTourOpen(false)
   }, [path])
 
   useEffect(() => {
     document.body.classList.toggle('drawer-open', drawerOpen)
-    document.body.classList.toggle('modal-open', Boolean(modalCuisineId))
+    document.body.classList.toggle('modal-open', Boolean(modalCuisineId) || tourOpen)
     return () => {
       document.body.classList.remove('drawer-open', 'modal-open')
     }
-  }, [drawerOpen, modalCuisineId])
+  }, [drawerOpen, modalCuisineId, tourOpen])
 
   useEffect(() => {
     const cuisine = showcaseCuisines[activeIndex]
@@ -75,6 +91,9 @@ export function StudioProvider({ path, children }: { path: string; children: Rea
       modalCuisineId,
       openCuisine,
       closeCuisine,
+      tourOpen,
+      openTour,
+      closeTour,
       activeIndex,
       setActiveIndex,
       dropdownOpen,
@@ -88,6 +107,9 @@ export function StudioProvider({ path, children }: { path: string; children: Rea
       modalCuisineId,
       openCuisine,
       closeCuisine,
+      tourOpen,
+      openTour,
+      closeTour,
       activeIndex,
       dropdownOpen,
     ],

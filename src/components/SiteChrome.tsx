@@ -27,7 +27,7 @@ function BrandNotch({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function DesktopNav() {
-  const { path, openCuisine, dropdownOpen, setDropdownOpen } = useStudio()
+  const { path, openCuisine, dropdownOpen, setDropdownOpen, openTour } = useStudio()
   const [supportOpen, setSupportOpen] = useState(false)
   const sale = useSaleActive()
   const buyLabel = sale ? `Get MealMate · ${SALE.salePrice}` : 'Get MealMate · £3.99'
@@ -93,6 +93,9 @@ function DesktopNav() {
 
         <AppLink className="desktop-nav-link" href={homeHash('#inside')}>Inside</AppLink>
         <AppLink className="desktop-nav-link" href={homeHash('#how-it-works')}>How it works</AppLink>
+        <button className="desktop-nav-link" type="button" onClick={openTour}>
+          Try it
+        </button>
 
         <div className="desktop-nav-item">
           <button
@@ -188,7 +191,7 @@ export function SubpageHero({
 }
 
 export function MenuDrawer() {
-  const { drawerOpen, closeDrawer, openCuisine } = useStudio()
+  const { drawerOpen, closeDrawer, openCuisine, openTour } = useStudio()
   const [cuisinesOpen, setCuisinesOpen] = useState(false)
   const [supportOpen, setSupportOpen] = useState(false)
   const sale = useSaleActive()
@@ -256,6 +259,19 @@ export function MenuDrawer() {
                 </button>
               ))}
             </div>
+          </li>
+          <li className="drawer-item">
+            <button
+              className="drawer-row"
+              type="button"
+              onClick={() => {
+                closeDrawer()
+                openTour()
+              }}
+            >
+              <span>Try it</span>
+              <JumpIcon />
+            </button>
           </li>
           <li className="drawer-item">
             <AppLink className="drawer-row" href="/#inside" onNavigate={closeDrawer}>
