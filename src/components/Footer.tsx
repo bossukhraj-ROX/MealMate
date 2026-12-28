@@ -4,7 +4,6 @@ import { InstagramIcon, TikTokIcon } from './Icons'
 import {
   INSTAGRAM_URL,
   LEVEL_REPLY_URL,
-  MONEY_RESET_URL,
   ROX_URL,
   TIKTOK_URL,
 } from '../data/showcase'
@@ -83,10 +82,6 @@ export default function Footer() {
             <a className="founder-pill" href={ROX_URL} target="_blank" rel="noopener" aria-label="Visit ROX wallpapers">
               <img src="/images/brand-rox.png" alt="" width="28" height="28" />
               <span>ROX</span>
-            </a>
-            <a className="founder-pill" href={MONEY_RESET_URL} target="_blank" rel="noopener" aria-label="Visit Money Reset">
-              <img src="/images/brand-mr.svg?v=concept-c" alt="" width="28" height="28" />
-              <span>Money Reset</span>
             </a>
             <a className="founder-pill" href={LEVEL_REPLY_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit LevelReply">
               <img src="/images/brand-lr.svg?v=glossy" alt="" width="28" height="28" />

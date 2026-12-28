@@ -3,7 +3,6 @@ import { cuisines, type Cuisine } from './cookbook'
 export const INSTAGRAM_URL = 'https://www.instagram.com/mealmateplan'
 export const TIKTOK_URL = 'https://www.tiktok.com/@mealmateplanpromote1'
 export const ROX_URL = 'https://rox-wallpaper-store.vercel.app'
-export const MONEY_RESET_URL = 'https://money-reset-2027-pi.vercel.app'
 export const LEVEL_REPLY_URL = 'https://levelreply.vercel.app'
 export const SUPPORT_EMAIL = 'rroyalhq@gmail.com'
 
