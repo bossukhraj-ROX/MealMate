@@ -2,16 +2,12 @@ import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Download, ShoppingBasket } from 'lucide-react'
 import PdfViewer from '../components/PdfViewer'
 import {
-  cookbookBreakfasts,
-  cookbookCuisineById,
-  cookbookCuisines,
-  cookbookRecipeById,
-  type CookbookRecipe,
-} from '../data/cookbook-content'
-import {
   cacheCookbookPdf,
+  ensureIosLaunchUrl,
   fetchCookbookPdf,
+  fetchCookbookRecipes,
   readCachedCookbookPdf,
+  readCachedRecipes,
   readShoppingList,
   clearUnlock,
   isStandaloneApp,
@@ -23,8 +19,11 @@ import {
   stripTokenFromUrl,
   unlockWithSession,
   verifyUnlock,
+  type CookbookRecipePayload,
   type ShoppingItem,
 } from '../lib/unlock'
+
+type CookbookRecipe = CookbookRecipePayload['breakfasts'][number]
 
 type View = 'home' | 'cuisine' | 'recipe' | 'pdf' | 'shop'
 type Status = 'loading' | 'locked' | 'ready' | 'error'
@@ -39,9 +38,12 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
   const [pdfData, setPdfData] = useState<ArrayBuffer | null>(null)
   const [pdfError, setPdfError] = useState('')
   const [shopping, setShopping] = useState<ShoppingItem[]>(() => readShoppingList())
+  const [book, setBook] = useState<CookbookRecipePayload | null>(() => readCachedRecipes())
 
-  const cuisine = cuisineId ? cookbookCuisineById(cuisineId) : undefined
-  const recipe = recipeId ? cookbookRecipeById(recipeId) : undefined
+  const cuisine = cuisineId ? book?.cuisines.find((item) => item.id === cuisineId) : undefined
+  const recipe = recipeId
+    ? [...(book?.cuisines.flatMap((item) => item.recipes) || []), ...(book?.breakfasts || [])].find((item) => item.id === recipeId)
+    : undefined
 
   useEffect(() => {
     let cancelled = false
@@ -83,13 +85,15 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           // Offline reopen still uses the saved unlock and cached cookbook.
         }
         const current = readUnlock() || unlock
+        if (ensureIosLaunchUrl(current.token)) return
         if (isStandaloneApp() || sessionId) stripTokenFromUrl()
         if (!sessionId && !isStandaloneApp()) saveUnlock(current)
         if (!cancelled) {
           setStatus('ready')
           onUnlocked()
         }
-        await loadPdf(unlock.token, cancelled)
+        await loadRecipes(current.token, cancelled)
+        await loadPdf(current.token, cancelled)
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Could not unlock the cookbook.')
@@ -103,6 +107,16 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
       cancelled = true
     }
   }, [onUnlocked])
+
+  async function loadRecipes(token: string, cancelled = false) {
+    try {
+      const payload = await fetchCookbookRecipes(token)
+      if (!cancelled) setBook(payload)
+    } catch {
+      const cached = readCachedRecipes()
+      if (cached && !cancelled) setBook(cached)
+    }
+  }
 
   async function loadPdf(token: string, cancelled = false) {
     try {
@@ -125,8 +139,10 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
     setStatus('loading')
     try {
       const result = await restoreWithEmail(email)
+      if (ensureIosLaunchUrl(result.token)) return
       setStatus('ready')
       onUnlocked()
+      await loadRecipes(result.token)
       await loadPdf(result.token)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not restore the cookbook.')
@@ -227,7 +243,7 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
       {view === 'home' && (
         <section>
           <div className="cookbook-grid">
-            {cookbookCuisines.map((item) => (
+            {(book?.cuisines || []).map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -245,7 +261,7 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           </div>
           <h2 className="cookbook-section-title">Breakfasts</h2>
           <div className="cookbook-recipe-list">
-            {cookbookBreakfasts.map((item) => (
+            {(book?.breakfasts || []).map((item) => (
               <button
                 key={item.id}
                 type="button"

@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'mealmate-shell-v2'
+const SHELL_CACHE = 'mealmate-shell-v3'
 const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
 const SHELL_URLS = [
   '/',
@@ -42,6 +42,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api/')) return
+  if (url.pathname.endsWith('.webmanifest') || url.searchParams.has('t')) return
 
   if (url.pathname === '/offline/mealmate-cookbook.pdf') {
     event.respondWith(
@@ -87,7 +88,6 @@ function shouldCache(url) {
     url.pathname.endsWith('.png') ||
     url.pathname.endsWith('.svg') ||
     url.pathname.endsWith('.ico') ||
-    url.pathname.endsWith('.webmanifest') ||
     url.pathname.endsWith('.webp') ||
     url.pathname.endsWith('.jpg') ||
     url.pathname.endsWith('.mjs')

@@ -4,6 +4,7 @@ export const A2HS_KEY = 'mealmate-a2hs-dismissed'
 export const SHOPPING_KEY = 'mealmate-shopping-v1'
 export const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
 export const COOKBOOK_PDF_CACHE_URL = '/offline/mealmate-cookbook.pdf'
+export const RECIPES_KEY = 'mealmate-cookbook-recipes-v1'
 
 export type UnlockState = {
   token: string
@@ -83,6 +84,10 @@ export function stripTokenFromUrl() {
 export function isStandaloneApp() {
   const nav = window.navigator as Navigator & { standalone?: boolean }
   return window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true
+}
+
+export function isIosBrowser() {
+  return /iPhone|iPad|iPod/.test(window.navigator.userAgent) && !isStandaloneApp()
 }
 
 export function isIphoneSafari() {
@@ -188,4 +193,74 @@ export function readShoppingList(): ShoppingItem[] {
 
 export function saveShoppingList(items: ShoppingItem[]) {
   localStorage.setItem(SHOPPING_KEY, JSON.stringify(items))
+}
+
+export type CookbookRecipePayload = {
+  cuisines: Array<{
+    id: string
+    name: string
+    region: string
+    intro: string
+    recipes: Array<{
+      id: string
+      title: string
+      diet: string
+      serves: number
+      prep?: string
+      cook?: string
+      time?: string
+      blurb?: string
+      ingredients: Array<{ qty: string; item: string }>
+      steps: string[]
+    }>
+  }>
+  breakfasts: Array<{
+    id: string
+    title: string
+    diet: string
+    serves: number
+    prep?: string
+    cook?: string
+    time?: string
+    blurb?: string
+    ingredients: Array<{ qty: string; item: string }>
+    steps: string[]
+  }>
+}
+
+export function readCachedRecipes(): CookbookRecipePayload | null {
+  try {
+    const raw = localStorage.getItem(RECIPES_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as CookbookRecipePayload
+  } catch {
+    return null
+  }
+}
+
+export function saveCachedRecipes(payload: CookbookRecipePayload) {
+  localStorage.setItem(RECIPES_KEY, JSON.stringify(payload))
+}
+
+export async function fetchCookbookRecipes(token: string) {
+  const response = await fetch('/api/recipes', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ token }),
+    referrerPolicy: 'no-referrer',
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.error || 'Could not open the cookbook recipes.')
+  saveCachedRecipes(data as CookbookRecipePayload)
+  return data as CookbookRecipePayload
+}
+
+export function ensureIosLaunchUrl(token: string) {
+  if (!isIosBrowser()) return false
+  if (readTokenFromUrl() === token) return false
+  window.location.replace(cookbookPath(token))
+  return true
 }
