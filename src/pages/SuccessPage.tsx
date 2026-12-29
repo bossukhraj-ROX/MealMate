@@ -30,12 +30,27 @@ export default function SuccessPage() {
     }
 
     try {
-      const response = await fetch('/api/download', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessionId }),
-      })
+      const [downloadResult, unlockResult] = await Promise.allSettled([
+        fetch('/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId }),
+        }),
+        unlockWithSession(sessionId),
+      ])
 
+      if (unlockResult.status === 'fulfilled') {
+        window.location.replace(cookbookPath(unlockResult.value.token))
+        return
+      }
+
+      if (downloadResult.status !== 'fulfilled') {
+        setErrorReason('server')
+        setStatus('error')
+        return
+      }
+
+      const response = downloadResult.value
       if (!response.ok) {
         if (response.status === 402) {
           setErrorReason('unpaid')
@@ -53,12 +68,6 @@ export default function SuccessPage() {
       const data = await response.json()
       setDownloadUrl(data.downloadUrl)
       setStatus('success')
-      try {
-        const unlocked = await unlockWithSession(sessionId)
-        window.location.replace(cookbookPath(unlocked.token))
-      } catch {
-        // Keep the existing download page if unlock is unavailable.
-      }
     } catch {
       setErrorReason('server')
       setStatus('error')

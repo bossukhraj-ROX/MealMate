@@ -39,6 +39,7 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
   const [pdfError, setPdfError] = useState('')
   const [shopping, setShopping] = useState<ShoppingItem[]>(() => readShoppingList())
   const [book, setBook] = useState<CookbookRecipePayload | null>(() => readCachedRecipes())
+  const [recipesLoading, setRecipesLoading] = useState(false)
 
   const cuisine = cuisineId ? book?.cuisines.find((item) => item.id === cuisineId) : undefined
   const recipe = recipeId
@@ -109,12 +110,15 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
   }, [onUnlocked])
 
   async function loadRecipes(token: string, cancelled = false) {
+    if (!cancelled) setRecipesLoading(true)
     try {
       const payload = await fetchCookbookRecipes(token)
       if (!cancelled) setBook(payload)
     } catch {
       const cached = readCachedRecipes()
       if (cached && !cancelled) setBook(cached)
+    } finally {
+      if (!cancelled) setRecipesLoading(false)
     }
   }
 
@@ -242,6 +246,8 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
 
       {view === 'home' && (
         <section>
+          {recipesLoading && !book && <p className="cookbook-note">Loading your recipes…</p>}
+          {!recipesLoading && !book && <p className="cookbook-note">Recipes are not on this device yet. Reconnect once to load them.</p>}
           <div className="cookbook-grid">
             {(book?.cuisines || []).map((item) => (
               <button
