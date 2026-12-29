@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import SaleBanner from './components/SaleBanner'
 import HomeHero from './components/HomeHero'
 import CuisineGrid from './components/CuisineGrid'
@@ -12,6 +12,9 @@ import WorldTourModal from './components/WorldTourModal'
 import WorldTourSection from './components/WorldTourSection'
 import { MenuDrawer, SubpageHero } from './components/SiteChrome'
 import SuccessPage from './pages/SuccessPage'
+import CookbookPage from './pages/CookbookPage'
+import AddToHomeCard, { dismissAddToHome, shouldShowAddToHome } from './components/AddToHomeCard'
+import { isStandaloneApp, readUnlock } from './lib/unlock'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
@@ -55,10 +58,19 @@ const SUBPAGE_HERO: Record<string, { eyebrow: string; title: string; description
     title: 'Your MealMate download',
     description: 'Download the MealMate cookbook after your payment is confirmed.',
   },
+  '/cookbook': {
+    eyebrow: 'Cookbook',
+    title: 'My Cookbook',
+    description: 'Your MealMate recipes, shopping list, and PDF on this device.',
+  },
 }
 
 export default function App() {
   const [path, setPath] = useState(() => readPath())
+  const [showAddToHome, setShowAddToHome] = useState(false)
+  const handleCookbookUnlocked = useCallback(() => {
+    setShowAddToHome(shouldShowAddToHome())
+  }, [])
 
   useEffect(() => {
     const onPop = () => setPath(readPath())
@@ -74,6 +86,11 @@ export default function App() {
   }, [path])
 
   useEffect(() => {
+    if (path === '/' && isStandaloneApp() && readUnlock()) {
+      window.history.replaceState(null, '', '/cookbook')
+      setPath('/cookbook')
+      return
+    }
     if (path !== '/') {
       window.scrollTo(0, 0)
       return
@@ -92,6 +109,7 @@ export default function App() {
   const subHero = SUBPAGE_HERO[path]
   let page = <Home />
   if (path === '/success') page = <SuccessPage />
+  else if (path === '/cookbook') page = <CookbookPage onUnlocked={handleCookbookUnlocked} />
   else if (path === '/privacy') page = <PrivacyPage />
   else if (path === '/terms') page = <TermsPage />
   else if (path === '/refund') page = <RefundPage />
@@ -118,6 +136,13 @@ export default function App() {
         {path !== '/tour' && <MenuDrawer />}
         {path !== '/tour' && <CuisineModal />}
         {path !== '/tour' && <WorldTourModal />}
+        <AddToHomeCard
+          visible={showAddToHome && path === '/cookbook'}
+          onDismiss={() => {
+            dismissAddToHome()
+            setShowAddToHome(false)
+          }}
+        />
       </div>
     </StudioProvider>
   )

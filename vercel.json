@@ -6,6 +6,10 @@
     "api/download.ts": {
       "maxDuration": 60,
       "includeFiles": "pdf/mealmate-plan.pdf"
+    },
+    "api/cookbook.ts": {
+      "maxDuration": 60,
+      "includeFiles": "pdf/mealmate-plan.pdf"
     }
   },
   "redirects": [
@@ -31,6 +35,14 @@
     },
     {
       "source": "/success",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cookbook",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cookbook/",
       "destination": "/index.html"
     },
     {
