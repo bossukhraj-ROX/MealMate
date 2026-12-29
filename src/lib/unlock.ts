@@ -2,8 +2,9 @@ export const UNLOCK_KEY = 'mealmate-cookbook-unlock'
 export const UNLOCK_COOKIE = 'mealmate_cookbook'
 export const A2HS_KEY = 'mealmate-a2hs-dismissed'
 export const SHOPPING_KEY = 'mealmate-shopping-v1'
-export const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
-export const COOKBOOK_PDF_CACHE_URL = '/offline/mealmate-cookbook.pdf'
+export const COOKBOOK_PDF_VERSION = 'world-kitchen-2026-1'
+export const COOKBOOK_CACHE = `mealmate-cookbook-${COOKBOOK_PDF_VERSION}`
+export const COOKBOOK_PDF_CACHE_URL = `/offline/mealmate-cookbook-${COOKBOOK_PDF_VERSION}.pdf`
 export const RECIPES_KEY = 'mealmate-cookbook-recipes-v1'
 
 export type UnlockState = {
@@ -161,7 +162,13 @@ export async function fetchCookbookPdf(token: string) {
   return pdf.arrayBuffer()
 }
 
+export function isPdfBytes(buffer: ArrayBuffer) {
+  const bytes = new Uint8Array(buffer)
+  return bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46
+}
+
 export async function cacheCookbookPdf(buffer: ArrayBuffer) {
+  if (!isPdfBytes(buffer)) throw new Error('The cookbook file was not a PDF.')
   const cache = await caches.open(COOKBOOK_CACHE)
   await cache.put(
     COOKBOOK_PDF_CACHE_URL,
@@ -173,7 +180,8 @@ export async function readCachedCookbookPdf() {
   const cache = await caches.open(COOKBOOK_CACHE)
   const cached = await cache.match(COOKBOOK_PDF_CACHE_URL)
   if (!cached) return null
-  return cached.arrayBuffer()
+  const buffer = await cached.arrayBuffer()
+  return isPdfBytes(buffer) ? buffer : null
 }
 
 export type ShoppingItem = {

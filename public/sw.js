@@ -1,5 +1,5 @@
 const SHELL_CACHE = 'mealmate-shell-v4'
-const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
+const COOKBOOK_CACHE = 'mealmate-cookbook-world-kitchen-2026-1'
 const SHELL_URLS = [
   '/',
   '/index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return
   if (url.pathname.endsWith('.webmanifest')) return
 
-  if (url.pathname === '/offline/mealmate-cookbook.pdf') {
+  if (url.pathname === '/offline/mealmate-cookbook-world-kitchen-2026-1.pdf') {
     event.respondWith(
       caches.open(COOKBOOK_CACHE).then((cache) => cache.match(request)).then((cached) => cached || fetch(request)),
     )
@@ -85,7 +85,8 @@ async function networkFirstNavigation(request) {
   const cache = await caches.open(SHELL_CACHE)
   try {
     const response = await fetchWithTimeout(request, 4000)
-    if (response.ok) {
+    const path = new URL(request.url).pathname
+    if (response.ok && path !== '/tour' && path !== '/tour/') {
       await cache.put('/index.html', response.clone())
     }
     return response

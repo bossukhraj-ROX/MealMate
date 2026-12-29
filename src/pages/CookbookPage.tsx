@@ -135,13 +135,15 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
 
   async function loadPdf(token: string, cancelled = false) {
     const cached = await readCachedCookbookPdf()
-    if (cached && !cancelled) setPdfData(cached)
+    if (cached) {
+      if (!cancelled) setPdfData(cached)
+      return
+    }
     try {
       const buffer = await fetchCookbookPdf(token)
       await cacheCookbookPdf(buffer)
       if (!cancelled) setPdfData(buffer)
     } catch (err) {
-      if (cached) return
       if (!cancelled) setPdfError(err instanceof Error ? err.message : 'Could not open the cookbook PDF.')
     }
   }
