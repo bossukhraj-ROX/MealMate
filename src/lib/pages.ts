@@ -48,6 +48,10 @@ export const PAGE_META: Record<string, { title: string; description: string }> =
     title: 'Your MealMate download',
     description: 'Download the MealMate cookbook after your payment is confirmed.',
   },
+  '/cookbook': {
+    title: 'My Cookbook — MealMate',
+    description: 'Your MealMate recipes, shopping list, and PDF on this device.',
+  },
   '/tour': {
     title: 'MealMate World Tour',
     description:
