@@ -2868,6 +2868,102 @@ img { display: block; max-width: 100%; }
 .cookbook-cuisine span { font-weight: 800; }
 .cookbook-cuisine small { color: #5a606d; }
 .cookbook-section-title { margin: 28px 0 12px; }
+.cookbook-dish-grid {
+  display: grid;
+  gap: 12px;
+}
+.cookbook-dish-card {
+  display: grid;
+  gap: 6px;
+  padding: 0 0 12px;
+  border: 1px solid #ebedf1;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+  text-align: left;
+}
+.cookbook-dish-card img,
+.cookbook-recipe-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #f6f7f9;
+}
+.cookbook-recipe-photo {
+  border-radius: 22px;
+  margin: 12px 0;
+}
+.cookbook-dish-card strong,
+.cookbook-dish-card small,
+.cookbook-dish-card .cookbook-diet { padding: 0 12px; }
+.cookbook-dish-card strong { font-weight: 800; }
+.cookbook-dish-card small { color: #5a606d; }
+.cookbook-diet {
+  justify-self: start;
+  margin: 8px 12px 0;
+  padding: 4px 10px !important;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: #16a34a;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.cookbook-ingredients,
+.cookbook-method {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #ebedf1;
+  border-radius: 18px;
+  background: #fff;
+}
+.cookbook-ingredients h3,
+.cookbook-method h3 { margin: 0 0 8px; }
+.cookbook-shop-summary {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.cookbook-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #ebedf1;
+  overflow: hidden;
+}
+.cookbook-progress span {
+  display: block;
+  height: 100%;
+  background: #4ade80;
+}
+.cookbook-shop-groups { display: grid; gap: 12px; }
+.cookbook-shop-card {
+  border: 1px solid #ebedf1;
+  border-radius: 18px;
+  background: #fff;
+  padding: 10px;
+}
+.cookbook-shop-card summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.cookbook-shop-card summary::-webkit-details-marker { display: none; }
+.cookbook-shop-card summary img {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.cookbook-shop-card summary small { display: block; color: #5a606d; }
+.cookbook-shop-remove {
+  margin: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #5a606d;
+  font-weight: 700;
+  min-height: 44px;
+}
 .cookbook-recipe-list { display: grid; gap: 10px; }
 .cookbook-recipe-row {
   display: flex;
