@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import Stripe from 'stripe'
 import { issueSignedToken, presignUrl } from '@vercel/blob'
 import { ensurePublishedPlan, PDF_PATHNAME } from '../lib/publish-plan.js'
+import { isPaidMealMateSession } from '../lib/cookbook-auth.js'
 
 function setCors(res: VercelResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -43,7 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(404).json({ error: 'We could not find your payment session. Please check your email for a receipt or try again.' })
   }
 
-  if (session.payment_status !== 'paid') {
+  if (!isPaidMealMateSession(session)) {
     return res.status(402).json({ error: 'Your payment has not been completed. Please complete your purchase to download the meal plan.' })
   }
 

@@ -50,23 +50,70 @@ export function sessionEmail(session: Stripe.Checkout.Session) {
   return (session.customer_details?.email || session.customer_email || '').trim().toLowerCase()
 }
 
+function isCompletedFreeMealMateSession(session: Stripe.Checkout.Session) {
+  return (
+    session.status === 'complete' &&
+    session.mode === 'payment' &&
+    session.payment_status === 'no_payment_required' &&
+    session.amount_total === 0 &&
+    session.payment_link === MEALMATE_PAYMENT_LINK_ID
+  )
+}
+
 export function isPaidMealMateSession(session: Stripe.Checkout.Session) {
+  if (isCompletedFreeMealMateSession(session)) return true
   if (session.payment_status !== 'paid') return false
   if (session.payment_link && session.payment_link !== MEALMATE_PAYMENT_LINK_ID) return false
   return true
 }
 
+async function findPaidSessionForCustomer(stripe: Stripe, customerId: string) {
+  const sessions = await stripe.checkout.sessions.list({
+    customer: customerId,
+    status: 'complete',
+    limit: 20,
+  })
+  return sessions.data.find((session) => isPaidMealMateSession(session)) || null
+}
+
 export async function findPaidSessionByEmail(stripe: Stripe, email: string) {
-  const normalised = email.trim().toLowerCase()
-  const customers = await stripe.customers.list({ email: normalised, limit: 10 })
-  for (const customer of customers.data) {
-    const sessions = await stripe.checkout.sessions.list({
-      customer: customer.id,
-      status: 'complete',
-      limit: 20,
-    })
-    const paid = sessions.data.find((session) => isPaidMealMateSession(session))
-    if (paid) return paid
+  const trimmed = email.trim()
+  const normalised = trimmed.toLowerCase()
+  const customerEmails = [...new Set([trimmed, normalised])]
+
+  for (const customerEmail of customerEmails) {
+    const customers = await stripe.customers.list({ email: customerEmail, limit: 10 })
+    for (const customer of customers.data) {
+      const paid = await findPaidSessionForCustomer(stripe, customer.id)
+      if (paid) return paid
+    }
   }
+
+  const filtered = await stripe.checkout.sessions.list({
+    status: 'complete',
+    limit: 20,
+    customer_details: { email: normalised },
+  })
+  const filteredMatch = filtered.data.find(
+    (session) => sessionEmail(session) === normalised && isPaidMealMateSession(session),
+  )
+  if (filteredMatch) return filteredMatch
+
+  let startingAfter: string | undefined
+  for (let page = 0; page < 5; page += 1) {
+    const sessions = await stripe.checkout.sessions.list({
+      payment_link: MEALMATE_PAYMENT_LINK_ID,
+      status: 'complete',
+      limit: 100,
+      ...(startingAfter ? { starting_after: startingAfter } : {}),
+    })
+    const match = sessions.data.find(
+      (session) => sessionEmail(session) === normalised && isPaidMealMateSession(session),
+    )
+    if (match) return match
+    if (!sessions.has_more || sessions.data.length === 0) break
+    startingAfter = sessions.data[sessions.data.length - 1]?.id
+  }
+
   return null
 }
