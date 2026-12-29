@@ -1,5 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Download, ShoppingBasket } from 'lucide-react'
+import AppLink from '../components/AppLink'
+import { STRIPE_PAYMENT_LINK } from '../lib/checkout'
 import PdfViewer from '../components/PdfViewer'
 import {
   cacheCookbookPdf,
@@ -57,31 +59,35 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
         if (sessionId) {
           await unlockWithSession(sessionId)
         } else if (urlToken) {
-          const verified = await verifyUnlock(urlToken)
-          if (!verified) {
-            clearUnlock()
-            stripTokenFromUrl()
-            if (!cancelled) {
-              setError('This cookbook link is not valid. Restore it with your purchase email.')
-              setStatus('locked')
+          try {
+            const verified = await verifyUnlock(urlToken)
+            if (verified.status === 'rejected') {
+              clearUnlock()
+              stripTokenFromUrl()
+              if (!cancelled) {
+                setError('This cookbook link is not valid. Restore it with your purchase email.')
+                setStatus('locked')
+              }
+              return
             }
-            return
+            if (verified.status === 'ok') saveUnlock({ token: verified.token, email: verified.email })
+          } catch {
+            // A network failure must not wipe a saved unlock or block the cached cookbook.
           }
-          saveUnlock(verified)
         }
-        const unlock = readUnlock()
+        const unlock = readUnlock() || (urlToken ? { token: urlToken, email: '' } : null)
         if (!unlock) {
           if (!cancelled) setStatus('locked')
           return
         }
         try {
           const verified = await verifyUnlock(unlock.token)
-          if (!verified && navigator.onLine) {
+          if (verified.status === 'rejected') {
             clearUnlock()
             if (!cancelled) setStatus('locked')
             return
           }
-          if (verified) saveUnlock(verified)
+          if (verified.status === 'ok') saveUnlock({ token: verified.token, email: verified.email })
         } catch {
           // Offline reopen still uses the saved unlock and cached cookbook.
         }
@@ -94,11 +100,16 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           onUnlocked()
         }
         await loadRecipes(current.token, cancelled)
-        await loadPdf(current.token, cancelled)
+        void loadPdf(current.token, cancelled)
       } catch (err) {
+        const unlock = readUnlock()
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Could not unlock the cookbook.')
-          setStatus(readUnlock() ? 'ready' : 'error')
+          setStatus(unlock ? 'ready' : 'error')
+        }
+        if (unlock) {
+          await loadRecipes(unlock.token, cancelled)
+          void loadPdf(unlock.token, cancelled)
         }
       }
     }
@@ -123,16 +134,14 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
   }
 
   async function loadPdf(token: string, cancelled = false) {
+    const cached = await readCachedCookbookPdf()
+    if (cached && !cancelled) setPdfData(cached)
     try {
       const buffer = await fetchCookbookPdf(token)
       await cacheCookbookPdf(buffer)
       if (!cancelled) setPdfData(buffer)
     } catch (err) {
-      const cached = await readCachedCookbookPdf()
-      if (cached) {
-        if (!cancelled) setPdfData(cached)
-        return
-      }
+      if (cached) return
       if (!cancelled) setPdfError(err instanceof Error ? err.message : 'Could not open the cookbook PDF.')
     }
   }
@@ -225,6 +234,10 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
             <button type="submit" className="btn-primary">Restore my cookbook</button>
           </form>
           {error && <p className="cookbook-error">{error}</p>}
+          <div className="cookbook-locked-actions">
+            <AppLink href="/" className="btn-secondary">Back to MealMate</AppLink>
+            <a className="btn-primary" href={STRIPE_PAYMENT_LINK}>Get MealMate · £3.99</a>
+          </div>
         </div>
       </div>
     )
@@ -247,7 +260,21 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
       {view === 'home' && (
         <section>
           {recipesLoading && !book && <p className="cookbook-note">Loading your recipes…</p>}
-          {!recipesLoading && !book && <p className="cookbook-note">Recipes are not on this device yet. Reconnect once to load them.</p>}
+          {!recipesLoading && !book && (
+            <div className="cookbook-note">
+              <p>Recipes are not on this device yet. Reconnect once to load them.</p>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  const unlock = readUnlock()
+                  if (unlock) void loadRecipes(unlock.token)
+                }}
+              >
+                Try again
+              </button>
+            </div>
+          )}
           <div className="cookbook-grid">
             {(book?.cuisines || []).map((item) => (
               <button

@@ -135,8 +135,11 @@ export async function verifyUnlock(token: string) {
     referrerPolicy: 'no-referrer',
   })
   const data = await response.json().catch(() => ({}))
-  if (!response.ok) return null
-  return { token, email: data.email || '' }
+  if (response.status === 400 || response.status === 401) {
+    return { status: 'rejected' as const }
+  }
+  if (!response.ok) return { status: 'unavailable' as const }
+  return { status: 'ok' as const, token, email: data.email || '' }
 }
 
 export async function fetchCookbookPdf(token: string) {
@@ -149,11 +152,13 @@ export async function fetchCookbookPdf(token: string) {
     body: JSON.stringify({ token }),
     referrerPolicy: 'no-referrer',
   })
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}))
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok || typeof data.downloadUrl !== 'string') {
     throw new Error(data.error || 'Could not open the cookbook PDF.')
   }
-  return response.arrayBuffer()
+  const pdf = await fetch(data.downloadUrl, { referrerPolicy: 'no-referrer' })
+  if (!pdf.ok) throw new Error('Could not open the cookbook PDF.')
+  return pdf.arrayBuffer()
 }
 
 export async function cacheCookbookPdf(buffer: ArrayBuffer) {

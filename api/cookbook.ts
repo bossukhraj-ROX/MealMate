@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { readCookbookToken } from '../lib/cookbook-auth.js'
-import { readCookbookPdf } from '../lib/cookbook-pdf.js'
+import { issueCookbookPdfUrl } from '../lib/cookbook-pdf.js'
 
 function setCors(res: VercelResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -33,13 +33,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const pdf = await readCookbookPdf()
-    res.setHeader('Content-Type', 'application/pdf')
-    res.setHeader('Content-Disposition', 'inline; filename="MEALMATE-Cookbook.pdf"')
+    const signed = await issueCookbookPdfUrl()
     res.setHeader('Cache-Control', 'private, no-store')
-    return res.status(200).send(pdf)
+    return res.status(200).json(signed)
   } catch (error) {
-    console.error('Failed to read cookbook PDF', error)
+    console.error('Failed to sign cookbook PDF URL', error)
     return res.status(500).json({ error: 'We could not open the cookbook right now. Please try again in a moment.' })
   }
 }

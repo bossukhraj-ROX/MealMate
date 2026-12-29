@@ -1,34 +1,29 @@
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { get } from '@vercel/blob'
+import { issueSignedToken, presignUrl } from '@vercel/blob'
 import { ensurePublishedPlan, PDF_PATHNAME } from './publish-plan.js'
 
-async function readBundledPlan(): Promise<Buffer> {
-  const here = path.dirname(fileURLToPath(import.meta.url))
-  const candidates = [
-    path.join(process.cwd(), 'pdf', 'mealmate-plan.pdf'),
-    path.join(here, '..', 'pdf', 'mealmate-plan.pdf'),
-  ]
-  for (const candidate of candidates) {
-    try {
-      return await readFile(candidate)
-    } catch {
-      // Try the next known location.
-    }
-  }
-  throw new Error('Bundled meal plan PDF was not found')
+const LEGACY_PATHNAME = 'MEAL MATE OFFICIAL PLAN .pdf'
+
+async function signPath(pathname: string) {
+  const validUntil = Date.now() + 10 * 60 * 1000
+  const token = await issueSignedToken({
+    pathname,
+    operations: ['get'],
+    validUntil,
+  })
+  const { presignedUrl } = await presignUrl(token, {
+    pathname,
+    operation: 'get',
+    validUntil,
+  })
+  return { downloadUrl: presignedUrl, expiresAt: validUntil }
 }
 
-export async function readCookbookPdf(): Promise<Buffer> {
+export async function issueCookbookPdfUrl() {
   await ensurePublishedPlan()
   try {
-    const stored = await get(PDF_PATHNAME, { access: 'public', useCache: false })
-    if (stored?.statusCode === 200 && stored.stream) {
-      return Buffer.from(await new Response(stored.stream).arrayBuffer())
-    }
+    return await signPath(PDF_PATHNAME)
   } catch (error) {
-    console.error('Could not read the published cookbook PDF from Blob', error)
+    console.error('Primary cookbook PDF path could not be signed', error)
+    return signPath(LEGACY_PATHNAME)
   }
-  return readBundledPlan()
 }

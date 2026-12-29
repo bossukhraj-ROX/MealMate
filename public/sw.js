@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'mealmate-shell-v3'
+const SHELL_CACHE = 'mealmate-shell-v4'
 const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
 const SHELL_URLS = [
   '/',
@@ -14,13 +14,7 @@ const SHELL_URLS = [
 ]
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) =>
-      Promise.all(
-        SHELL_URLS.map((url) => cache.add(url).catch(() => undefined)),
-      ),
-    ).then(() => self.skipWaiting()),
-  )
+  event.waitUntil(precacheShell().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -42,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api/')) return
-  if (url.pathname.endsWith('.webmanifest') || url.searchParams.has('t')) return
+  if (url.pathname.endsWith('.webmanifest')) return
 
   if (url.pathname === '/offline/mealmate-cookbook.pdf') {
     event.respondWith(
@@ -52,15 +46,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone()
-          caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy))
-          return response
-        })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/'))),
-    )
+    event.respondWith(networkFirstNavigation(request))
     return
   }
 
@@ -79,6 +65,50 @@ self.addEventListener('fetch', (event) => {
     }),
   )
 })
+
+async function precacheShell() {
+  const cache = await caches.open(SHELL_CACHE)
+  await Promise.all(SHELL_URLS.map((url) => cache.add(url).catch(() => undefined)))
+  try {
+    const response = await fetch('/index.html')
+    if (!response.ok) return
+    const html = await response.clone().text()
+    await cache.put('/index.html', response)
+    const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((match) => match[1])
+    await Promise.all(assets.map((url) => cache.add(url).catch(() => undefined)))
+  } catch {
+    // The next online visit can fill the shell cache.
+  }
+}
+
+async function networkFirstNavigation(request) {
+  const cache = await caches.open(SHELL_CACHE)
+  try {
+    const response = await fetchWithTimeout(request, 4000)
+    if (response.ok) {
+      await cache.put('/index.html', response.clone())
+    }
+    return response
+  } catch {
+    return (await cache.match('/index.html')) || (await cache.match('/')) || Response.error()
+  }
+}
+
+function fetchWithTimeout(request, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Navigation timed out')), ms)
+    fetch(request).then(
+      (response) => {
+        clearTimeout(timer)
+        resolve(response)
+      },
+      (error) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })
+}
 
 function shouldCache(url) {
   return (
