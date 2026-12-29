@@ -2,8 +2,10 @@ export const UNLOCK_KEY = 'mealmate-cookbook-unlock'
 export const UNLOCK_COOKIE = 'mealmate_cookbook'
 export const A2HS_KEY = 'mealmate-a2hs-dismissed'
 export const SHOPPING_KEY = 'mealmate-shopping-v1'
-export const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
-export const COOKBOOK_PDF_CACHE_URL = '/offline/mealmate-cookbook.pdf'
+export const COOKBOOK_PDF_VERSION = 'world-kitchen-2026-1'
+export const COOKBOOK_CACHE = `mealmate-cookbook-${COOKBOOK_PDF_VERSION}`
+export const COOKBOOK_PDF_CACHE_URL = `/offline/mealmate-cookbook-${COOKBOOK_PDF_VERSION}.pdf`
+export const RECIPES_KEY = 'mealmate-cookbook-recipes-v1'
 
 export type UnlockState = {
   token: string
@@ -85,6 +87,10 @@ export function isStandaloneApp() {
   return window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true
 }
 
+export function isIosBrowser() {
+  return /iPhone|iPad|iPod/.test(window.navigator.userAgent) && !isStandaloneApp()
+}
+
 export function isIphoneSafari() {
   const ua = window.navigator.userAgent
   const iPhone = /iPhone|iPod/.test(ua)
@@ -130,8 +136,11 @@ export async function verifyUnlock(token: string) {
     referrerPolicy: 'no-referrer',
   })
   const data = await response.json().catch(() => ({}))
-  if (!response.ok) return null
-  return { token, email: data.email || '' }
+  if (response.status === 400 || response.status === 401) {
+    return { status: 'rejected' as const }
+  }
+  if (!response.ok) return { status: 'unavailable' as const }
+  return { status: 'ok' as const, token, email: data.email || '' }
 }
 
 export async function fetchCookbookPdf(token: string) {
@@ -144,14 +153,22 @@ export async function fetchCookbookPdf(token: string) {
     body: JSON.stringify({ token }),
     referrerPolicy: 'no-referrer',
   })
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}))
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok || typeof data.downloadUrl !== 'string') {
     throw new Error(data.error || 'Could not open the cookbook PDF.')
   }
-  return response.arrayBuffer()
+  const pdf = await fetch(data.downloadUrl, { referrerPolicy: 'no-referrer' })
+  if (!pdf.ok) throw new Error('Could not open the cookbook PDF.')
+  return pdf.arrayBuffer()
+}
+
+export function isPdfBytes(buffer: ArrayBuffer) {
+  const bytes = new Uint8Array(buffer)
+  return bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46
 }
 
 export async function cacheCookbookPdf(buffer: ArrayBuffer) {
+  if (!isPdfBytes(buffer)) throw new Error('The cookbook file was not a PDF.')
   const cache = await caches.open(COOKBOOK_CACHE)
   await cache.put(
     COOKBOOK_PDF_CACHE_URL,
@@ -163,7 +180,8 @@ export async function readCachedCookbookPdf() {
   const cache = await caches.open(COOKBOOK_CACHE)
   const cached = await cache.match(COOKBOOK_PDF_CACHE_URL)
   if (!cached) return null
-  return cached.arrayBuffer()
+  const buffer = await cached.arrayBuffer()
+  return isPdfBytes(buffer) ? buffer : null
 }
 
 export type ShoppingItem = {
@@ -188,4 +206,74 @@ export function readShoppingList(): ShoppingItem[] {
 
 export function saveShoppingList(items: ShoppingItem[]) {
   localStorage.setItem(SHOPPING_KEY, JSON.stringify(items))
+}
+
+export type CookbookRecipePayload = {
+  cuisines: Array<{
+    id: string
+    name: string
+    region: string
+    intro: string
+    recipes: Array<{
+      id: string
+      title: string
+      diet: string
+      serves: number
+      prep?: string
+      cook?: string
+      time?: string
+      blurb?: string
+      ingredients: Array<{ qty: string; item: string }>
+      steps: string[]
+    }>
+  }>
+  breakfasts: Array<{
+    id: string
+    title: string
+    diet: string
+    serves: number
+    prep?: string
+    cook?: string
+    time?: string
+    blurb?: string
+    ingredients: Array<{ qty: string; item: string }>
+    steps: string[]
+  }>
+}
+
+export function readCachedRecipes(): CookbookRecipePayload | null {
+  try {
+    const raw = localStorage.getItem(RECIPES_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as CookbookRecipePayload
+  } catch {
+    return null
+  }
+}
+
+export function saveCachedRecipes(payload: CookbookRecipePayload) {
+  localStorage.setItem(RECIPES_KEY, JSON.stringify(payload))
+}
+
+export async function fetchCookbookRecipes(token: string) {
+  const response = await fetch('/api/recipes', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ token }),
+    referrerPolicy: 'no-referrer',
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.error || 'Could not open the cookbook recipes.')
+  saveCachedRecipes(data as CookbookRecipePayload)
+  return data as CookbookRecipePayload
+}
+
+export function ensureIosLaunchUrl(token: string) {
+  if (!isIosBrowser()) return false
+  if (readTokenFromUrl() === token) return false
+  window.location.replace(cookbookPath(token))
+  return true
 }

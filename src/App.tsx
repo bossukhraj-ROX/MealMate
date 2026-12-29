@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import SaleBanner from './components/SaleBanner'
 import HomeHero from './components/HomeHero'
 import CuisineGrid from './components/CuisineGrid'
@@ -14,7 +14,7 @@ import { MenuDrawer, SubpageHero } from './components/SiteChrome'
 import SuccessPage from './pages/SuccessPage'
 import CookbookPage from './pages/CookbookPage'
 import AddToHomeCard, { dismissAddToHome, shouldShowAddToHome } from './components/AddToHomeCard'
-import { cookbookPath, isStandaloneApp, readTokenFromUrl, readUnlock } from './lib/unlock'
+import { cookbookPath, isStandaloneApp, readTokenFromUrl } from './lib/unlock'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
@@ -68,6 +68,7 @@ const SUBPAGE_HERO: Record<string, { eyebrow: string; title: string; description
 export default function App() {
   const [path, setPath] = useState(() => readPath())
   const [showAddToHome, setShowAddToHome] = useState(false)
+  const launchedStandalone = useRef(false)
   const handleCookbookUnlocked = useCallback(() => {
     setShowAddToHome(shouldShowAddToHome())
   }, [])
@@ -87,21 +88,19 @@ export default function App() {
 
   useEffect(() => {
     const urlToken = readTokenFromUrl()
-    if (path === '/' && urlToken) {
+    if (!launchedStandalone.current && path === '/' && urlToken) {
+      launchedStandalone.current = true
       window.history.replaceState(null, '', cookbookPath(urlToken))
       setPath('/cookbook')
       return
     }
-    if (path === '/' && isStandaloneApp() && (readUnlock() || urlToken)) {
+    if (!launchedStandalone.current && path === '/' && isStandaloneApp()) {
+      launchedStandalone.current = true
       window.history.replaceState(null, '', '/cookbook')
       setPath('/cookbook')
       return
     }
-    if (path === '/' && isStandaloneApp() && !readUnlock()) {
-      window.history.replaceState(null, '', '/cookbook')
-      setPath('/cookbook')
-      return
-    }
+    launchedStandalone.current = true
     if (path !== '/') {
       window.scrollTo(0, 0)
       return

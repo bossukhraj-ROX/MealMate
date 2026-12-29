@@ -2818,12 +2818,14 @@ img { display: block; max-width: 100%; }
   }
 }
 
-.cookbook-app { padding-bottom: 28px; }
 .cookbook-tabs {
   display: flex;
   gap: 8px;
   margin: 8px 0 18px;
   flex-wrap: wrap;
+}
+.cookbook-app {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
 }
 .cookbook-tabs button,
 .cookbook-back {
@@ -2831,7 +2833,7 @@ img { display: block; max-width: 100%; }
   background: #fff;
   color: #111216;
   border-radius: 999px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   font-weight: 700;
 }
@@ -2872,6 +2874,7 @@ img { display: block; max-width: 100%; }
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  min-height: 48px;
   padding: 14px 16px;
   border: 1px solid #ebedf1;
   border-radius: 18px;
@@ -2890,13 +2893,29 @@ img { display: block; max-width: 100%; }
   margin: 18px auto 0;
   text-align: left;
 }
+.cookbook-restore input,
+.cookbook-restore .btn-primary {
+  min-height: 48px;
+  width: 100%;
+}
 .cookbook-restore input {
-  min-height: 46px;
   border: 1.5px solid #d5d8df;
   border-radius: 14px;
   padding: 0 14px;
 }
 .cookbook-error { color: #b42318; }
+.cookbook-locked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.cookbook-locked-actions .btn-primary,
+.cookbook-locked-actions .btn-secondary,
+.cookbook-note .btn-secondary {
+  min-height: 44px;
+}
 .cookbook-note { color: #5a606d; }
 .cookbook-pdf-actions { margin-bottom: 12px; }
 .cookbook-pdf-toolbar {
@@ -2918,18 +2937,24 @@ img { display: block; max-width: 100%; }
   display: flex;
   gap: 10px;
   align-items: flex-start;
+  min-height: 48px;
   padding: 12px 14px;
   border: 1px solid #ebedf1;
   border-radius: 16px;
   background: #fff;
 }
+.cookbook-shop input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
 .cookbook-shop small { display: block; color: #5a606d; }
 .cookbook-shop .is-checked { text-decoration: line-through; color: #5a606d; }
 .a2hs-card {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2961,15 +2986,17 @@ img { display: block; max-width: 100%; }
 }
 .a2hs-close {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   color: #fff;
 }
 .a2hs-install {
   margin-top: 12px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;

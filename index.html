@@ -21,7 +21,18 @@
     <link rel="icon" type="image/png" href="/favicon.png?v=lime" />
     <link rel="icon" type="image/svg+xml" href="/images/mealmate-logo.svg?v=lime" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=lime" />
-    <link rel="manifest" href="/site.webmanifest?v=lime" />
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        var iOS = /iPhone|iPad|iPod/.test(ua);
+        var token = new URLSearchParams(location.search).get("t");
+        var href = iOS && token
+          ? "/api/ios-manifest?t=" + encodeURIComponent(token)
+          : "/site.webmanifest?v=lime";
+        document.write('<link rel="manifest" href="' + href + '" />');
+      })();
+    </script>
+    <noscript><link rel="manifest" href="/site.webmanifest?v=lime" /></noscript>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MealMate" />
     <meta property="og:locale" content="en_GB" />
