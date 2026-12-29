@@ -27,6 +27,15 @@ import {
 
 type CookbookRecipe = CookbookRecipePayload['breakfasts'][number]
 
+function dishPhoto(id: string) {
+  return `/images/${id}.webp`
+}
+
+function cookingTime(recipe: CookbookRecipe) {
+  if (recipe.prep && recipe.cook) return `${recipe.prep} + ${recipe.cook}`
+  return recipe.time || ''
+}
+
 type View = 'home' | 'cuisine' | 'recipe' | 'pdf' | 'shop'
 type Status = 'loading' | 'locked' | 'ready' | 'error'
 
@@ -201,6 +210,28 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
   }
 
   const remaining = useMemo(() => shopping.filter((item) => !item.checked).length, [shopping])
+  const ticked = shopping.length - remaining
+  const shoppingGroups = useMemo(() => {
+    const groups = new Map<string, ShoppingItem[]>()
+    for (const item of shopping) {
+      const list = groups.get(item.recipeId) || []
+      list.push(item)
+      groups.set(item.recipeId, list)
+    }
+    return [...groups.entries()]
+  }, [shopping])
+
+  function removeRecipe(recipeId: string) {
+    const next = shopping.filter((item) => item.recipeId !== recipeId)
+    setShopping(next)
+    saveShoppingList(next)
+  }
+
+  function clearTicked() {
+    const next = shopping.filter((item) => !item.checked)
+    setShopping(next)
+    saveShoppingList(next)
+  }
 
   if (status === 'loading') {
     return (
@@ -288,26 +319,29 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
                   setView('cuisine')
                 }}
               >
-                <img src={`/images/${item.recipes[0].id}.webp`} alt="" />
+                <img src={dishPhoto(item.recipes[0].id)} alt="" loading="lazy" />
                 <span>{item.name}</span>
                 <small>{item.region}</small>
               </button>
             ))}
           </div>
           <h2 className="cookbook-section-title">Breakfasts</h2>
-          <div className="cookbook-recipe-list">
+          <div className="cookbook-dish-grid">
             {(book?.breakfasts || []).map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className="cookbook-recipe-row"
+                className="cookbook-dish-card"
                 onClick={() => {
                   setRecipeId(item.id)
+                  setCuisineId(null)
                   setView('recipe')
                 }}
               >
+                <img src={dishPhoto(item.id)} alt="" loading="lazy" />
+                <span className="cookbook-diet">{item.diet}</span>
                 <strong>{item.title}</strong>
-                <span>{item.time}</span>
+                <small>{cookingTime(item)}</small>
               </button>
             ))}
           </div>
@@ -319,19 +353,21 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           <button type="button" className="cookbook-back" onClick={() => setView('home')}>All cuisines</button>
           <h2>{cuisine.name}</h2>
           <p>{cuisine.intro}</p>
-          <div className="cookbook-recipe-list">
+          <div className="cookbook-dish-grid">
             {cuisine.recipes.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className="cookbook-recipe-row"
+                className="cookbook-dish-card"
                 onClick={() => {
                   setRecipeId(item.id)
                   setView('recipe')
                 }}
               >
+                <img src={dishPhoto(item.id)} alt="" loading="lazy" />
+                <span className="cookbook-diet">{item.diet}</span>
                 <strong>{item.title}</strong>
-                <span>{item.diet}</span>
+                <small>{cookingTime(item)}</small>
               </button>
             ))}
           </div>
@@ -347,6 +383,7 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           >
             Back
           </button>
+          <img className="cookbook-recipe-photo" src={dishPhoto(recipe.id)} alt="" loading="lazy" />
           <h2>{recipe.title}</h2>
           <p className="cookbook-meta">
             {[recipe.diet, recipe.serves ? `Serves ${recipe.serves}` : '', recipe.prep && recipe.cook ? `Prep ${recipe.prep} · Cook ${recipe.cook}` : recipe.time]
@@ -354,20 +391,24 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
               .join(' · ')}
           </p>
           {recipe.blurb && <p>{recipe.blurb}</p>}
-          <h3>Ingredients</h3>
-          <ul>
-            {recipe.ingredients.map((ingredient) => (
-              <li key={`${ingredient.qty}-${ingredient.item}`}>
-                <strong>{ingredient.qty}</strong> {ingredient.item}
-              </li>
-            ))}
-          </ul>
-          <h3>Method</h3>
-          <ol>
-            {recipe.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
+          <div className="cookbook-ingredients">
+            <h3>Ingredients</h3>
+            <ul>
+              {recipe.ingredients.map((ingredient) => (
+                <li key={`${ingredient.qty}-${ingredient.item}`}>
+                  <strong>{ingredient.qty}</strong> {ingredient.item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="cookbook-method">
+            <h3>Method</h3>
+            <ol>
+              {recipe.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
           <button type="button" className="btn-primary" onClick={() => addRecipeToList(recipe)}>
             <ShoppingBasket size={18} />
             Add ingredients to shopping list
@@ -394,19 +435,48 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           {shopping.length === 0 ? (
             <p className="cookbook-note">Add a recipe’s ingredients from the recipe page.</p>
           ) : (
-            <ul className="cookbook-shop">
-              {shopping.map((item) => (
-                <li key={item.id}>
-                  <label>
-                    <input type="checkbox" checked={item.checked} onChange={() => toggleItem(item.id)} />
-                    <span className={item.checked ? 'is-checked' : ''}>
-                      <strong>{item.qty}</strong> {item.item}
-                      <small>{item.recipeTitle}</small>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
+            <>
+              <div className="cookbook-shop-summary">
+                <div className="cookbook-progress" aria-hidden="true">
+                  <span style={{ width: `${shopping.length ? (ticked / shopping.length) * 100 : 0}%` }} />
+                </div>
+                <p>{ticked}/{shopping.length} ticked</p>
+                <button type="button" className="btn-secondary" onClick={clearTicked} disabled={ticked === 0}>
+                  Clear ticked
+                </button>
+              </div>
+              <div className="cookbook-shop-groups">
+                {shoppingGroups.map(([recipeId, items]) => {
+                  const done = items.filter((item) => item.checked).length
+                  return (
+                    <details key={recipeId} className="cookbook-shop-card" open>
+                      <summary>
+                        <img src={dishPhoto(recipeId)} alt="" loading="lazy" />
+                        <span>
+                          <strong>{items[0]?.recipeTitle}</strong>
+                          <small>{done}/{items.length}</small>
+                        </span>
+                      </summary>
+                      <button type="button" className="cookbook-shop-remove" onClick={() => removeRecipe(recipeId)}>
+                        Remove recipe
+                      </button>
+                      <ul className="cookbook-shop">
+                        {items.map((item) => (
+                          <li key={item.id}>
+                            <label>
+                              <input type="checkbox" checked={item.checked} onChange={() => toggleItem(item.id)} />
+                              <span className={item.checked ? 'is-checked' : ''}>
+                                <strong>{item.qty}</strong> {item.item}
+                              </span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )
+                })}
+              </div>
+            </>
           )}
         </section>
       )}
