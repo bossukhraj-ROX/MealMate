@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'mealmate-shell-v1'
+const SHELL_CACHE = 'mealmate-shell-v2'
 const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
 const SHELL_URLS = [
   '/',
@@ -7,6 +7,8 @@ const SHELL_URLS = [
   '/apple-touch-icon.png?v=lime',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-192-maskable.png',
+  '/icon-512-maskable.png',
   '/favicon.png?v=lime',
   '/images/mealmate-logo.svg?v=lime',
 ]

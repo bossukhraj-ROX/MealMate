@@ -14,7 +14,7 @@ import { MenuDrawer, SubpageHero } from './components/SiteChrome'
 import SuccessPage from './pages/SuccessPage'
 import CookbookPage from './pages/CookbookPage'
 import AddToHomeCard, { dismissAddToHome, shouldShowAddToHome } from './components/AddToHomeCard'
-import { isStandaloneApp, readUnlock } from './lib/unlock'
+import { cookbookPath, isStandaloneApp, readTokenFromUrl, readUnlock } from './lib/unlock'
 import PrivacyPage from './pages/legal/PrivacyPage'
 import TermsPage from './pages/legal/TermsPage'
 import RefundPage from './pages/legal/RefundPage'
@@ -86,7 +86,18 @@ export default function App() {
   }, [path])
 
   useEffect(() => {
-    if (path === '/' && isStandaloneApp() && readUnlock()) {
+    const urlToken = readTokenFromUrl()
+    if (path === '/' && urlToken) {
+      window.history.replaceState(null, '', cookbookPath(urlToken))
+      setPath('/cookbook')
+      return
+    }
+    if (path === '/' && isStandaloneApp() && (readUnlock() || urlToken)) {
+      window.history.replaceState(null, '', '/cookbook')
+      setPath('/cookbook')
+      return
+    }
+    if (path === '/' && isStandaloneApp() && !readUnlock()) {
       window.history.replaceState(null, '', '/cookbook')
       setPath('/cookbook')
       return

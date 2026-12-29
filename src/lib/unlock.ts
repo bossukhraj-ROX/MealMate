@@ -1,4 +1,5 @@
 export const UNLOCK_KEY = 'mealmate-cookbook-unlock'
+export const UNLOCK_COOKIE = 'mealmate_cookbook'
 export const A2HS_KEY = 'mealmate-a2hs-dismissed'
 export const SHOPPING_KEY = 'mealmate-shopping-v1'
 export const COOKBOOK_CACHE = 'mealmate-cookbook-v1'
@@ -9,24 +10,74 @@ export type UnlockState = {
   email: string
 }
 
+function readCookie(name: string) {
+  const parts = document.cookie.split(';')
+  for (const part of parts) {
+    const [key, ...rest] = part.trim().split('=')
+    if (key === name) return decodeURIComponent(rest.join('='))
+  }
+  return ''
+}
+
+function writeCookie(name: string, value: string) {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
+}
+
+function clearCookie(name: string) {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+  document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax${secure}`
+}
+
 export function readUnlock(): UnlockState | null {
   try {
     const raw = localStorage.getItem(UNLOCK_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as UnlockState
-    if (!parsed?.token) return null
-    return { token: parsed.token, email: parsed.email || '' }
+    if (raw) {
+      const parsed = JSON.parse(raw) as UnlockState
+      if (parsed?.token) return { token: parsed.token, email: parsed.email || '' }
+    }
   } catch {
-    return null
+    // Fall through to the first-party cookie.
   }
+  const cookieToken = readCookie(UNLOCK_COOKIE)
+  if (!cookieToken) return null
+  return { token: cookieToken, email: '' }
 }
 
 export function saveUnlock(state: UnlockState) {
   localStorage.setItem(UNLOCK_KEY, JSON.stringify(state))
+  writeCookie(UNLOCK_COOKIE, state.token)
+  rememberUnlockInUrl(state.token)
 }
 
 export function clearUnlock() {
   localStorage.removeItem(UNLOCK_KEY)
+  clearCookie(UNLOCK_COOKIE)
+}
+
+export function cookbookPath(token?: string) {
+  return token ? `/cookbook?t=${encodeURIComponent(token)}` : '/cookbook'
+}
+
+export function readTokenFromUrl() {
+  return new URLSearchParams(window.location.search).get('t') || ''
+}
+
+export function rememberUnlockInUrl(token: string) {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path !== '/cookbook' && path !== '/') return
+  if (isStandaloneApp()) {
+    window.history.replaceState(null, '', '/cookbook')
+    return
+  }
+  window.history.replaceState(null, '', cookbookPath(token))
+}
+
+export function stripTokenFromUrl() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (path === '/cookbook' || path === '/') {
+    window.history.replaceState(null, '', path === '/' ? '/' : '/cookbook')
+  }
 }
 
 export function isStandaloneApp() {
@@ -41,11 +92,16 @@ export function isIphoneSafari() {
   return iPhone && !otherBrowser && !isStandaloneApp()
 }
 
+export function isAndroidBrowser() {
+  return /Android/i.test(window.navigator.userAgent) && !isStandaloneApp()
+}
+
 export async function unlockWithSession(sessionId: string) {
   const response = await fetch('/api/unlock', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sessionId }),
+    referrerPolicy: 'no-referrer',
   })
   const data = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(data.error || 'Could not unlock the cookbook.')
@@ -58,6 +114,7 @@ export async function restoreWithEmail(email: string) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email }),
+    referrerPolicy: 'no-referrer',
   })
   const data = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(data.error || 'Could not restore the cookbook.')
@@ -70,8 +127,11 @@ export async function verifyUnlock(token: string) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token }),
+    referrerPolicy: 'no-referrer',
   })
-  return response.ok
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) return null
+  return { token, email: data.email || '' }
 }
 
 export async function fetchCookbookPdf(token: string) {
@@ -82,6 +142,7 @@ export async function fetchCookbookPdf(token: string) {
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ token }),
+    referrerPolicy: 'no-referrer',
   })
   if (!response.ok) {
     const data = await response.json().catch(() => ({}))

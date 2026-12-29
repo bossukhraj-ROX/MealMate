@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, Home } from 'lucide-react'
-import { unlockWithSession } from '../lib/unlock'
+import { cookbookPath, unlockWithSession } from '../lib/unlock'
 
 type Status = 'loading' | 'success' | 'error'
 
@@ -54,8 +54,8 @@ export default function SuccessPage() {
       setDownloadUrl(data.downloadUrl)
       setStatus('success')
       try {
-        await unlockWithSession(sessionId)
-        window.location.replace('/cookbook')
+        const unlocked = await unlockWithSession(sessionId)
+        window.location.replace(cookbookPath(unlocked.token))
       } catch {
         // Keep the existing download page if unlock is unavailable.
       }

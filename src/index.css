@@ -2967,6 +2967,16 @@ img { display: block; max-width: 100%; }
   background: transparent;
   color: #fff;
 }
+.a2hs-install {
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #4ade80;
+  color: #0b1115;
+  font-weight: 800;
+}
 
 @media (min-width: 768px) {
   .cookbook-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

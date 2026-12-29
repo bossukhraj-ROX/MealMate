@@ -13,9 +13,14 @@ import {
   fetchCookbookPdf,
   readCachedCookbookPdf,
   readShoppingList,
+  clearUnlock,
+  isStandaloneApp,
+  readTokenFromUrl,
   readUnlock,
   restoreWithEmail,
   saveShoppingList,
+  saveUnlock,
+  stripTokenFromUrl,
   unlockWithSession,
   verifyUnlock,
   type ShoppingItem,
@@ -44,10 +49,22 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
     async function boot() {
       const params = new URLSearchParams(window.location.search)
       const sessionId = params.get('session_id')
+      const urlToken = readTokenFromUrl()
       try {
         if (sessionId) {
           await unlockWithSession(sessionId)
-          window.history.replaceState(null, '', '/cookbook')
+        } else if (urlToken) {
+          const verified = await verifyUnlock(urlToken)
+          if (!verified) {
+            clearUnlock()
+            stripTokenFromUrl()
+            if (!cancelled) {
+              setError('This cookbook link is not valid. Restore it with your purchase email.')
+              setStatus('locked')
+            }
+            return
+          }
+          saveUnlock(verified)
         }
         const unlock = readUnlock()
         if (!unlock) {
@@ -55,14 +72,19 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
           return
         }
         try {
-          const ok = await verifyUnlock(unlock.token)
-          if (!ok && navigator.onLine) {
+          const verified = await verifyUnlock(unlock.token)
+          if (!verified && navigator.onLine) {
+            clearUnlock()
             if (!cancelled) setStatus('locked')
             return
           }
+          if (verified) saveUnlock(verified)
         } catch {
           // Offline reopen still uses the saved unlock and cached cookbook.
         }
+        const current = readUnlock() || unlock
+        if (isStandaloneApp() || sessionId) stripTokenFromUrl()
+        if (!sessionId && !isStandaloneApp()) saveUnlock(current)
         if (!cancelled) {
           setStatus('ready')
           onUnlocked()
@@ -165,7 +187,11 @@ export default function CookbookPage({ onUnlocked }: { onUnlocked: () => void })
       <div className="sub-main">
         <div className="success-panel">
           <h1>Restore my cookbook</h1>
-          <p>Enter the email you used at checkout. MealMate checks Stripe and unlocks the cookbook on this device.</p>
+          <p>
+            {isStandaloneApp()
+              ? 'This Home Screen app is locked. Enter the email you used at checkout and MealMate will unlock it here.'
+              : 'Enter the email you used at checkout. MealMate checks Stripe and unlocks the cookbook on this device.'}
+          </p>
           <form className="cookbook-restore" onSubmit={onRestore}>
             <label htmlFor="restore-email">Purchase email</label>
             <input
